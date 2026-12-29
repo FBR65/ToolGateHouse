@@ -1,7 +1,14 @@
 """T11: Schema- und Regelprüfung gegen das Manifest (R13, R16, R7)."""
 
 import support
-from support import DEFAULT_SERVER, DEFAULT_TOOL, make_gateway, make_session, make_store, simple_policy
+from support import (
+    DEFAULT_SERVER,
+    DEFAULT_TOOL,
+    make_gateway,
+    make_session,
+    make_store,
+    simple_policy,
+)
 
 from toolgatehouse.core import redact_value  # noqa: F401  (Kurzcheck des Imports)
 

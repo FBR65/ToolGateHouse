@@ -4,7 +4,6 @@ import support
 from support import (
     DEFAULT_SERVER,
     DEFAULT_TOOL,
-    DEFAULT_SCOPE,
     make_gateway,
     make_session,
     make_store,
@@ -49,7 +48,6 @@ def test_t10_scope_match_by_exact_string(tmp_path):
 
 
 def test_t10_stale_confirmation_is_policy_stale(tmp_path):
-    policy = simple_policy()
     stale = support.simple_policy(definition_sha256="0" * 64)  # anderer Hash als Manifest "d"*64
     gateway = make_gateway(tmp_path, policies={DEFAULT_SERVER: stale})
     _, session = make_session(make_store(tmp_path))

@@ -1,9 +1,18 @@
 """T18 und T44: Schreibfehler der allowed- und der tool_result-Zeile (R48, R49)."""
 
 import support
-from support import DEFAULT_SERVER, DEFAULT_TOOL, FakeApprovals, FaultySink, make_gateway, make_session, make_session as _mk, make_store, simple_policy
+from support import (
+    DEFAULT_SERVER,
+    DEFAULT_TOOL,
+    FakeApprovals,
+    FaultySink,
+    make_gateway,
+    make_session,
+    make_store,
+    simple_policy,
+)
+
 from toolgatehouse import audit as tgh_audit
-from toolgatehouse.core import LineWriteFailed
 
 
 def _approval_setup(tmp_path, *, auditor):

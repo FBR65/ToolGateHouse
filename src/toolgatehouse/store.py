@@ -10,7 +10,8 @@ from __future__ import annotations
 import sqlite3
 import threading
 import uuid
-from typing import Any, Sequence
+from collections.abc import Sequence
+from typing import Any, NoReturn
 
 from .core import SessionRecord, StoreBusy, ToolGateError
 
@@ -105,7 +106,7 @@ class Store:
             self._raise_busy(exc)
 
     @staticmethod
-    def _raise_busy(exc: sqlite3.OperationalError) -> None:
+    def _raise_busy(exc: sqlite3.OperationalError) -> NoReturn:
         text = str(exc).lower()
         if "locked" in text or "busy" in text:
             raise StoreBusy(
@@ -127,9 +128,12 @@ class Store:
     def _fetch_one(self, sql: str, params: Sequence[Any]) -> sqlite3.Row | None:
         try:
             with self._write_lock:
-                return self._conn.execute(sql, tuple(params)).fetchone()
-        except sqlite3.OperationalError as exc:
+                row = self._conn.execute(sql, tuple(params)).fetchone()
+        except sqlite3.OperationalError as exc:  # _raise_busy endet immer (NoReturn)
             self._raise_busy(exc)
+        if isinstance(row, sqlite3.Row):
+            return row
+        return None
 
     # ------------------------------------------------------------------
     # Sitzungen (R21, R25, R26, R67)

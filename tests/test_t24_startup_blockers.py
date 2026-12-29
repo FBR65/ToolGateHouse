@@ -1,9 +1,9 @@
 """T24, T65, T73: Startblockierende Konfiguration wirft audit_failed (R47, R58, R61, R37)."""
 
 import pytest
-
 import support
 from support import make_manifest, simple_policy
+
 from toolgatehouse import core as tgh
 
 

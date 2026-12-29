@@ -1,7 +1,6 @@
 """Ergänzende Tests der Kommandozeile (kein ST1-Nachweis, Abdeckung): exit-Codes,
 deutsche Meldungen, policy confirm/status über die echte Datei."""
 
-import hashlib
 import sqlite3
 import subprocess
 import sys
@@ -9,24 +8,25 @@ import time
 
 import support
 from support import DEFAULT_SERVER, DEFAULT_TOOL, make_session, make_store
-from toolgatehouse import cli as tgh_cli
 
 
 def run_cli(tmp_path, *args):
     env = support.env_for_cli(tmp_path)
     return subprocess.run(
         [sys.executable, "-m", "toolgatehouse.cli", *args],
-        env=env, capture_output=True, text=True, timeout=60, cwd=str(support.PROJECT_ROOT),
+        env=env, capture_output=True, text=True, timeout=60,
+        cwd=str(support.PROJECT_ROOT), check=False,
     )
 
 
 def test_cli_session_revoke_sets_expiry_into_the_past(tmp_path):
     store = make_store(tmp_path)
-    token, session = make_session(store)
+    _, session = make_session(store)
     env = support.env_for_cli(tmp_path)
     proc = subprocess.run(
         [sys.executable, "-m", "toolgatehouse.cli", "session", "revoke", session.id],
-        env=env, capture_output=True, text=True, timeout=60, cwd=str(support.PROJECT_ROOT),
+        env=env, capture_output=True, text=True, timeout=60,
+        cwd=str(support.PROJECT_ROOT), check=False,
     )
     assert proc.returncode == 0, proc.stderr
     record = store.get_session(session.id)
@@ -58,7 +58,8 @@ def test_cli_audit_verify_anchor_without_anchor_target_exits_2(tmp_path):
     env["TGH_ANCHOR_URL"] = ""
     proc = subprocess.run(
         [sys.executable, "-m", "toolgatehouse.cli", "audit", "verify", "--anchor"],
-        env=env, capture_output=True, text=True, timeout=60, cwd=str(support.PROJECT_ROOT),
+        env=env, capture_output=True, text=True, timeout=60,
+        cwd=str(support.PROJECT_ROOT), check=False,
     )
     assert proc.returncode == 2
     assert "Ankerziel" in proc.stderr

@@ -12,9 +12,11 @@ import hashlib
 import json
 import re
 import time
+from collections.abc import Mapping, Sequence
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping, Protocol, Sequence, runtime_checkable
+from typing import Any, Protocol, runtime_checkable
 from urllib.parse import urlsplit
 
 # ---------------------------------------------------------------------------
@@ -421,11 +423,7 @@ def _check_url_https_outside_loopback(name: str, url: str) -> None:
             "audit_failed",
             f"{name} nutzt kein http oder https: {url}",
         )
-    try:
-        host = _url_host(url)
-    except ToolGateError:
-        raise
-    if scheme == "http" and not is_loopback_host(host):
+    if scheme == "http" and not is_loopback_host(_url_host(url)):
         raise ToolGateError(
             "audit_failed",
             f"{name} nutzt http ausserhalb von Loopback: {url} (R61: dort nur https).",
@@ -451,11 +449,12 @@ def _check_type_and_value(value: Any, schema: Mapping[str, Any]) -> tuple[bool, 
     """Typ und Wert nach dem Manifest-Schema (Typ, required-Felder laufen über die
     Argumentnamen-Gleichheit, enum, minimum, maximum, maxLength, pattern)."""
     expected = schema.get("type")
-    if isinstance(expected, str) and expected in _TYPE_CHECKS:
-        if not _TYPE_CHECKS[expected](value):
-            return False, f"der Wert gehört nicht zum Typ {expected}."
-    if expected == "object" or isinstance(value, Mapping):
-        pass  # innere Strukturen prüft keine Rekursion; die Grenze ist R65.
+    if (
+        isinstance(expected, str)
+        and expected in _TYPE_CHECKS
+        and not _TYPE_CHECKS[expected](value)
+    ):
+        return False, f"der Wert gehört nicht zum Typ {expected}."
     enum_values = schema.get("enum")
     if isinstance(enum_values, list) and value not in enum_values:
         return False, "der Wert liegt ausserhalb der Aufzählung."
@@ -571,12 +570,8 @@ class Gateway:
     def _try_write(self, entry: dict[str, Any]) -> None:
         """Zeilen außerhalb der Ausführung: Ankerfehler brechen den Aufruf nicht (R49,
         offener Befund Nr. 5: kein Pfad festgelegt, bewusstes Verhalten hier)."""
-        try:
+        with suppress(LineWriteFailed, AnchorSendFailed):
             self._auditor.write(entry)
-        except LineWriteFailed:
-            pass
-        except AnchorSendFailed:
-            pass
 
     def _executed_line(
         self, entry: dict[str, Any]
@@ -595,12 +590,8 @@ class Gateway:
     ) -> None:
         entry = self._base_line(session, server, tool, args_redacted, "")
         entry.update({"decision": "audit_failed", "reason": "audit_failed", "result": ""})
-        try:
+        with suppress(LineWriteFailed, AnchorSendFailed):
             self._auditor.write(entry)
-        except LineWriteFailed:
-            pass
-        except AnchorSendFailed:
-            pass
 
     # ------------------------------------------------------------------
     # Prüfvorbereitung: Bestätigung, Trifecta, Argumente
@@ -646,7 +637,9 @@ class Gateway:
 
     def _args_redacted(self, args: Mapping[str, Any]) -> dict[str, Any]:
         """Redaktion nach R45, danach Kürzung langer Einzelwerte (R45, R65)."""
-        return self._truncate_all(redact_value(dict(args), self._extra_redact))
+        redacted: dict[str, Any] = redact_value(dict(args), self._extra_redact)
+        result: dict[str, Any] = self._truncate_all(redacted)
+        return result
 
     def _truncate_all(self, value: Any) -> Any:
         """Kürzt lange Zeichenketten rekursiv (R65); Redaktion ist geschehen."""
@@ -716,15 +709,22 @@ class Gateway:
             value = args[field_name]
             kind = rule.get("kind")
             expected = rule.get("value")
-            if kind == "path_within":
-                if not path_within_ok(value, str(expected)):
-                    return f"Der Pfad {value} liegt nicht in {expected} (path_within)."
-            elif kind == "host_allow":
-                if not host_allowed_ok(value, list(expected)):
-                    return f"Die Adresse {value} passt nicht zu {expected} (host_allow)."
-            elif kind == "domain_allow":
-                if not domain_allowed(value, list(expected)):
-                    return f"Die Empfängerin {value} passt nicht zu {expected} (domain_allow)."
+            if isinstance(expected, str) and kind == "path_within" and not path_within_ok(
+                value, expected
+            ):
+                return f"Der Pfad {value} liegt nicht in {expected} (path_within)."
+            if (
+                isinstance(expected, list)
+                and kind == "host_allow"
+                and not host_allowed_ok(value, [str(item) for item in expected])
+            ):
+                return f"Die Adresse {value} passt nicht zu {expected} (host_allow)."
+            if (
+                isinstance(expected, list)
+                and kind == "domain_allow"
+                and not domain_allowed(value, [str(item) for item in expected])
+            ):
+                return f"Die Empfängerin {value} passt nicht zu {expected} (domain_allow)."
         return ""
 
     # ------------------------------------------------------------------
@@ -1035,25 +1035,19 @@ class Gateway:
                     f"tool_error: Zeitüberschreitung nach {timeout} s (R66)."
                 )
                 error_code = "tool_error"
-            except Exception as exc:  # Werkzeugfehler (R52)
+            except Exception as exc:  # noqa: BLE001 — jeder Werkzeugfehler ist tool_error (R52)
                 value = None
-                result_text = truncate_text(
-                    f"tool_error: {exc}", TRUNCATE_LIMIT
-                )
+                result_text = truncate_text(f"tool_error: {exc}", TRUNCATE_LIMIT)
                 error_code = "tool_error"
         finally:
             pool.shutdown(wait=False)
         # Die tool_result-Zeile schreibt der Kern selbst (R49, R63); ein
         # fehlgeschlagenes Schreiben ändert die Antwort nicht (R49).
-        try:
+        with suppress(LineWriteFailed, AnchorSendFailed):
             self._auditor.write(
                 self._base_line(session, server, tool, redacted, "")
                 | {"decision": "tool_result", "reason": "", "result": result_text}
             )
-        except LineWriteFailed:
-            pass
-        except AnchorSendFailed:
-            pass
         if error_code:
             return CallResult(
                 ok=False, code=error_code, text=result_text, value=None

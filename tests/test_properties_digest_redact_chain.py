@@ -4,10 +4,10 @@ import json
 import tempfile
 from pathlib import Path
 
+import support
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-import support
 from toolgatehouse import audit as tgh_audit
 from toolgatehouse import core as tgh
 

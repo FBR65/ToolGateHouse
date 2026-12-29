@@ -13,12 +13,12 @@ import os
 import secrets
 import threading
 import time
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 from toolgatehouse import audit as tgh_audit
 from toolgatehouse import core as tgh_core
-from toolgatehouse import policy as tgh_policy
 from toolgatehouse import store as tgh_store
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -92,15 +92,15 @@ def build_manifest_dict(servers: dict[str, dict[str, tuple[str, str, dict]]]) ->
     out: dict[str, Any] = {"servers": []}
     for server_id, tools in servers.items():
         entries = []
-        for name, (desc, schema, annotations) in tools.items():
+        for name, (desc, schema, tool_annotations) in tools.items():
             entries.append(
                 {
                     "name": name,
                     "description": desc,
                     "input_schema": schema,
-                    "annotations": annotations,
+                    "annotations": tool_annotations,
                     "definition_sha256": ref_definition_sha256(
-                        server_id, name, desc, schema, annotations
+                        server_id, name, desc, schema, tool_annotations
                     ),
                 }
             )

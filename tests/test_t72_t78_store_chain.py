@@ -1,15 +1,14 @@
 """T72 und T78: Sitzungstoken nur als Hash; gestaffeltes Anfügen je Prozess (R21, R68)."""
 
 import hashlib
-import json
 import sqlite3
 import subprocess
 import sys
 import threading
-from pathlib import Path
 
 import support
 from support import DEFAULT_SERVER, DEFAULT_TOOL, make_gateway, make_session, make_store
+
 from toolgatehouse import audit as tgh_audit
 from toolgatehouse.store import Store
 
@@ -22,7 +21,8 @@ def test_t72_session_add_stores_only_the_token_hash_and_prints_token(tmp_path):
         [sys.executable, "-m", "toolgatehouse.cli", "session", "add",
          "--subject", "bot", "--scopes", f"{DEFAULT_SERVER}:{DEFAULT_TOOL}",
          "--max-calls", "5", "--spend-limit", "10"],
-        env=env, capture_output=True, text=True, timeout=60, cwd=str(support.PROJECT_ROOT),
+        env=env, capture_output=True, text=True, timeout=60,
+        cwd=str(support.PROJECT_ROOT), check=False,
     )
     assert proc.returncode == 0, proc.stderr
     lines = [line for line in proc.stdout.splitlines() if line.strip()]
@@ -99,7 +99,10 @@ def test_t78_second_process_on_same_paths_also_chains(tmp_path):
         "print('done')\n"
     ).format(src=str(support.PROJECT_ROOT / "src"), audit=str(audit_path), anchor=str(anchor_path))
     procs = [
-        subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, timeout=60)
+        subprocess.run(
+            [sys.executable, "-c", script], capture_output=True, text=True, timeout=60,
+            check=False,
+        )
         for _ in range(2)
     ]
     for proc in procs:

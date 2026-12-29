@@ -6,6 +6,7 @@ import time
 
 import support
 from support import DEFAULT_SERVER, DEFAULT_TOOL, make_gateway, make_session, make_store
+
 from toolgatehouse import audit as tgh_audit
 
 

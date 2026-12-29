@@ -1,8 +1,8 @@
 """T59: Erweiterte Redaktionsliste macht bestätigte Regeln veraltet (R11, R45)."""
 
-import support
 from pathlib import Path
 
+import support
 from support import (
     DEFAULT_SERVER,
     DEFAULT_TOOL,
@@ -10,6 +10,7 @@ from support import (
     make_session,
     make_store,
 )
+
 from toolgatehouse import core as tgh
 from toolgatehouse import policy as tgh_policy
 

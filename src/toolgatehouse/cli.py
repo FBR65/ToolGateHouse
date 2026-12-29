@@ -11,7 +11,7 @@ import hashlib
 import secrets
 import sys
 import time
-from typing import Sequence
+from collections.abc import Sequence
 
 from . import audit as _audit
 from . import policy as _policy

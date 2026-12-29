@@ -5,7 +5,15 @@ import sys
 import threading
 
 import support
-from support import DEFAULT_SERVER, DEFAULT_TOOL, FakeApprovals, make_gateway, make_session, make_store, simple_policy
+from support import (
+    DEFAULT_SERVER,
+    DEFAULT_TOOL,
+    FakeApprovals,
+    make_gateway,
+    make_session,
+    make_store,
+    simple_policy,
+)
 
 
 def _limit_setup(tmp_path, *, max_calls: int, spend_limit: float = 0.0, cost: float = 0.0, granted=True):
@@ -25,7 +33,7 @@ def _limit_setup(tmp_path, *, max_calls: int, spend_limit: float = 0.0, cost: fl
 
 
 def test_t12_call_limit_three_pass_fourth_budget(tmp_path):
-    gateway, session, store, _ = _limit_setup(tmp_path, max_calls=3)
+    gateway, session, _store, _ = _limit_setup(tmp_path, max_calls=3)
     codes = [
         gateway.call(session, DEFAULT_SERVER, DEFAULT_TOOL, {}).code
         for _ in range(4)
@@ -58,7 +66,7 @@ def test_t13_spend_limit_fourth_denied_with_denied_line(tmp_path):
 
 
 def test_t14_concurrent_calls_at_the_limit(tmp_path):
-    gateway, session, store, _ = _limit_setup(tmp_path, max_calls=1)
+    gateway, session, _store, _ = _limit_setup(tmp_path, max_calls=1)
     barrier = threading.Barrier(2)
     codes: list[str] = []
 
@@ -90,7 +98,8 @@ def test_sp2_two_processes_two_conditional_updates(tmp_path):
     store = make_store(tmp_path)
     _, session = make_session(store, max_calls=2, ttl_s=3600.0)
     code = SP2_WORKER.format(project=str(support.PROJECT_ROOT))
-    import os, time
+    import os
+    import time
 
     procs = []
     for _ in range(4):
@@ -102,7 +111,8 @@ def test_sp2_two_processes_two_conditional_updates(tmp_path):
         )
         procs.append(
             subprocess.run(
-                [sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=60
+                [sys.executable, "-c", code], env=env, capture_output=True, text=True,
+                timeout=60, check=False,
             )
         )
     outs = [p.stdout.strip() for p in procs]

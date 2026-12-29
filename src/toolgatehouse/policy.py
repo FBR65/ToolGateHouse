@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import datetime as _dt
 import getpass
+from collections.abc import Mapping, Sequence
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 import yaml
 
@@ -18,10 +19,9 @@ from .core import (
     PolicyError,
     PolicyServer,
     PolicyTool,
-    ToolGateError,
     ToolDefinition,
-    is_redacted_name,
     confirmation_hash,
+    is_redacted_name,
 )
 
 _VALID_TAGS = frozenset({"private", "untrusted", "external", "write"})
@@ -234,7 +234,7 @@ def _validated_tool(entry: Any, composer: Any) -> PolicyTool:
                     composer, f"{kind} verlangt eine Liste von Hostnamen oder Domains bei {field_name}.",
                     tool=tool_name, key=field_name,
                 )
-        checked_rules[field_name] = {"kind": kind, "value": value if kind != "path_within" else value}
+        checked_rules[field_name] = {"kind": kind, "value": value}
 
     confirmed = entry.get("confirmed_sha256")
     confirmed_str = "" if confirmed is None else str(confirmed)
@@ -370,7 +370,7 @@ def confirm_policy(
         definition.definition_sha256, scope, tags, approval, cost, rules
     )
     entry["confirmed_by"] = getpass.getuser()
-    entry["confirmed_at"] = _dt.datetime.now(_dt.timezone.utc).replace(
+    entry["confirmed_at"] = _dt.datetime.now(_dt.UTC).replace(
         microsecond=0
     ).isoformat().replace("+00:00", "Z")
     _tool_entry(doc, tool_name, replace=entry)

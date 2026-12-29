@@ -31,7 +31,7 @@ def test_t15_session_still_valid_after_short_wait(tmp_path):
 
 def test_t74_after_revoke_every_call_is_expired(tmp_path):
     gateway, store = _setup(tmp_path)
-    token, session = make_session(store)
+    _, session = make_session(store)
     assert store.revoke_session(session.id, time.time())
     fresh = store.get_session(session.id)
     assert fresh is not None and fresh.expires_at < time.time()

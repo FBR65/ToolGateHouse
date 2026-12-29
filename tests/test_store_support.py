@@ -2,7 +2,6 @@
 
 import sqlite3
 import time
-from pathlib import Path
 
 import support
 from support import make_store
@@ -13,14 +12,14 @@ class FakeSession:
 
 
 def store_table_names(tmp_path) -> set[str]:
-    store = make_store(tmp_path)
+    make_store(tmp_path)
     conn = sqlite3.connect(str(tmp_path / "sessions.db"))
     names = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     conn.close()
     return names
 
 
-def test_store_has_sessions_and_approvals(tmp_path):
+def test_store_has_sessions_and_approvals(tmp_path) -> None:
     names = store_table_names(tmp_path)
     assert "sessions" in names
     assert "approvals" in names

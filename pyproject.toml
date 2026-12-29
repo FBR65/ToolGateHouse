@@ -22,6 +22,7 @@ dev = [
     "pytest-asyncio",
     "pytest-cov",
     "mypy",
+    "types-pyyaml",
     "ruff",
     "hypothesis",
     "mutmut",

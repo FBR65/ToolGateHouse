@@ -10,6 +10,7 @@ from support import (
     make_store,
     simple_policy,
 )
+
 from toolgatehouse.core import PolicyServer
 
 TOOL2 = "t2"

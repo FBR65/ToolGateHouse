@@ -11,9 +11,10 @@ import json
 import os
 import re
 import threading
-from datetime import datetime, timezone
+from collections.abc import Mapping
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 import httpx
 
@@ -57,17 +58,17 @@ def _path_lock(audit_path: str) -> threading.Lock:
 
 def now_ts() -> str:
     """UTC-Zeitstempel im Format YYYY-MM-DDTHH:MM:SSZ (R43)."""
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _parse_ts(ts: str) -> datetime | None:
     """Zeitstempel strikt nach R43 oder None."""
     if not isinstance(ts, str) or not _TS_PATTERN.match(ts):
         return None
-    return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
 
 
-def entry_without_hash(entry: Mapping[str, Any]) -> dict:
+def entry_without_hash(entry: Mapping[str, Any]) -> dict[str, Any]:
     """Die Zeile ohne entry_hash — die Einheit des entry_hash nach R44."""
     return {key: entry[key] for key in entry if key != "entry_hash"}
 
@@ -107,7 +108,7 @@ class AuditChain:
     # Schreiben
     # ------------------------------------------------------------------
 
-    def write(self, entry: dict) -> None:
+    def write(self, entry: dict[str, Any]) -> None:
         """Hängt eine Zeile an und setzt den Anker (R47).
 
         Löst LineWriteFailed aus, wenn die Zeile nicht entstehen kann; danach
@@ -135,7 +136,7 @@ class AuditChain:
         finally:
             os.close(fd)
 
-    def _read_tail(self) -> dict | None:
+    def _read_tail(self) -> dict[str, Any] | None:
         try:
             with open(self._audit_path, "r", encoding="utf-8") as handle:
                 lines = [line for line in handle.read().splitlines() if line.strip()]
@@ -143,15 +144,16 @@ class AuditChain:
             return None
         if not lines:
             return None
-        return json.loads(lines[-1])
+        last: dict[str, Any] = json.loads(lines[-1])
+        return last
 
-    def _append_locked(self, entry: dict) -> dict:
+    def _append_locked(self, entry: dict[str, Any]) -> dict[str, Any]:
         """liest, setzt prev und schreibt — unter flock (R68)."""
         last = self._read_tail()
         seq = 1 if last is None else int(last["seq"]) + 1
         prev = _EMPTY_PREV if last is None else str(last["entry_hash"])
         stamp = now_ts()
-        candidate = dict(entry)
+        candidate: dict[str, Any] = dict(entry)
         candidate["seq"] = seq
         candidate["ts"] = stamp
         candidate["prev"] = prev
@@ -174,11 +176,10 @@ class AuditChain:
         try:
             if self._anchor_path:
                 lock = _path_lock(self._anchor_path)
-                with lock:
-                    with open(self._anchor_path, "a", encoding="utf-8") as handle:
-                        handle.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
-                        handle.flush()
-                        os.fsync(handle.fileno())
+                with lock, open(self._anchor_path, "a", encoding="utf-8") as handle:
+                    handle.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
+                    handle.flush()
+                    os.fsync(handle.fileno())
                 return
             if self._anchor_url:
                 response = httpx.post(self._anchor_url, json=entry, timeout=self._timeout_s)
@@ -197,8 +198,8 @@ class AuditChain:
 # ---------------------------------------------------------------------------
 
 
-def _read_lines(path: str) -> list[dict]:
-    out: list[dict] = []
+def _read_lines(path: str) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
     with open(path, "r", encoding="utf-8") as handle:
         for line in handle:
             if line.strip():
@@ -206,7 +207,7 @@ def _read_lines(path: str) -> list[dict]:
     return out
 
 
-def _read_anchor_entries(target: str, timeout_s: float) -> list[dict]:
+def _read_anchor_entries(target: str, timeout_s: float) -> list[dict[str, Any]]:
     """Liest Ankerdatei oder Anker-URL (R47; ein Lesefehler gilt als falsche Prüfung)."""
     if target.startswith(("http://", "https://")):
         response = httpx.get(target, timeout=timeout_s)
@@ -235,7 +236,7 @@ def verify_chain(audit_path: str) -> tuple[bool, str]:
         return True, "Das Protokoll ist leer; die Kette gilt als gültig."
 
     prev: str = _EMPTY_PREV
-    queues: dict[tuple[str, str, str], list[tuple[int, dict]]] = {}
+    queues: dict[tuple[str, str, str], list[tuple[int, dict[str, Any]]]] = {}
     for index, line in enumerate(lines, start=1):
         if any(column not in line for column in _COLUMNS):
             return False, f"Zeile {index}: es fehlt ein Pflichtfeld."
@@ -329,5 +330,5 @@ def verify_anchor(audit_path: str, anchor_target: str, timeout_s: float) -> tupl
     return True, f"Die Kette ist gültig und der Anker deckt sie ({n} Zeilen)."
 
 
-def _pair_key(line: dict) -> tuple[str, str, str]:
+def _pair_key(line: dict[str, Any]) -> tuple[str, str, str]:
     return (str(line["session"]), str(line["server"]), str(line["tool"]))

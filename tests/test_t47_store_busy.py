@@ -1,10 +1,10 @@
 """T47: Der Speicherblock endet in store_busy (R26, R57)."""
 
 import sqlite3
-import time
 
 import support
-from support import DEFAULT_SERVER, DEFAULT_TOOL, make_gateway, make_session
+from support import DEFAULT_SERVER, DEFAULT_TOOL, make_gateway
+
 from toolgatehouse.store import Store
 
 
