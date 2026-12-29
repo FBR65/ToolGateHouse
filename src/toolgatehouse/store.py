@@ -1,14 +1,130 @@
-"""Ablage: Sitzungen und Freigaben in SQLite mit WAL und busy_timeout (R57)."""
+"""Ablage: Sitzungen und Freigaben in SQLite mit WAL und busy_timeout (R25, R57).
+
+Zeiten liegen als Unix-Epochen (float), damit die bedingten Transaktionen aus
+R26 exakt vergleichen können. Die Protokollzeit im audit.py bleibt im Format
+aus R43.
+"""
 
 from __future__ import annotations
 
+import sqlite3
+import uuid
+from typing import Any, Sequence
+
+from .core import SessionRecord, StoreBusy, ToolGateError
+
+_SCHEMA = """
+CREATE TABLE IF NOT EXISTS sessions (
+    id TEXT PRIMARY KEY,
+    subject TEXT NOT NULL,
+    scopes TEXT NOT NULL,
+    max_calls INTEGER NOT NULL,
+    spend_limit REAL NOT NULL,
+    calls INTEGER NOT NULL DEFAULT 0,
+    spent REAL NOT NULL DEFAULT 0,
+    created_at REAL NOT NULL,
+    expires_at REAL NOT NULL,
+    token_sha256 TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS approvals (
+    id TEXT PRIMARY KEY,
+    digest TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    server TEXT NOT NULL,
+    tool TEXT NOT NULL,
+    args_redacted TEXT NOT NULL,
+    args_sha256 TEXT NOT NULL,
+    state TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    expires_at TEXT,
+    decided_by TEXT,
+    decided_at TEXT,
+    request_reason TEXT NOT NULL,
+    decision_reason TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_approvals_digest
+    ON approvals (digest, state);
+CREATE INDEX IF NOT EXISTS idx_sessions_token
+    ON sessions (token_sha256);
+"""
+
 
 class Store:
+    """Sitzungs- und Freigabeablage; der Kern ruft die bedingten Transaktionen (R26)."""
+
     def __init__(self, path: str, busy_timeout_ms: int = 5000) -> None:
-        raise NotImplementedError("ST1: Ablage")
+        self._path = path
+        self._busy_timeout_ms = busy_timeout_ms
+        self._conn = self._new_connection()
+
+    @property
+    def path(self) -> str:
+        return self._path
+
+    @property
+    def busy_timeout_ms(self) -> int:
+        return self._busy_timeout_ms
+
+    def _new_connection(self) -> sqlite3.Connection:
+        conn = sqlite3.connect(self._path, timeout=self._busy_timeout_ms / 1000.0)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA journal_mode=WAL")  # R57
+        conn.execute(f"PRAGMA busy_timeout={int(self._busy_timeout_ms)}")  # R57
+        return conn
+
+    def close(self) -> None:
+        self._conn.close()
 
     def ensure_schema(self) -> None:
-        raise NotImplementedError("ST1: Ablage")
+        self._executescript(_SCHEMA)
+        self._commit()
+
+    # ------------------------------------------------------------------
+    # Gemeinsame Laufbahn
+    # ------------------------------------------------------------------
+
+    def _executescript(self, script: str) -> None:
+        try:
+            self._conn.executescript(script)
+        except sqlite3.OperationalError as exc:
+            self._conn.rollback()
+            self._raise_busy(exc)
+
+    def _commit(self) -> None:
+        try:
+            self._conn.commit()
+        except sqlite3.OperationalError as exc:
+            self._conn.rollback()
+            self._raise_busy(exc)
+
+    @staticmethod
+    def _raise_busy(exc: sqlite3.OperationalError) -> None:
+        text = str(exc).lower()
+        if "locked" in text or "busy" in text:
+            raise StoreBusy(
+                "Die Datenbank ist gesperrt; die Buchung endet nach busy_timeout."
+            ) from exc
+        raise ToolGateError("store", f"Die Datenbank meldet einen Fehler: {exc}") from exc
+
+    def _work(self, sql: str, params: Sequence[Any]) -> int:
+        """Schreibt und liefert betroffene Zeilen; Sperrfehler werden StoreBusy (R26)."""
+        try:
+            cursor = self._conn.execute(sql, tuple(params))
+            self._commit()
+            return max(0, int(cursor.rowcount))
+        except sqlite3.OperationalError as exc:
+            self._conn.rollback()
+            self._raise_busy(exc)
+
+    def _fetch_one(self, sql: str, params: Sequence[Any]) -> sqlite3.Row | None:
+        try:
+            return self._conn.execute(sql, tuple(params)).fetchone()
+        except sqlite3.OperationalError as exc:
+            self._raise_busy(exc)
+
+    # ------------------------------------------------------------------
+    # Sitzungen (R21, R25, R26, R67)
+    # ------------------------------------------------------------------
 
     def create_session(
         self,
@@ -21,4 +137,92 @@ class Store:
         ttl_s: float,
         now: float,
     ) -> str:
-        raise NotImplementedError("ST1: Ablage")
+        session_id = uuid.uuid4().hex
+        self._work(
+            "INSERT INTO sessions"
+            " (id, subject, scopes, max_calls, spend_limit, calls, spent,"
+            "  created_at, expires_at, token_sha256)"
+            " VALUES (?, ?, ?, ?, ?, 0, 0, ?, ?, ?)",
+            (
+                session_id,
+                subject,
+                ",".join(scopes),
+                int(max_calls),
+                float(spend_limit),
+                float(now),
+                float(now + ttl_s),
+                token_sha256,
+            ),
+        )
+        return session_id
+
+    def get_session(self, session_id: str) -> SessionRecord | None:
+        row = self._fetch_one("SELECT * FROM sessions WHERE id = ?", (session_id,))
+        return self._to_record(row)
+
+    def get_session_by_token_sha(self, token_sha256: str) -> SessionRecord | None:
+        """Findet die Sitzung zum sha256 des Tokens (R22); sonst None."""
+        row = self._fetch_one(
+            "SELECT * FROM sessions WHERE token_sha256 = ? ORDER BY created_at DESC LIMIT 1",
+            (token_sha256,),
+        )
+        return self._to_record(row)
+
+    def revoke_session(self, session_id: str, now: float) -> bool:
+        """Setzt expires_at in die Vergangenheit (R67)."""
+        rows = self._work(
+            "UPDATE sessions SET expires_at = ? WHERE id = ?",
+            (float(now) - 1.0, session_id),
+        )
+        return rows > 0
+
+    # ------------------------------------------------------------------
+    # Bedingte Transaktionen aus R26
+    # ------------------------------------------------------------------
+
+    def book_call(self, session_id: str, now: float) -> bool:
+        """UPDATE aus R26: nur bei gültiger Frist und freiem Zähler."""
+        rows = self._work(
+            "UPDATE sessions SET calls = calls + 1"
+            " WHERE id = ? AND expires_at > ? AND calls < max_calls",
+            (session_id, float(now)),
+        )
+        return rows > 0
+
+    def read_spent(self, session_id: str) -> float:
+        """Liest die gebuchten Ausgaben (R23, R49)."""
+        row = self._fetch_one("SELECT spent FROM sessions WHERE id = ?", (session_id,))
+        if row is None:
+            return 0.0
+        return float(row["spent"])
+
+    def book_spend(self, session_id: str, amount: float) -> bool:
+        """Bedingte Ausgabenbuchung aus R26."""
+        rows = self._work(
+            "UPDATE sessions SET spent = spent + ?"
+            " WHERE id = ? AND spent + ? <= spend_limit",
+            (float(amount), session_id, float(amount)),
+        )
+        return rows > 0
+
+    # ------------------------------------------------------------------
+    # Zeilenabbild
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _to_record(row: sqlite3.Row | None) -> SessionRecord | None:
+        if row is None:
+            return None
+        scopes = tuple(name for name in str(row["scopes"]).split(",") if name)
+        return SessionRecord(
+            id=row["id"],
+            subject=row["subject"],
+            scopes=scopes,
+            max_calls=int(row["max_calls"]),
+            spend_limit=float(row["spend_limit"]),
+            calls=int(row["calls"]),
+            spent=float(row["spent"]),
+            created_at=float(row["created_at"]),
+            expires_at=float(row["expires_at"]),
+            token_sha256=row["token_sha256"],
+        )
