@@ -166,10 +166,13 @@ class FakeApprovals:
         granted: bool = True,
         unreachable: bool = False,
         digest_override: str | None = None,
+        initial_state: str | None = None,
     ):
         self.created: list[dict] = []
         self.consumed: list[str] = []
-        self._granted = granted
+        if initial_state is None:
+            initial_state = "granted" if granted else "pending"
+        self._initial_state = initial_state
         self._unreachable = unreachable
         self._digest_override = digest_override
         self._counter = 0
@@ -188,7 +191,7 @@ class FakeApprovals:
             }
         )
         self._counter += 1
-        state = "granted" if self._granted else "pending"
+        state = self._initial_state
         returned = self._digest_override if self._digest_override is not None else digest
         return tgh_core.ApprovalResponse(
             id=f"req-{self._counter}",

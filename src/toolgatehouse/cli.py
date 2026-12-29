@@ -13,6 +13,8 @@ import sys
 import time
 from collections.abc import Sequence
 
+import yaml
+
 from . import audit as _audit
 from . import policy as _policy
 from .config import Config, from_env
@@ -44,6 +46,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
     except PolicyFileError as exc:
         print(f"Die Policy-Datei ist fehlerhaft: {exc.message}", file=sys.stderr)
+        return 2
+    except yaml.YAMLError as exc:
+        print(f"Das YAML liess sich nicht lesen: {exc}", file=sys.stderr)
         return 2
     except FileNotFoundError as exc:
         print(f"Die Datei liess sich nicht lesen: {exc}", file=sys.stderr)
