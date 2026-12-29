@@ -75,6 +75,23 @@ def test_book_call_respects_expiry_and_limit(tmp_path):
     assert store.book_call(session_id2, now + 2) is False  # Frist abgelaufen
 
 
+def test_book_call_at_exact_expiry_is_no_hit(tmp_path):
+    """R26: die bedingte Transaktion verlangt expires_at > now streng; gleich
+    abgelaufende Fristen zählen nicht mehr."""
+    store = make_store(tmp_path)
+    now = time.time()
+    session_id = store.create_session(
+        subject="b",
+        scopes=(),
+        max_calls=5,
+        spend_limit=0.0,
+        token_sha256="e" * 64,
+        ttl_s=0.0,
+        now=now,
+    )
+    assert store.book_call(session_id, now) is False
+
+
 def test_book_spend_conditional(tmp_path):
     store = make_store(tmp_path)
     now = time.time()

@@ -44,14 +44,14 @@ MUTANTS = [
         "src/toolgatehouse/audit.py",
         "if seq > n:\n            if entry_ts < first_ts:",
         "if seq > n:\n            if entry_ts <= first_ts:",
-        "tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail",
+        "tests/test_verify_messages.py::test_anchor_entry_beyond_end_with_equal_ts_is_false",
         "R48: Anker-Alterungsregel beim Grenzfall gleichen Zeitstempels drehen",
     ),
     (
         "src/toolgatehouse/store.py",
         '" WHERE id = ? AND expires_at > ? AND calls < max_calls",',
         '" WHERE id = ? AND expires_at >= ? AND calls < max_calls",',
-        "tests/test_t47_store_busy.py::test_t47_after_lock_release_calls_pass_again",
+        "tests/test_store_support.py::test_book_call_at_exact_expiry_is_no_hit",
         "R26: Fristgrenze des Aufrufzählers umdrehen",
     ),
 ]
