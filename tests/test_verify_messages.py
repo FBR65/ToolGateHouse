@@ -8,6 +8,7 @@ import json
 import time
 from pathlib import Path
 
+import support
 from toolgatehouse import audit as tgh_audit
 from toolgatehouse.core import AnchorSendFailed  # noqa: F401 (Schichtbezug)
 
@@ -89,10 +90,23 @@ def test_verify_leftover_allowed_reports_open_pair(tmp_path):
     assert not ok and "offen" in message
 
 
-def test_verify_anchor_entry_beyond_end_with_fresh_ts(tmp_path):
+def test_anchor_entry_beyond_end_with_fresh_ts(tmp_path):
     path, anchor = build_chain(tmp_path, count=1)
     entries = [json.loads(line) for line in anchor.read_text(encoding="utf-8").splitlines() if line.strip()]
     entries.append({"seq": 99, "entry_hash": "f" * 64, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    anchor.write_text("\n".join(json.dumps(entry) for entry in entries) + "\n", encoding="utf-8")
+    ok, message = tgh_audit.verify_anchor(str(path), str(anchor), 2.0)
+    assert not ok and "jenseits" in message
+
+
+def test_anchor_entry_beyond_end_with_equal_ts_is_false(tmp_path):
+    """R48: zulässig sind nur Einträge STRIKT älter als die erste Zeile; ein
+    gleich alter Eintrag jenseits des Kettenendes bleibt falsch (offener Befund
+    Nit 3 der Runde 20 bestätigt dieses Verhalten)."""
+    path, anchor = build_chain(tmp_path, count=1)
+    first_ts = support.read_audit(path)[0]["ts"]
+    entries = [json.loads(line) for line in anchor.read_text(encoding="utf-8").splitlines() if line.strip()]
+    entries.append({"seq": len(entries) + 1, "entry_hash": "f" * 64, "ts": first_ts})
     anchor.write_text("\n".join(json.dumps(entry) for entry in entries) + "\n", encoding="utf-8")
     ok, message = tgh_audit.verify_anchor(str(path), str(anchor), 2.0)
     assert not ok and "jenseits" in message
