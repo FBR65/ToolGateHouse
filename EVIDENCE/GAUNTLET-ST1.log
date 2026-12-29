@@ -1,0 +1,32 @@
+=== ST1 GAUNTLET FINAL RUN (2026-12-29T22:35:43Z) ===
+
+--- uv run pytest (volle Suite)
+..............                                                           [100%]
+158 passed in 7.61s
+
+--- uv run ruff check .
+All checks passed!
+
+--- uv run mypy src
+Success: no issues found in 7 source files
+
+--- uv run pytest --cov (Branchabdeckung)
+_______________ coverage: platform linux, python 3.14.7-final-0 ________________
+Name                            Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------
+src/toolgatehouse/__init__.py       1      0      0      0   100%
+src/toolgatehouse/audit.py        209      9     76      6    95%   143-144, 167-168, 187, 205->204, 215, 218, 313, 322
+src/toolgatehouse/cli.py          128     10     24      5    90%   42-43, 145-146, 154-157, 159-160, 197-198
+src/toolgatehouse/config.py        66      2     12      2    95%   64, 71
+src/toolgatehouse/core.py         493     16    194     19    95%   160, 164-165, 167, 174, 180, 188, 190, 265, 410->412, 422, 465, 666->672, 668->672, 683, 819->823, 826, 846->848, 872, 899, 905
+src/toolgatehouse/policy.py       258     27    152     26    86%   85, 88-93, 103, 106, 111, 128, 134->136, 149, 165, 180, 185, 191, 196, 201, 205, 210, 216, 228-233, 285, 301, 310, 319->328, 329, 397, 425, 450
+src/toolgatehouse/store.py        100     12      8      2    87%   65, 69, 96-98, 104-106, 115, 132-133, 209
+---------------------------------------------------------------------------
+TOTAL                            1255     76    466     60    92%
+
+--- scripts/mutants_st1.py (manuelle Mutanten)
+
+--- scripts/verify_st1_realrun.py (echte Ausführung)
+PASS  audit verify --anchor nach dem Widerruf: besteht
+PASS  audit verify ohne Anker: besteht
+13/13 Pruefungen PASS

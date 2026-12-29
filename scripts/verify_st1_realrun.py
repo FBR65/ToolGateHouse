@@ -13,8 +13,8 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import shutil
 import secrets
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -151,7 +151,7 @@ def main() -> int:
         for key, value in env.items():
             if key.startswith("TGH_"):
                 os.environ[key] = value
-        from toolgatehouse import audit, config, core, policy, store  # noqa: E402
+        from toolgatehouse import audit, config, core, policy, store
 
         cfg = config.from_env()
         manifest_obj = core.Manifest.from_file(cfg.manifest_path)
@@ -216,4 +216,4 @@ class _NoApprovals:
 
 if __name__ == "__main__":
     sys.exit(main())
-    del secrets, time  # noqa: F821 (bewusst ungenutzt: Token entsteht in der CLI)
+    del secrets, time
