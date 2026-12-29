@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.mutmut_cache/
+mutants/
+*.db
+*.db-wal
+*.db-shm
+audit.jsonl
+manifest.json
+policies/*.yaml
+!policies/.gitkeep
