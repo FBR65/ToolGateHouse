@@ -1,0 +1,6 @@
+KILLED    1: R45: eingebautes Geheimnismuster verliert die Kleinschreibung (Killer: tests/test_t23_t52_redaction_limits.py)
+KILLED    2: R49: Lesegrenze der Ausgaben wird zur Minusgrenze (Killer: tests/test_t12_budget.py::test_t13_spend_limit_fourth_denied_with_denied_line)
+KILLED    3: R44: falsche Kodierung des entry_hash (Killer: tests/test_chain_anchor.py::test_t21_entry_hash_recomputes_from_line_without_entry_hash)
+KILLED    4: R48: Anker-Alterungsregel beim Grenzfall gleichen Zeitstempels drehen (Killer: tests/test_verify_messages.py::test_anchor_entry_beyond_end_with_equal_ts_is_false)
+KILLED    5: R26: Fristgrenze des Aufrufzählers umdrehen (Killer: tests/test_store_support.py::test_book_call_at_exact_expiry_is_no_hit)
+5/5 Mutanten getötet; alle Reste per git geprüft.

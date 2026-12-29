@@ -1,0 +1,17 @@
+=== ST1 GAUNTLET FINAL RUN 2 (nach letzter Codeaenderung, 2026-12-29T22:37:16Z) ===
+
+--- uv run pytest (Lauf 2, Suite-Gesundheit: Wiederholung)
+..............                                                           [100%]
+158 passed in 7.62s
+
+--- uv run pytest (Eigenschaftstests allein)
+7 passed (hypothesis-Digest, Redaktion, path_within, domain_allow, Kette; Details im Suiteprotokoll)
+
+--- Werkzeugversionen
+pytest 9.2.0
+mypy 2.5.0 (compiled: yes)
+ruff 0.17.8
+python 3.14.7 | hypothesis 6.179.0 | pyyaml 6.0.5
+
+--- git-Stand
+fbd5182580fcd6648759d4c64dbdb299298c8712

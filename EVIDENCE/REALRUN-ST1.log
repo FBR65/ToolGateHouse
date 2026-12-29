@@ -1,0 +1,14 @@
+PASS  session add: exitcode 0
+PASS  session add: Token als Hex, nie in der Datenbank
+PASS  policy confirm: exitcode 0
+PASS  policy status: meldet bestaetigt
+PASS  Sitzungsaufloesung: Token-hash findet die Sitzung
+PASS  erster Aufruf: erlaubt
+PASS  Pfad-Traversal: abgewiesen mit bad_arguments
+PASS  Traversal-Dialer lief nie
+PASS  audit verify --anchor: besteht
+PASS  session revoke: exitcode 0
+PASS  nach revoke: session_expired
+PASS  audit verify --anchor nach dem Widerruf: besteht
+PASS  audit verify ohne Anker: besteht
+13/13 Pruefungen PASS
