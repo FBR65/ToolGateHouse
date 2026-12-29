@@ -171,8 +171,9 @@ indem sie nicht fiel. Handgeschriebene Mutanten erhalten laut Skill keine
 
 ## 7. Source State
 
-- HEAD: `fbd5182` (Baum: siehe `git log`), Branch `main`, Repo
-  `~/projects/ToolGateHouse`.
+- HEAD zum Zeitpunkt der finalen Läufe: `fbd5182`; jetziger HEAD `b22bbaf`
+  fügt danach nur EVIDENCE-Dateien und den Wächtertest hinzu (kein Quellcode).
+- Branch `main`, Repo `~/projects/ToolGateHouse`.
 - Werkzeuge: uv 0.12.5, pytest 9.2.0, mypy 2.5.0, ruff 0.17.8, hypothesis
   6.179.0, PyYAML 6.0.5, types-pyyaml 6.0.12, Python 3.14.7 (Linux).
 - Reproduktion aller Schichten: `uv run pytest`, `uv run mypy src`,
