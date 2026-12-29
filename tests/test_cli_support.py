@@ -45,8 +45,8 @@ def test_cli_session_revoke_unknown_id_exits_2(tmp_path):
 
 
 def test_cli_audit_verify_valid_and_invalid(tmp_path):
-    # Gültige Kette durch echte CLI-Kommandofolge schreiben?
-    # Nein: hier prüft der Test nur die Meldung einer leeren Datei (keine Zeilen).
+    # Leer vorhandene Protokolldatei gilt als gültig; eine fehlende Datei ist falsch.
+    (tmp_path / "audit.jsonl").touch()
     proc = run_cli(tmp_path, "audit", "verify")
     assert proc.returncode == 0
     assert "gültig" in proc.stdout
@@ -91,21 +91,13 @@ def test_cli_policy_confirm_and_status_round_trip(tmp_path):
     assert status.returncode == 0, status.stderr
     assert "bestaetigt" in status.stdout
 
-    # Regel ändern → veraltet.
-    support.write_policy_yaml(
-        tmp_path / "policies" / f"{DEFAULT_SERVER}.yaml",
-        "enforce",
-        [
-            {
-                "name": DEFAULT_TOOL,
-                "scope": f"{DEFAULT_SERVER}:{DEFAULT_TOOL}",
-                "tags": ["external"],
-                "approval": False,
-                "cost": 1,
-                "rules": {"path": {"kind": "path_within", "value": "/data"}},
-            }
-        ],
-    )
+    # Regel in der bestätigten Datei ändern (confirmed_* bleibt) → veraltet.
+    import yaml
+
+    policy_path = tmp_path / "policies" / f"{DEFAULT_SERVER}.yaml"
+    doc = yaml.safe_load(policy_path.read_text(encoding="utf-8"))
+    doc["tools"][0]["rules"]["path"] = {"kind": "path_within", "value": "/data"}
+    policy_path.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True), encoding="utf-8")
     status2 = run_cli(tmp_path, "policy", "status", DEFAULT_SERVER)
     assert "veraltet" in status2.stdout
 

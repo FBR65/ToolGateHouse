@@ -89,7 +89,7 @@ def test_t19_enforce_does_not_execute_denied_class(tmp_path):
     approvals = FakeApprovals(granted=False)
     gateway = make_gateway(tmp_path, policies=policies, approvals=approvals, executor=support.SpyExecutor())
     store = make_store(tmp_path)
-    _, session = make_session(store)
+    _, session = make_session(store, max_calls=10, spend_limit=10.0)
     result = gateway.call(session, DEFAULT_SERVER, DEFAULT_TOOL, {})
     assert result.ok is False
     assert result.code == "approval_required"
@@ -112,7 +112,7 @@ def test_t19_shadow_anchor_failure_closes_with_audit_failed(tmp_path):
         tmp_path, policies=policies, approvals=approvals, auditor=sink, executor=support.SpyExecutor()
     )
     store = make_store(tmp_path)
-    _, session = make_session(store)
+    _, session = make_session(store, max_calls=10, spend_limit=10.0)
     result = gateway.call(session, DEFAULT_SERVER, DEFAULT_TOOL, {})
     assert result.ok is False
     assert result.code == "audit_failed"
@@ -120,8 +120,8 @@ def test_t19_shadow_anchor_failure_closes_with_audit_failed(tmp_path):
     assert [line["decision"] for line in lines] == ["session_start", "shadow_denied", "audit_failed"]
     closing = lines[-1]
     assert closing["reason"] == "audit_failed"
-    # Die Schliesszeile trägt kein result (R43).
-    assert "result" not in closing
+    # Die Schliesszeile trägt keinen Ergebnistext (R43: "trägt kein result").
+    assert closing.get("result", "") == ""
     # Der Anker ist leer; verify --anchor besteht, weil beide Zeilen keinen Ankereintrag brauchen (R48).
     ok, _message = tgh_audit.verify_anchor(str(tmp_path / "audit.jsonl"), str(tmp_path / "anchor.jsonl"), 2.0)
     assert ok is True

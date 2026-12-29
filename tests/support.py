@@ -21,6 +21,8 @@ from toolgatehouse import core as tgh_core
 from toolgatehouse import policy as tgh_policy
 from toolgatehouse import store as tgh_store
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
 # ---------------------------------------------------------------------------
 # Referenzformeln (aus dem SPEC gebaut, nicht aus dem Code)
 # ---------------------------------------------------------------------------
@@ -293,6 +295,23 @@ def make_manifest(server_id: str = DEFAULT_SERVER, *, tool: str = DEFAULT_TOOL, 
     return tgh_core.Manifest(servers=definitions)
 
 
+def make_manifest_multi(
+    server_id: str, schemas: dict[str, dict]
+) -> tgh_core.Manifest:
+    """Mehrere Werkzeuge je Manifest; alle Hashes identisch ('d'*64)."""
+    tools: dict[str, tgh_core.ToolDefinition] = {}
+    for name, schema in schemas.items():
+        tools[name] = tgh_core.ToolDefinition(
+            server=server_id,
+            name=name,
+            description="Testwerkzeug",
+            input_schema=schema,
+            annotations={},
+            definition_sha256="d" * 64,
+        )
+    return tgh_core.Manifest(servers={server_id: tools})
+
+
 def make_store(tmp_path: Path, *, busy: int = 5000) -> tgh_store.Store:
     store = tgh_store.Store(str(tmp_path / "sessions.db"), busy_timeout_ms=busy)
     store.ensure_schema()
@@ -355,7 +374,23 @@ def make_gateway(
 
         anchor = anchor_path or (tmp_path / "anchor.jsonl")
         chain = audit_path or (tmp_path / "audit.jsonl")
-        auditor = audit.AuditChain(str(chain), anchor_path=str(anchor))
+        if audit_path is not None or anchor_path is not None:
+            auditor = audit.AuditChain(str(chain), anchor_path=str(anchor))
+        elif config is not None and config.anchor_path:
+            auditor = audit.AuditChain(
+                config.audit_path,
+                anchor_path=config.anchor_path,
+                anchor_url=config.anchor_url,
+                timeout_s=config.anchor_timeout_s,
+            )
+        elif config is not None and config.anchor_url:
+            auditor = audit.AuditChain(
+                config.audit_path,
+                anchor_url=config.anchor_url,
+                timeout_s=config.anchor_timeout_s,
+            )
+        else:
+            auditor = audit.AuditChain(str(chain), anchor_path=str(anchor))
     return tgh_core.Gateway(
         config=config,
         manifest=manifest,
@@ -413,7 +448,7 @@ def env_for_cli(tmp_path: Path) -> dict[str, str]:
         "TGH_SERVERS_FILE": str(tmp_path / "servers.yaml"),
         "TGH_AUDIT_PATH": str(tmp_path / "audit.jsonl"),
         "TGH_ANCHOR_PATH": str(tmp_path / "anchor.jsonl"),
-        "PYTHONPATH": str(PROJECT_ROOT / "src"),
+        "PYTHONPATH": str(Path(__file__).resolve().parent.parent / "src"),
         "PYTHONDONTWRITEBYTECODE": "1",
     }
 

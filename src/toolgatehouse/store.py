@@ -8,6 +8,7 @@ aus R43.
 from __future__ import annotations
 
 import sqlite3
+import threading
 import uuid
 from typing import Any, Sequence
 
@@ -56,6 +57,7 @@ class Store:
         self._path = path
         self._busy_timeout_ms = busy_timeout_ms
         self._conn = self._new_connection()
+        self._write_lock = threading.Lock()
 
     @property
     def path(self) -> str:
@@ -66,7 +68,9 @@ class Store:
         return self._busy_timeout_ms
 
     def _new_connection(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(self._path, timeout=self._busy_timeout_ms / 1000.0)
+        conn = sqlite3.connect(
+            self._path, timeout=self._busy_timeout_ms / 1000.0, check_same_thread=False
+        )
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA journal_mode=WAL")  # R57
         conn.execute(f"PRAGMA busy_timeout={int(self._busy_timeout_ms)}")  # R57
@@ -85,14 +89,17 @@ class Store:
 
     def _executescript(self, script: str) -> None:
         try:
-            self._conn.executescript(script)
+            with self._write_lock:
+                self._conn.executescript(script)
+            self._commit()
         except sqlite3.OperationalError as exc:
             self._conn.rollback()
             self._raise_busy(exc)
 
     def _commit(self) -> None:
         try:
-            self._conn.commit()
+            with self._write_lock:
+                self._conn.commit()
         except sqlite3.OperationalError as exc:
             self._conn.rollback()
             self._raise_busy(exc)
@@ -109,8 +116,9 @@ class Store:
     def _work(self, sql: str, params: Sequence[Any]) -> int:
         """Schreibt und liefert betroffene Zeilen; Sperrfehler werden StoreBusy (R26)."""
         try:
-            cursor = self._conn.execute(sql, tuple(params))
-            self._commit()
+            with self._write_lock:
+                cursor = self._conn.execute(sql, tuple(params))
+                self._conn.commit()
             return max(0, int(cursor.rowcount))
         except sqlite3.OperationalError as exc:
             self._conn.rollback()
@@ -118,7 +126,8 @@ class Store:
 
     def _fetch_one(self, sql: str, params: Sequence[Any]) -> sqlite3.Row | None:
         try:
-            return self._conn.execute(sql, tuple(params)).fetchone()
+            with self._write_lock:
+                return self._conn.execute(sql, tuple(params)).fetchone()
         except sqlite3.OperationalError as exc:
             self._raise_busy(exc)
 

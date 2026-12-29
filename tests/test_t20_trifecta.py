@@ -34,11 +34,10 @@ def test_t20_three_tags_raise_trifecta(tmp_path):
         TOOL2: simple_policy(tags=("untrusted",), scope=SCOPE2).tools[DEFAULT_TOOL],
         TOOL3: simple_policy(tags=("external",), scope=SCOPE3).tools[DEFAULT_TOOL],
     }
-    gateway = make_gateway(
-        tmp_path,
-        manifest=support.make_manifest(schema=support.simple_schema()),
-        policies=_policies(tools),
+    manifest = support.make_manifest_multi(
+        DEFAULT_SERVER, {DEFAULT_TOOL: support.simple_schema(), TOOL2: support.simple_schema(), TOOL3: support.simple_schema()}
     )
+    gateway = make_gateway(tmp_path, manifest=manifest, policies=_policies(tools))
     session = _session(tmp_path, scopes=(DEFAULT_SCOPE, SCOPE2, SCOPE3))
     gateway.call(session, DEFAULT_SERVER, DEFAULT_TOOL, {})
     lines = support.read_audit(tmp_path / "audit.jsonl")
@@ -54,11 +53,10 @@ def test_t20_two_tags_no_trifecta(tmp_path):
         DEFAULT_TOOL: simple_policy(tags=("private",), scope=DEFAULT_SCOPE).tools[DEFAULT_TOOL],
         TOOL2: simple_policy(tags=("untrusted",), scope=SCOPE2).tools[DEFAULT_TOOL],
     }
-    gateway = make_gateway(
-        tmp_path,
-        manifest=support.make_manifest(schema=support.simple_schema()),
-        policies=_policies(tools),
+    manifest = support.make_manifest_multi(
+        DEFAULT_SERVER, {DEFAULT_TOOL: support.simple_schema(), TOOL2: support.simple_schema()}
     )
+    gateway = make_gateway(tmp_path, manifest=manifest, policies=_policies(tools))
     session = _session(tmp_path, scopes=(DEFAULT_SCOPE, SCOPE2, SCOPE3))
     gateway.call(session, DEFAULT_SERVER, DEFAULT_TOOL, {})
     lines = support.read_audit(tmp_path / "audit.jsonl")
@@ -73,11 +71,10 @@ def test_t20_unreachable_tools_do_not_count(tmp_path):
             tags=("external", "private"), scope="srv1:fremd"
         ).tools[DEFAULT_TOOL],
     }
-    gateway = make_gateway(
-        tmp_path,
-        manifest=support.make_manifest(schema=support.simple_schema()),
-        policies=_policies(tools),
+    manifest = support.make_manifest_multi(
+        DEFAULT_SERVER, {DEFAULT_TOOL: support.simple_schema(), TOOL2: support.simple_schema()}
     )
+    gateway = make_gateway(tmp_path, manifest=manifest, policies=_policies(tools))
     session = _session(tmp_path, scopes=(DEFAULT_SCOPE,))
     gateway.call(session, DEFAULT_SERVER, DEFAULT_TOOL, {})
     lines = support.read_audit(tmp_path / "audit.jsonl")

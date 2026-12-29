@@ -1,5 +1,6 @@
 """T59: Erweiterte Redaktionsliste macht bestätigte Regeln veraltet (R11, R45)."""
 
+import support
 from pathlib import Path
 
 from support import (
@@ -53,9 +54,9 @@ def test_t59_rule_on_now_redacted_field_is_policy_stale(tmp_path):
         tmp_path, config=config_old, manifest=manifest, policies=policies_obj
     )
     store = make_store(tmp_path)
-    _, session = make_session(store)
+    _, session = make_session(store, max_calls=10, spend_limit=10.0)
     ok = gateway.call(session, DEFAULT_SERVER, DEFAULT_TOOL, {"card": "/data/karten/x", "note": "a"})
-    assert ok.ok is True
+    assert ok.ok is True, ok.text
 
     # Nun wird TGH_REDACT_KEYS um `card` erweitert; ein Neustart meldet policy_stale.
     config_new = support.read_config(

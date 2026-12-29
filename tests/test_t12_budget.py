@@ -78,9 +78,8 @@ def test_t14_concurrent_calls_at_the_limit(tmp_path):
 SP2_WORKER = """
 import sys, hashlib, os
 sys.path.insert(0, {project!r} + "/src")
-os.environ["PYTHONHASHSEED"] = "0"
 from toolgatehouse.store import Store
-store = Store(os.environ["TGH_DB_PATH"], busy_timeout_ms=os.environ.get("TGH_BUSY_MS", "5000"))
+store = Store(os.environ["TGH_DB_PATH"], busy_timeout_ms=int(os.environ.get("TGH_BUSY_MS", "5000")))
 store.ensure_schema()
 ok = store.book_call(os.environ["TGH_SESSION_ID"], float(os.environ["TGH_NOW"]))
 print("WIN" if ok else "LOSE")

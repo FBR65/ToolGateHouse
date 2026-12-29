@@ -6,9 +6,10 @@ import sqlite3
 import subprocess
 import sys
 import threading
+from pathlib import Path
 
 import support
-from support import DEFAULT_SERVER, DEFAULT_TOOL, make_gateway, make_session
+from support import DEFAULT_SERVER, DEFAULT_TOOL, make_gateway, make_session, make_store
 from toolgatehouse import audit as tgh_audit
 from toolgatehouse.store import Store
 

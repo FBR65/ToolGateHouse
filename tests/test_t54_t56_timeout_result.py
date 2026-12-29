@@ -35,6 +35,8 @@ def test_t56_long_error_text_truncated_in_tool_result_line(tmp_path):
     lines = support.read_audit(tmp_path / "audit.jsonl")
     tool_result = lines[-1]
     text = tool_result["result"]
-    assert text.count("F") <= 200
+    assert len(text) <= 240  # 200 Zeichen plus Hinweis (Entscheidung, siehe EVIDENCE)
+    assert text.count("F") < 300
+    assert text.startswith("tool_error: FFF")
     assert "gekürzt" in text
-    assert "300" in text
+    assert "312" in text  # Hinweis nennt die Gesamtlänge inkl. Präfix

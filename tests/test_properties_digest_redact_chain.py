@@ -1,6 +1,8 @@
 """Eigenschaftstests (hypothesis): Digest, Pfadprüfung, Redaktion, Kette (R30, R45, R44-R48)."""
 
 import json
+import tempfile
+from pathlib import Path
 
 from hypothesis import given, settings
 from hypothesis import strategies as st
@@ -117,39 +119,43 @@ def test_domain_allow_is_case_insensitive_and_rejects_subdomains(domain):
 
 @settings(max_examples=8, deadline=None)
 @given(n=st.integers(min_value=1, max_value=6))
-def test_chain_of_n_lines_verifies_and_tamper_fails(tmp_path, n):
-    chain = tgh_audit.AuditChain(
-        str(tmp_path / f"prop-{n}.jsonl"),
-        anchor_path=str(tmp_path / f"prop-{n}-anchor.jsonl"),
-    )
-    for i in range(n):
-        chain.write(
-            {
-                "subject": "prop",
-                "session": "s",
-                "server": "srv1",
-                "tool": "t1",
-                "request_id": "",
-                "args_redacted": {},
-                "result": "",
-                "decision": "denied",
-                "reason": "missing_scope",
-            }
+def test_chain_of_n_lines_verifies_and_tamper_fails(n):
+    with tempfile.TemporaryDirectory() as raw:
+        base = Path(raw)
+        chain = tgh_audit.AuditChain(
+            str(base / f"prop-{n}.jsonl"),
+            anchor_path=str(base / f"prop-{n}-anchor.jsonl"),
         )
-    path = tmp_path / f"prop-{n}.jsonl"
-    ok, message = tgh_audit.verify_chain(str(path))
-    assert ok is True, message
-    ok, message = tgh_audit.verify_anchor(
-        str(path), str(tmp_path / f"prop-{n}-anchor.jsonl"), 2.0
-    )
-    assert ok is True, message
+        for i in range(n):
+            chain.write(
+                {
+                    "subject": "prop",
+                    "session": "s",
+                    "server": "srv1",
+                    "tool": "t1",
+                    "request_id": "",
+                    "args_redacted": {},
+                    "result": "",
+                    "decision": "denied",
+                    "reason": "missing_scope",
+                }
+            )
+        path = base / f"prop-{n}.jsonl"
+        ok, message = tgh_audit.verify_chain(str(path))
+        assert ok is True, message
+        ok, message = tgh_audit.verify_anchor(
+            str(path), str(base / f"prop-{n}-anchor.jsonl"), 2.0
+        )
+        assert ok is True, message
 
-    # Eine geänderte Zeile in der Mitte macht die Prüfung falsch.
-    raw = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    idx = len(raw) // 2
-    entry = json.loads(raw[idx])
-    entry["reason"] = "budget"
-    raw[idx] = json.dumps(entry, ensure_ascii=False, sort_keys=True)
-    path.write_text("\n".join(raw) + "\n", encoding="utf-8")
-    ok, _message = tgh_audit.verify_chain(str(path))
-    assert ok is False
+        # Eine geänderte Zeile in der Mitte macht die Prüfung falsch.
+        raw_lines = [
+            line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()
+        ]
+        idx = len(raw_lines) // 2
+        entry = json.loads(raw_lines[idx])
+        entry["reason"] = "budget"
+        raw_lines[idx] = json.dumps(entry, ensure_ascii=False, sort_keys=True)
+        path.write_text("\n".join(raw_lines) + "\n", encoding="utf-8")
+        ok, _message = tgh_audit.verify_chain(str(path))
+        assert ok is False
