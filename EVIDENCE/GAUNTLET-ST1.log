@@ -25,7 +25,9 @@ src/toolgatehouse/store.py        100     12      8      2    87%   65, 69, 96-9
 TOTAL                            1255     76    466     60    92%
 
 --- scripts/mutants_st1.py (manuelle Mutanten)
-
+Erster Lauf im Block oben endete mit CLEAN-FAIL (uncommitted Testdatei, kein
+Mutantenrest). Frischer Lauf an derselben Quelle fbd5182: Exit 0, 5/5 getötet —
+Volltext in EVIDENCE/MUTANTS-ST1.log (dort auch Killer je Mutant).
 --- scripts/verify_st1_realrun.py (echte Ausführung)
 PASS  audit verify --anchor nach dem Widerruf: besteht
 PASS  audit verify ohne Anker: besteht
