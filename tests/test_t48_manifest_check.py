@@ -46,9 +46,9 @@ def _test_env(tmp_path, *, changed: bool = False, extra_tool: bool = False):
 
 def test_t48_changed_definition_refuses_with_server_and_tool(tmp_path):
     """Die geänderte Definition bricht mit Server- und Werkzeugangabe ab (R64, T48)."""
-    from toolgatehouse.core import Manifest
     from toolgatehouse import discover as _discover
     from toolgatehouse import proxy as _proxy
+    from toolgatehouse.core import Manifest
     from toolgatehouse.proxy import ProxyConfigError
 
     manifest_dict, servers_entries, registry = _test_env(tmp_path, changed=True)
@@ -58,7 +58,7 @@ def test_t48_changed_definition_refuses_with_server_and_tool(tmp_path):
     ))
     listener = support_discover.RecordingListener(registry)
     try:
-        _proxy.check_upstream_manifest(entries, manifest, listener)
+        _proxy.check_upstream_manifest(entries, manifest, listener.listen)
     except ProxyConfigError as exc:
         assert SERVER_A in exc.message or SERVER_B in exc.message
         assert "t1" in exc.message
@@ -69,9 +69,9 @@ def test_t48_changed_definition_refuses_with_server_and_tool(tmp_path):
 
 def test_t48_tool_missing_from_manifest_refuses(tmp_path):
     """Ein Werkzeug, das im Manifest fehlt, verhindert den Start (R64)."""
-    from toolgatehouse.core import Manifest
     from toolgatehouse import discover as _discover
     from toolgatehouse import proxy as _proxy
+    from toolgatehouse.core import Manifest
     from toolgatehouse.proxy import ProxyConfigError
 
     manifest_dict, servers_entries, registry = _test_env(tmp_path, extra_tool=True)
@@ -81,7 +81,7 @@ def test_t48_tool_missing_from_manifest_refuses(tmp_path):
     ))
     listener = support_discover.RecordingListener(registry)
     try:
-        _proxy.check_upstream_manifest(entries, manifest, listener)
+        _proxy.check_upstream_manifest(entries, manifest, listener.listen)
     except ProxyConfigError as exc:
         assert "drei" in exc.message
         assert SERVER_B in exc.message
@@ -91,9 +91,9 @@ def test_t48_tool_missing_from_manifest_refuses(tmp_path):
 
 def test_t48_equal_definitions_pass_the_check(tmp_path):
     """Uneingeschränkt gleiche Definitionen lassen den Vergleich durch."""
-    from toolgatehouse.core import Manifest
     from toolgatehouse import discover as _discover
     from toolgatehouse import proxy as _proxy
+    from toolgatehouse.core import Manifest
 
     manifest_dict, servers_entries, registry = _test_env(tmp_path)
     manifest = Manifest.from_dict(manifest_dict)
@@ -101,5 +101,5 @@ def test_t48_equal_definitions_pass_the_check(tmp_path):
         tmp_path / "servers.yaml", servers_entries
     ))
     listener = support_discover.RecordingListener(registry)
-    _proxy.check_upstream_manifest(entries, manifest, listener)
+    _proxy.check_upstream_manifest(entries, manifest, listener.listen)
     assert sorted(listener.requests) == [SERVER_A, SERVER_B]

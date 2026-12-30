@@ -6,11 +6,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from toolgatehouse.core import ToolGateError
-from toolgatehouse.proxy import ProxyConfigError
-
 import support
 import support_proxy
+
+from toolgatehouse.core import ToolGateError
+from toolgatehouse.proxy import ProxyConfigError
 
 SERVER_A = support_proxy.SERVER_A
 SERVER_B = support_proxy.SERVER_B
@@ -50,8 +50,10 @@ def test_t39_same_tool_name_on_two_servers_stays_separated(tmp_path):
     """Beide Server tragen das Werkzeug getrennt als `server__tool`; kein Kollidieren."""
     service, record = _make(tmp_path)
     names = sorted(entry.external_name for entry in service.list_for_session(record))
+    # Zwei Namen unterschiedlicher Paare; die Gleichheit mit der Paarliste weist
+    # die trennende Form `server__tool` und damit die Nichtkollision nach.
     assert names == ["srv-a__t1", "srv-b__t1"]
-    assert "srv-a__t1" != "srv-b__t1"
+    assert len(set(names)) == 2
 
 
 def test_t39_routing_by_external_name_reaches_the_right_server(tmp_path):

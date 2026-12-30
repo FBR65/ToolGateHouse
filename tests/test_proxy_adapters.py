@@ -8,12 +8,11 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
+import support
+import support_proxy
 from mcp.types import CallToolResult, TextContent
 
 from toolgatehouse.core import CallResult, ToolGateError
-
-import support
-import support_proxy
 
 SERVER_A = support_proxy.SERVER_A
 SCHEMA = support_proxy.SCHEMA_PATH
@@ -259,7 +258,6 @@ def test_call_upstream_without_entry_refuses_as_tool_error():
 
     def opener(_entry, _tool, _args):
         called.append(("x",))
-        return None
 
     with pytest.raises(ToolGateError) as excinfo:
         support_proxy.call_upstream(None, "t1", {}, opener=opener)

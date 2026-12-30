@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
+import support_proxy
 from hypothesis import given
 from hypothesis import strategies as st
 
 from toolgatehouse.core import CallResult
 from toolgatehouse.proxy import ProxyConfigError
-
-import support_proxy
 
 _SERVER_IDS = st.sampled_from(["srv-a", "srv-b", "s1", "gateway-1", "t"])
 _TOOLS = st.sampled_from(["t1", "t2", "probe_one", "lese", "werkzeug9", "x"])
@@ -26,7 +25,7 @@ _UNIQUE_PAIRS = st.lists(
 def test_property_name_table_maps_every_pair_exactly(pairs):
     """Die Tabelle trägt je Paar den Namen `server__tool` und löst ihn zurück."""
     table = support_proxy.build_name_table(pairs)
-    assert len(table) == len(set(f"{server}__{tool}" for server, tool in pairs))
+    assert len(table) == len({f"{server}__{tool}" for server, tool in pairs})
     for server, tool in pairs:
         name = f"{server}__{tool}"
         assert table[name] == (server, tool)

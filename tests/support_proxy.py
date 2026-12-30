@@ -14,11 +14,29 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from toolgatehouse.core import SessionRecord
-
 import support
 import support_discover
 from support import ref_confirmation_sha256
+
+from toolgatehouse.core import SessionRecord
+
+# Prüflauf-Konvention: die Proxy-Funktionen werden über den Prüfstand reingelegt,
+# so dass die Tests dieselben Namen wie der Projektcode tragen (keine Abmilderung
+# von Behauptungen; die Zeiger bleiben auf toolgatehouse.proxy).
+from toolgatehouse.proxy import (  # noqa: F401
+    ProxyConfigError,
+    ProxyToolEntry,
+    build_mcp_server,
+    build_name_table,
+    build_service,
+    call_upstream,
+    check_upstream_manifest,
+    prepare,
+    run_proxy,
+    session_guard,
+    to_mcp_tool,
+    wire_result,
+)
 
 SERVER_A = "srv-a"
 SERVER_B = "srv-b"

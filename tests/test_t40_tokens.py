@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import asyncio
 
-import support
 import support_proxy
 
 SERVER_A = support_proxy.SERVER_A

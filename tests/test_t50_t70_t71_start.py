@@ -5,11 +5,11 @@ ausserhalb von Loopback; die Meldung ist deutsch, der Abgang Exitcode 2."""
 from __future__ import annotations
 
 import pytest
-from toolgatehouse.core import ToolGateError
-from toolgatehouse import proxy as tgh_proxy
-
 import support
 import support_proxy
+
+from toolgatehouse import proxy as tgh_proxy
+from toolgatehouse.core import ToolGateError
 
 SERVER_A = support_proxy.SERVER_A
 SCHEMA = support_proxy.SCHEMA_PATH
@@ -68,7 +68,7 @@ def test_t71_proxy_refuses_start_with_http_approval_url_outside_loopback(tmp_pat
 
 def test_t71_proxy_refuses_start_with_http_anchor_url_outside_loopback(tmp_path):
     """TGH_ANCHOR_URL mit http ausserhalb von Loopback verweigert den Start (T71)."""
-    config = _base_config(tmp_path, anchor_url="http://example.com/anchor")
+    config = _base_config(tmp_path, anchor_path="", anchor_url="http://example.com/anchor")
     with pytest.raises(ToolGateError) as excinfo:
         tgh_proxy.run_proxy(config, transport="http")
     assert excinfo.value.code == "audit_failed"

@@ -6,10 +6,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from toolgatehouse.core import CallResult
-
 import support
 import support_proxy
+
+from toolgatehouse.core import CallResult
 
 SERVER_A = support_proxy.SERVER_A
 SCHEMA = support_proxy.SCHEMA_PATH
