@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import support
 from support import DEFAULT_SERVER, DEFAULT_TOOL
 from support_approval import make_parallel_store, make_runtime, run_threads
 

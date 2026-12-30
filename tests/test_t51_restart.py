@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from toolgatehouse import audit
+from pathlib import Path
 
 import support
+from support import DEFAULT_SERVER, DEFAULT_TOOL
 from support_approval import (
     APPROVE_HEADERS,
     approve_route,
@@ -12,10 +13,11 @@ from support_approval import (
     make_app,
     make_gateway_client,
     make_runtime,
-    run_cli,
     real_service_gateway,
+    run_cli,
 )
-from support import DEFAULT_SERVER, DEFAULT_TOOL
+
+from toolgatehouse import audit
 
 SERVER = DEFAULT_SERVER
 TOOL = DEFAULT_TOOL
@@ -32,7 +34,7 @@ def test_t51_sessions_counters_pending_approvals_and_chain_survive_restart(tmp_p
     request_id = listing[0]["id"]
     session_id = env.session.id
     calls_before = env.runtime.store.get_session(session_id).calls
-    audit_before = support.read_audit(env.runtime.config.audit_path)
+    audit_before = support.read_audit(Path(env.runtime.config.audit_path))
     env.runtime.store.close()
 
     # Phase 2 (nach dem Neustart): neue Verwalten, neue App, gleiche Dateien (R25, R28).
@@ -53,7 +55,7 @@ def test_t51_sessions_counters_pending_approvals_and_chain_survive_restart(tmp_p
     assert detail["state"] == "consumed"
 
     # Die Kette ist unverändert angeschlossen und bleibt prüfbar (R25, R46).
-    audit_after = support.read_audit(runtime.config.audit_path)
+    audit_after = support.read_audit(Path(runtime.config.audit_path))
     assert audit_after[: len(audit_before)] == audit_before
     ok, message = audit.verify_chain(runtime.config.audit_path)
     assert ok, message

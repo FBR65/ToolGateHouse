@@ -231,12 +231,88 @@ def _policy_status(parser: argparse.ArgumentParser, config: Config, args: argpar
 
 def _token_add(parser: argparse.ArgumentParser, config: Config, args: argparse.Namespace) -> int:
     """R35: Token aus 32 zufälligen Bytes; nur sein sha256 landet in der Datei (Rechte 600)."""
-    raise NotImplementedError("ST2 GREEN: _token_add")
+    from .approval import APPROVAL_ROLES
+
+    if args.role not in APPROVAL_ROLES:
+        print(
+            f"Die Rolle {args.role} ist unbekannt; erlaubt sind"
+            f" {', '.join(APPROVAL_ROLES)}.",
+            file=sys.stderr,
+        )
+        return 2
+    token = secrets.token_bytes(32).hex()
+    sha256_value = hashlib.sha256(token.encode("utf-8")).hexdigest()
+    _write_tokens_file(config.approval_tokens_file, sha256_value, args.subject, args.role)
+    print(
+        f"Das Token für {args.subject} ({args.role}) ist abgelegt;"
+        " es wird nur einmal ausgegeben."
+    )
+    print(token)
+    return 0
+
+
+def _write_tokens_file(path: str, sha256_value: str, subject: str, role: str) -> None:
+    """R35: die Liste trägt nur Hashes mit Subjekt und Rolle; Rechte 600."""
+    import os
+
+    entries: list[dict[str, Any]] = []
+    source = Path(path)
+    if source.exists():
+        try:
+            loaded = yaml.safe_load(source.read_text(encoding="utf-8"))
+        except yaml.YAMLError as exc:
+            raise ToolGateError(
+                "config", f"Das Token-YAML liess sich nicht lesen: {exc}"
+            ) from exc
+        if isinstance(loaded, list):
+            entries = [entry for entry in loaded if isinstance(entry, dict)]
+    entries.append({"sha256": sha256_value, "subject": subject, "role": role})
+    document = yaml.safe_dump(entries, sort_keys=False)
+    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+        handle.write(document)
+    os.chmod(path, 0o600)
 
 
 def _approval(parser: argparse.ArgumentParser, config: Config, args: argparse.Namespace) -> int:
     """R56: startet den Freigabedienst oder hebt eine Anfrage auf (R62)."""
-    raise NotImplementedError("ST2 GREEN: _approval")
+    if args.aktion == "":
+        return _approval_serve(config)
+    if args.aktion == "drop":
+        if not args.kennung:
+            print("approval drop braucht die Kennung einer Anfrage.", file=sys.stderr)
+            return 2
+        return _approval_drop(config, args.kennung)
+    print(
+        f"Das Unterkommando {args.aktion} ist unbekannt; ohne es startet der Dienst.",
+        file=sys.stderr,
+    )
+    return 2
+
+
+def _approval_drop(config: Config, request_id: str) -> int:
+    """R62: setzt die Anfrage auf expired; danach erzeugt R29 eine neue Anfrage."""
+    store = Store(config.db_path)
+    try:
+        store.ensure_schema()
+        dropped = store.drop_request(request_id)
+    finally:
+        store.close()
+    if not dropped:
+        print(f"Die Anfrage {request_id} wurde nicht gefunden.", file=sys.stderr)
+        return 2
+    print(f"Die Anfrage {request_id} wurde aufgehoben (expired).")
+    return 0
+
+
+def _approval_serve(config: Config) -> int:
+    """R27: uvicorn startet die App toolgatehouse.approval:app."""
+    import uvicorn
+
+    from . import approval
+
+    uvicorn.run(approval.app, host=config.approval_host, port=config.approval_port)
+    return 0
 
 
 if __name__ == "__main__":  # pragma: no cover

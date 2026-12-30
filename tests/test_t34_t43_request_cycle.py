@@ -66,7 +66,6 @@ def test_t43_drop_releases_a_denied_request(tmp_path):
 
 
 def test_t43_drop_of_unknown_request_exits_2(tmp_path):
-    env = real_service_gateway(tmp_path)
     missing = run_cli(tmp_path, "approval", "drop", "nirgendwo")
     assert missing.returncode == 2
     assert "nicht gefunden" in missing.stderr

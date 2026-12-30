@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 import support
-from support_approval import build_gateway, make_runtime
+from support_approval import build_gateway
 
 SERVER = support.DEFAULT_SERVER
 TOOL = support.DEFAULT_TOOL
@@ -17,7 +18,7 @@ class _StatusService(BaseHTTPRequestHandler):
 
     code = 403
 
-    def do_POST(self) -> None:  # noqa: N802 — http.server verlangt die Schreibweise
+    def do_POST(self) -> None:
         body = b'{"id":"req-1","digest":"' + b"0" * 32 + b'","state":"granted"}'
         self.send_response(self.code)
         self.send_header("Content-Type", "application/json")
@@ -34,7 +35,7 @@ class _SlowService(BaseHTTPRequestHandler):
 
     delay_s = 0.4
 
-    def do_POST(self) -> None:  # noqa: N802
+    def do_POST(self) -> None:
         import time
 
         time.sleep(self.delay_s)
@@ -61,7 +62,7 @@ def _assert_unreachable(env, result) -> None:
     assert result.code == "approval_unreachable", result.code
     assert result.value is None
     assert env.executor.calls == []
-    lines = support.read_audit(env.runtime.config.audit_path)
+    lines = support.read_audit(Path(env.runtime.config.audit_path))
     assert not [line for line in lines if line["decision"] == "allowed"]
 
 
@@ -77,7 +78,7 @@ def test_t31_closed_service_is_approval_unreachable_and_nothing_runs(tmp_path):
     )
     result = env.gateway.call(env.session, SERVER, TOOL, {"x": 1})
     _assert_unreachable(env, result)
-    lines = support.read_audit(env.runtime.config.audit_path)
+    lines = support.read_audit(Path(env.runtime.config.audit_path))
     denied = [line for line in lines if line["decision"] == "denied"]
     assert denied[-1]["reason"] == "approval_unreachable"
     env.runtime.store.close()
@@ -128,6 +129,7 @@ def test_t55_slow_service_is_unreachable_after_timeout(tmp_path):
 def test_t31_client_raises_unreachable_on_status(tmp_path):
     """Der Client wirft ApprovalUnreachable mit deutschem Text (R37, R38)."""
     import pytest
+
     from toolgatehouse.approval_client import ApprovalHttpClient, ApprovalUnreachable
 
     handler = type("Responder403", (_StatusService,), {"code": 403})

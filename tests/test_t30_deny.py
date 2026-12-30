@@ -56,6 +56,6 @@ def test_t30_deny_without_reason_is_422(tmp_path):
 
 
 def detail_state(client, request_id: str) -> str:
-    from support_approval import GATEWAY_TOKEN, auth
+    from support_approval import APPROVE_HEADERS
 
-    return get_detail(client, request_id, auth(GATEWAY_TOKEN))["state"]
+    return get_detail(client, request_id, APPROVE_HEADERS)["state"]

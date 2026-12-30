@@ -67,5 +67,4 @@ def test_t27_approve_sets_expires_at_within_ttl(tmp_path):
         granted = datetime.strptime(body["expires_at"], _TEXT).replace(tzinfo=UTC)
         delta = (granted - created).total_seconds()  # Entscheidung liegt Millisekunden später
         assert 122.0 <= delta <= 123.2, delta
-        assert detail["decided_by"] == "frank"
-        assert detail["decided_at"] != ""
+        assert detail["decided_by"] == "frank"  # decided_at zeigt API5/6 nicht (R34)

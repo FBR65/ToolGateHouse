@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import hashlib
 import os
-import subprocess
 import sqlite3
+import subprocess
 import threading
 import time
 from collections.abc import Iterator
@@ -110,7 +110,7 @@ def post_request(
     tool: str = support.DEFAULT_TOOL,
     args: dict[str, Any] | None = None,
     token: str = GATEWAY_TOKEN,
-    reason: str = f"Server {{server}}, Werkzeug {{tool}}, Scope der Sitzung",
+    reason: str = "Server {server}, Werkzeug {tool}, Scope der Sitzung",
 ) -> Any:
     """API1 im Testkörper; die Antwort als Wörterbuch-Response."""
     payload = {
@@ -151,6 +151,31 @@ def cookie_login(client: TestClient, cookie_value: str) -> None:
     client.cookies.set(tgh_approval.COOKIE_NAME, cookie_value)
 
 
+def gateway_transport(app: Any) -> httpx.BaseTransport:
+    """Synchrone Brücke httpx → ASGI-App (httpx 0.29 transportiert ASGI nur asynchron).
+
+    Der echte Client bleibt unberührt: er spricht httpx-Client-Protokoll, die
+    Brücke ersetzt nur die Sockelschicht im Teststack (R37, R63).
+    """
+    import anyio
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        transport = httpx.ASGITransport(app=app)
+
+        async def forward() -> httpx.Response:
+            inner = await transport.handle_async_request(request)
+            await inner.aread()  # den ASGI-Strom lesen, bevor er zum Aufruf zurückgeht
+            return httpx.Response(
+                inner.status_code,
+                headers=inner.headers.multi_items(),
+                content=inner.content,
+            )
+
+        return anyio.run(forward)
+
+    return httpx.MockTransport(handler)
+
+
 def make_gateway_client(
     app: FastAPI,
     *,
@@ -158,9 +183,9 @@ def make_gateway_client(
     timeout_s: float = 2.0,
     transport: httpx.BaseTransport | None = None,
 ) -> tgh_client.ApprovalHttpClient:
-    """Echter Client über httpx.ASGITransport gegen die App (R37, R38)."""
+    """Echter Client über die ASGI-Brücke gegen die App (R37, R38)."""
     if transport is None:
-        transport = httpx.ASGITransport(app=app)
+        transport = gateway_transport(app)
     return tgh_client.ApprovalHttpClient(
         base_url="http://approval.test",
         token=token,
@@ -178,16 +203,20 @@ def build_gateway(
     executor: Any = None,
     spend_limit: float = 100.0,
     scopes: tuple[str, ...] | None = None,
-):
+    schema: dict[str, Any] | None = None,
+) -> Any:
     """Gateway mit übergebenem Freigabe-Client, echter Kette und Ablage (R63, R47)."""
     runtime = runtime or make_runtime(tmp_path)
     executor = executor or support.SpyExecutor()
     if policies is None:
         policies = {support.DEFAULT_SERVER: support.simple_policy(approval=True, cost=0.0)}
+    manifest = support.make_manifest(
+        schema=schema if schema is not None else support.simple_schema(x="integer")
+    )
     gateway = support.make_gateway(
         tmp_path,
         config=runtime.config,
-        manifest=support.make_manifest(),
+        manifest=manifest,
         policies=policies,
         approvals=approvals,
         sessions=runtime.store,
@@ -208,21 +237,25 @@ def real_service_gateway(
     max_calls: int | None = None,
     client_timeout: float = 2.0,
     session_subject: str = "bot",
+    schema: dict[str, Any] | None = None,
     **config_overrides: Any,
 ) -> SimpleNamespace:
     """Gateway mit echtem Freigabe-Client, echter Kette und Ablage (R63, R28).
 
     Liefert runtime (Ablage), app, page (TestClient der Seite), approvals (Client),
     gateway, executor und die Sitzung — alles über dieselbe SQLite-Datei (R28).
+    Das Standard-Schema kennt das Feld `x`, damit Argumente im Fluss zählen (R13).
     """
     from toolgatehouse.approval import dep_runtime
 
     if runtime is None:
         runtime = make_runtime(tmp_path, **config_overrides)
+    manifest = support.make_manifest(
+        schema=schema if schema is not None else support.simple_schema(x="integer")
+    )
     app = make_app(runtime)
     page = TestClient(app, follow_redirects=False)
     approvals = make_gateway_client(app, timeout_s=client_timeout)
-    manifest = support.make_manifest()
     if policies is None:
         policies = {
             support.DEFAULT_SERVER: support.simple_policy(approval=True, cost=0.0)
@@ -311,7 +344,7 @@ def run_cli(tmp_path: Path, *args: str) -> subprocess.CompletedProcess[str]:
     """Echter CLI-Unterprozess mit Pfaden ins Testverzeichnis."""
     env = support.env_for_cli(tmp_path)
     env["TGH_APPROVAL_TOKENS_FILE"] = str(tmp_path / "approval-tokens.yaml")
-    return subprocess.run(  # noqa: S603 — Teststack mit fester Argumentliste
+    return subprocess.run(
         [
             "python",
             "-c",

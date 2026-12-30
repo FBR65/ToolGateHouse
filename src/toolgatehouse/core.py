@@ -958,11 +958,10 @@ class Gateway:
             try:
                 consumed = self._approvals.consume(response.id)
             except ApprovalUnreachable as exc:
-                return self._denied(
-                    "approval_unreachable",
-                    f"Der Freigabedienst ist nicht erreichbar ({exc}).",
-                    session, server, tool, redacted, response.id,
-                )
+                consumed = ""
+                error_text = f"Der Freigabedienst ist nicht erreichbar ({exc})."
+            else:
+                error_text = ""
             if consumed != "granted":
                 mapping = {
                     "pending": "approval_required",
@@ -971,10 +970,17 @@ class Gateway:
                     "expired": "approval_expired",
                 }
                 code = mapping.get(consumed, "approval_unreachable")
-                return self._denied(
-                    code,
-                    _APPROVAL_TEXTS.get(code, "Die Freigabe liess sich nicht beanspruchen."),
-                    session, server, tool, redacted, response.id,
+                text = error_text or _APPROVAL_TEXTS.get(
+                    code, "Der Verbrauch der Freigabe ist gescheitert."
+                )
+                # R49: scheitert der Verbrauch, folgt die Zeile consume_failed
+                # und der Aufruf wird nicht ausgeführt (T46, R43).
+                self._try_write(
+                    self._base_line(session, server, tool, redacted, response.id)
+                    | {"decision": "consume_failed", "reason": code, "result": ""}
+                )
+                return CallResult(
+                    ok=False, code=code, text=text, value=None, request_id=response.id
                 )
             return response.id
         return self._denied(

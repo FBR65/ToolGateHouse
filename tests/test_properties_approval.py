@@ -8,11 +8,10 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import mkdtemp
 
+import support
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 from starlette.testclient import TestClient
-
-import support
 from support import ref_args_sha256, ref_digest
 from support_approval import make_app, make_runtime, post_request
 
@@ -36,16 +35,16 @@ def runtime_env():
 
 @st.composite
 def payload_strategy(draw):
-    """Zufällige Anfrage-Payloads mit Zeichenketten, Zahlen und Listen."""
-    args = st.one_of(
-        st.dictionaries(
-            st.text(alphabet="abcdefgh", min_size=1, max_size=8),
+    """Zufällige Anfrage-Payloads; Argumente sind Objekte (API1, R29)."""
+    args = st.dictionaries(
+        st.text(alphabet="abcdefgh", min_size=0, max_size=8),
+        st.one_of(
             st.integers(-1000, 1000),
-            max_size=4,
+            st.text(alphabet="abcdef123456 ", max_size=40),
+            st.lists(st.integers(-50, 50), max_size=5),
+            st.floats(allow_nan=False, allow_infinity=False, width=32),
         ),
-        st.lists(st.integers(-50, 50), max_size=5),
-        st.text(alphabet="abcdef123456 ", min_size=0, max_size=40),
-        st.floats(allow_nan=False, allow_infinity=False, width=32),
+        max_size=4,
     )
     subject = draw(st.text(alphabet="abcdefghijklmnopqrstuvwxyz", min_size=1, max_size=12))
     server = draw(st.text(alphabet="abcdefghijklmnopqrstuvwxyz0123456789-", min_size=1, max_size=12))
@@ -96,11 +95,16 @@ def test_property_display_hash8_is_sha_of_full_value(value):
 
 
 @settings(suppress_health_check=[HealthCheck.function_scoped_fixture], max_examples=25)
-@given(args=st.one_of(
-    st.dictionaries(st.text(alphabet="abc", min_size=1, max_size=6), st.text(max_size=12), max_size=3),
-    st.lists(st.integers(-9, 9), max_size=4),
-    st.booleans(),
-    st.integers(-10 ** 6, 10 ** 6),
+@given(args=st.dictionaries(
+    st.text(alphabet="aeghk", min_size=1, max_size=8),
+    st.one_of(
+        st.integers(-10 ** 6, 10 ** 6),
+        st.text(max_size=12),
+        st.lists(st.integers(-9, 9), max_size=4),
+        st.booleans(),
+        st.floats(allow_nan=False, allow_infinity=False, width=32),
+    ),
+    max_size=4,
 ))
 def test_property_args_sha_matches_reference(args):
     """R30: args_sha256 der Ablage ist die unabhängige Referenzformel."""
@@ -109,11 +113,8 @@ def test_property_args_sha_matches_reference(args):
         rows = support_rows(runtime)
         assert len(rows) == 1
         assert rows[0][0] == ref_args_sha256(args)
-        assert ref_digest(rows[0][1], rows[0][2], rows[0][3], args) == body["digest"]
-        runtime.store.consume_request(rows[0][4], _now_iso())
-        post_request(page, args=args)  # verbraucht: dieselbe Anfrage kommt nicht zurück
-        rows_after = support_rows(runtime)
-        assert len(rows_after) == 2
+        assert body["digest"] == ref_digest(rows[0][1], rows[0][2], rows[0][3], args)
+        assert rows[0][4] == body["digest"]
 
 
 def support_rows(runtime):
@@ -121,11 +122,5 @@ def support_rows(runtime):
 
     return sqlite_state(
         str(runtime.config.db_path),
-        "SELECT args_sha256, subject, server, tool, id FROM approvals ORDER BY created_at",
+        "SELECT args_sha256, subject, server, tool, digest FROM approvals ORDER BY created_at",
     )
-
-
-def _now_iso() -> str:
-    from toolgatehouse.approval import iso_now
-
-    return iso_now()

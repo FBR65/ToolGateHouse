@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
+import support
 from fastapi import FastAPI
 from starlette.testclient import TestClient
-
-import support
 from support_approval import (
     APPROVE_TOKEN,
     GATEWAY_TOKEN,

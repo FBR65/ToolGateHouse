@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-import httpx
+from pathlib import Path
 
+import httpx
 import support
 from support import DEFAULT_SERVER, DEFAULT_TOOL, ref_digest
 from support_approval import (
@@ -52,7 +53,7 @@ def test_t63_foreign_digest_is_unreachable_and_nothing_runs(tmp_path):
     assert result.ok is False
     assert result.code == "approval_unreachable"
     assert env.executor.calls == []
-    lines = support.read_audit(runtime.config.audit_path)
+    lines = support.read_audit(Path(runtime.config.audit_path))
     denied = [line for line in lines if line["decision"] == "denied"]
     assert denied[-1]["reason"] == "approval_unreachable"
     assert not [line for line in lines if line["decision"] == "allowed"]
@@ -61,7 +62,6 @@ def test_t63_foreign_digest_is_unreachable_and_nothing_runs(tmp_path):
 def test_t63_real_service_echos_the_self_computed_digest(tmp_path):
     """Der echte Dienst trägt denselben Digest wie der Kern ihn berechnet (R30)."""
     from starlette.testclient import TestClient
-
     from support_approval import get_detail
 
     runtime = make_runtime(tmp_path)

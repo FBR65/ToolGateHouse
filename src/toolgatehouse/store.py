@@ -293,7 +293,76 @@ class Store:
         `pending`; ein zweiter gleichzeitiger Anleger bekommt dieselbe Zeile.
         Rückgabe: (Anfrage, neu angelegt).
         """
-        raise NotImplementedError("ST2 GREEN: create_or_get_request")
+        with self._write_lock:
+            for _attempt in range(4):
+                row = self._conn.execute(
+                    "SELECT * FROM approvals WHERE digest = ?"
+                    " ORDER BY created_at DESC, id DESC LIMIT 1",
+                    (digest,),
+                ).fetchone()
+                reuse = self._to_approval(row)
+                if reuse is not None and self._living_state_of(reuse, now_iso) is not None:
+                    return reuse, False
+                request_id = uuid.uuid4().hex
+                try:
+                    self._conn.execute(
+                        "INSERT INTO approvals"
+                        " (id, digest, subject, server, tool, args_redacted, args_sha256,"
+                        "  state, created_at, expires_at, decided_by, decided_at,"
+                        "  request_reason, decision_reason)"
+                        " VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, '', '', '', ?, '')",
+                        (
+                            request_id,
+                            digest,
+                            subject,
+                            server,
+                            tool,
+                            args_redacted,
+                            args_sha256,
+                            now_iso,
+                            request_reason,
+                        ),
+                    )
+                    self._conn.commit()
+                    fresh = self._to_approval(
+                        self._conn.execute(
+                            "SELECT * FROM approvals WHERE id = ?", (request_id,)
+                        ).fetchone()
+                    )
+                    if fresh is None:
+                        raise ToolGateError(
+                            "store", "Die neue Anfrage liess sich nicht lesen."
+                        )
+                    return fresh, True
+                except sqlite3.IntegrityError:
+                    # Der Teilindex schlägt an: ein zweiter Schreiber war schneller.
+                    self._conn.rollback()
+                    winner = self._conn.execute(
+                        "SELECT * FROM approvals WHERE digest = ? AND state = 'pending'"
+                        " ORDER BY created_at DESC, id DESC LIMIT 1",
+                        (digest,),
+                    ).fetchone()
+                    found = self._to_approval(winner)
+                    if found is not None:
+                        return found, False
+                    # Kein Treffer in der Ablage: den Anlageversuch erneut lesen.
+                except sqlite3.OperationalError as exc:
+                    self._conn.rollback()
+                    self._raise_busy(exc)
+        raise ToolGateError(
+            "store", "Die Anfrage liess sich weder lesen noch anlegen."
+        )
+
+    @staticmethod
+    def _living_state_of(record: ApprovalRecord, now_iso: str) -> str | None:
+        """Lebend für die Wiederverwendung nach R29: pending, gültiges granted, denied."""
+        if record.state == "pending":
+            return "pending"
+        if record.state == "denied":
+            return "denied"
+        if record.state == "granted" and record.expires_at > now_iso:
+            return "granted"
+        return None
 
     def decide_request(
         self,
@@ -306,25 +375,70 @@ class Store:
         expires_at: str = "",
     ) -> bool:
         """R32: Grant oder Deny, nur aus `pending`; sonst False (nach aussen 409)."""
-        raise NotImplementedError("ST2 GREEN: decide_request")
+        rows = self._work(
+            "UPDATE approvals SET state = ?, decided_by = ?, decided_at = ?,"
+            " decision_reason = ?, expires_at = ?"
+            " WHERE id = ? AND state = 'pending'",
+            (decision, decided_by, decided_at, decision_reason, expires_at, request_id),
+        )
+        return rows > 0
 
     def consume_request(self, request_id: str, now_iso: str) -> bool:
         """R31: UPDATE auf `consumed`, nur bei `granted` und Frist in der Zukunft."""
-        raise NotImplementedError("ST2 GREEN: consume_request")
+        rows = self._work(
+            "UPDATE approvals SET state = 'consumed'"
+            " WHERE id = ? AND state = 'granted' AND expires_at > ?",
+            (request_id, now_iso),
+        )
+        return rows > 0
 
     def drop_request(self, request_id: str) -> bool:
         """R62: hebt jede Anfrage des Betreibers auf (Zustand `expired`)."""
-        raise NotImplementedError("ST2 GREEN: drop_request")
+        rows = self._work(
+            "UPDATE approvals SET state = 'expired' WHERE id = ?", (request_id,)
+        )
+        return rows > 0
 
     def get_request(self, request_id: str) -> ApprovalRecord | None:
         """Eine Anfrage nach Kennung; sonst None (API6)."""
-        raise NotImplementedError("ST2 GREEN: get_request")
+        row = self._fetch_one("SELECT * FROM approvals WHERE id = ?", (request_id,))
+        return self._to_approval(row)
 
     def list_requests(self, state: str | None = None) -> list[ApprovalRecord]:
         """Liste der Anfragen, älteste zuerst; optional nach Zustand gefiltert (R34)."""
-        raise NotImplementedError("ST2 GREEN: list_requests")
+        if state is None:
+            sql = "SELECT * FROM approvals ORDER BY created_at, id"
+            rows = self._fetch_all(sql, ())
+        else:
+            sql = "SELECT * FROM approvals WHERE state = ? ORDER BY created_at, id"
+            rows = self._fetch_all(sql, (state,))
+        return [record for record in (self._to_approval(row) for row in rows) if record]
+
+    def _fetch_all(self, sql: str, params: Sequence[Any]) -> list[sqlite3.Row]:
+        try:
+            with self._write_lock:
+                return list(self._conn.execute(sql, tuple(params)).fetchall())
+        except sqlite3.OperationalError as exc:  # _raise_busy endet immer (NoReturn)
+            self._raise_busy(exc)
 
     @staticmethod
     def _to_approval(row: sqlite3.Row | None) -> ApprovalRecord | None:
         """Zeile der Tabelle approvals als ApprovalRecord (DM4)."""
-        raise NotImplementedError("ST2 GREEN: _to_approval")
+        if row is None:
+            return None
+        return ApprovalRecord(
+            id=row["id"],
+            digest=row["digest"],
+            subject=row["subject"],
+            server=row["server"],
+            tool=row["tool"],
+            args_redacted=row["args_redacted"],
+            args_sha256=row["args_sha256"],
+            state=row["state"],
+            created_at=row["created_at"],
+            expires_at=row["expires_at"] or "",
+            decided_by=row["decided_by"] or "",
+            decided_at=row["decided_at"] or "",
+            request_reason=row["request_reason"],
+            decision_reason=row["decision_reason"] or "",
+        )
