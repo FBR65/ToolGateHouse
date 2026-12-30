@@ -1,8 +1,13 @@
- M tests/support_proxy.py
- M tests/test_proxy_wiring.py
-?? scripts/mcp_tools_server.py
-?? scripts/mutants_st4.py
-?? scripts/verify_st4_realrun.py
-?? tests/conftest.py
 
-CLEAN-FAIL  1: restore nicht sauber
+KILLED    1: R51, T37: die Auflistung führt unbestätigte Werkzeuge (Killer: tests/test_t37_tools_list.py::test_t37_unconfirmed_tool_is_missing_from_listing)
+
+KILLED    2: R54, T68: fremde Namen werden in den Kern geschickt (Killer: tests/test_t68_routing.py::test_t68_unknown_server_is_not_forwarded)
+
+KILLED    3: R53, T39: die Kollisionsprüfung kehrt sich um (Eigenschaftstest als Killer) (Killer: tests/test_properties_proxy.py::test_property_name_table_maps_every_pair_exactly)
+
+KILLED    4: R22, T40: der Wächter reicht ohne Token durch (Killer: tests/test_t40_tokens.py::test_t40_guard_returns_401_without_token)
+
+KILLED    5: R64, T48: der Manifestvergleich kehrt sich um (Killer: tests/test_t48_manifest_check.py::test_t48_equal_definitions_pass_the_check)
+
+KILLED    6: R52, T38: die Drahtform der Abweisung verliert den Code (Killer: tests/test_t38_rejection_wire.py::test_t38_rejected_call_is_wire_error_with_code_and_ground)
+6/6 Mutanten getötet; alle Reste per git geprüft.

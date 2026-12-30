@@ -75,4 +75,4 @@ tests/test_t8_confirm_refusals_cli.py ................                   [ 96%]
 tests/test_verify_messages.py ..............                             [ 99%]
 tests/test_waechter_scripts.py .                                         [100%]
 
-============================= 389 passed in 22.19s =============================
+============================= 389 passed in 22.33s =============================
