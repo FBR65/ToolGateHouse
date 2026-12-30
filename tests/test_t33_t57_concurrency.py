@@ -73,6 +73,38 @@ def test_t33_consume_of_pending_and_expired_fails_in_the_race(tmp_path):
     assert runtime.store.consume_request(record2.id, _now_iso_now()) is False
 
 
+def test_decide_request_binds_only_from_pending(tmp_path):
+    """R32 auf der Ablageebene: eine zweite Entscheidung trifft nicht (auch nicht SQL)."""
+    runtime = make_runtime(tmp_path)
+    now = _now_iso_now()
+    store = runtime.store
+    record, created = store.create_or_get_request(now_iso=now, **_request_for("p" * 32))
+    assert created is True
+    assert (
+        store.decide_request(
+            record.id, decision="denied", decided_by="frank", decided_at=now,
+            decision_reason="Nein.",
+        )
+        is True
+    )
+    decided = store.get_request(record.id)
+    assert decided is not None
+    assert decided.state == "denied"
+    assert decided.decision_reason == "Nein."
+    assert decided.expires_at == ""
+    # Die zweite Entscheidung (und jede weitere) trifft nicht mehr (R32).
+    assert (
+        store.decide_request(
+            record.id, decision="granted", decided_by="frank", decided_at=now,
+            decision_reason="", expires_at="9999-01-01T00:00:00.000000Z",
+        )
+        is False
+    )
+    again = store.get_request(record.id)
+    assert again is not None
+    assert again.state == "denied"
+
+
 def test_t57_two_concurrent_creates_share_one_id(tmp_path):
     """Zwei gleichzeitige Anleger mit gleichem Digest: genau eine Kennung (R29, T57)."""
     runtime = make_runtime(tmp_path)
