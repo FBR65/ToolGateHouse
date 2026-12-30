@@ -203,6 +203,11 @@ Restore geprüft (`git diff` leer), danach wieder grün.
   (nur Betreiberserver, SDK gepinnt); ein Zeitlimit wäre eine SPEC-Änderung.
 - `preflight`, `proxy` stehen aus (ST4/ST5); README.md und LICENSE.md folgen
   mit den Betriebshinweisen der nächsten Stufen.
+- **Verdrahtungsnachweis**: `discover` läuft im Produktionspfad über
+  `src/toolgatehouse/cli.py:210` (`from . import discover as _discover_mod`
+  im `_discover`-Handler, gerufen per `toolgatehouse discover`, bewiesen in
+  der echten Ausführung); kein Stub, kein TODO, kein NotImplementedError im
+  Quellbestand.
 
 ## 7. Source State
 
