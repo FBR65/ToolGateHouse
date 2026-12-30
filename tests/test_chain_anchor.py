@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-import time
 
 import support
 from support import DEFAULT_SERVER, DEFAULT_TOOL, make_gateway, make_session, make_store
@@ -83,16 +82,23 @@ def test_t53_rotation_with_both_segments_verifies(tmp_path):
     anchor_a = tmp_path / "anchor-a.jsonl"
     chain_a = tmp_path / "chain-a.jsonl"
     gateway_a = make_gateway(
-        tmp_path, audit_path=chain_a, anchor_path=anchor_a, executor=support.SpyExecutor()
+        tmp_path,
+        audit_path=chain_a,
+        anchor_path=anchor_a,
+        executor=support.SpyExecutor(error=ValueError("segment-a")),
     )
     _, session_a = make_session(make_store(tmp_path))
     gateway_a.call(session_a, DEFAULT_SERVER, DEFAULT_TOOL, {})
-    time.sleep(1.2)  # Sekundenauflösung des ts: Segment b beginnt später
+    # 0 Pause: die Rotation passiert bewusst in derselben Sekunde; das ts nach
+    # R43 trägt Mikrosekunden, damit beide Segmente geordnet bleiben (T53).
 
     anchor_b = tmp_path / "anchor-b.jsonl"
     chain_b = tmp_path / "chain-b.jsonl"
     gateway_b = make_gateway(
-        tmp_path, audit_path=chain_b, anchor_path=anchor_b, executor=support.SpyExecutor()
+        tmp_path,
+        audit_path=chain_b,
+        anchor_path=anchor_b,
+        executor=support.SpyExecutor(error=ValueError("segment-b")),
     )
     gateway_b.call(session_a, DEFAULT_SERVER, DEFAULT_TOOL, {})
 

@@ -12,7 +12,7 @@ import os
 import re
 import threading
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -21,7 +21,7 @@ import httpx
 from .core import AnchorSendFailed, LineWriteFailed, canonical_json
 
 _EMPTY_PREV = "0" * 64
-_TS_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+_TS_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$")
 
 # Feldnamen der Zeile nach R43.
 _COLUMNS = (
@@ -56,16 +56,19 @@ def _path_lock(audit_path: str) -> threading.Lock:
         return lock
 
 
+_TS_FORMAT = "%Y-%m-%dT%H:%M:%S.%fZ"
+
+
 def now_ts() -> str:
-    """UTC-Zeitstempel im Format YYYY-MM-DDTHH:MM:SSZ (R43)."""
-    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    """UTC-Zeitstempel im Format YYYY-MM-DDTHH:MM:SS.ffffffZ mit sechs Stellen (R43)."""
+    return datetime.now(UTC).strftime(_TS_FORMAT)
 
 
 def _parse_ts(ts: str) -> datetime | None:
     """Zeitstempel strikt nach R43 oder None."""
     if not isinstance(ts, str) or not _TS_PATTERN.match(ts):
         return None
-    return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+    return datetime.strptime(ts, _TS_FORMAT).replace(tzinfo=UTC)
 
 
 def entry_without_hash(entry: Mapping[str, Any]) -> dict[str, Any]:
@@ -152,10 +155,9 @@ class AuditChain:
         last = self._read_tail()
         seq = 1 if last is None else int(last["seq"]) + 1
         prev = _EMPTY_PREV if last is None else str(last["entry_hash"])
-        stamp = now_ts()
         candidate: dict[str, Any] = dict(entry)
         candidate["seq"] = seq
-        candidate["ts"] = stamp
+        candidate["ts"] = self._stamp_after(last)
         candidate["prev"] = prev
         candidate["entry_hash"] = entry_hash_of(candidate)
         line = json.dumps(candidate, ensure_ascii=False, sort_keys=True)
@@ -169,6 +171,17 @@ class AuditChain:
                 f"Das Protokoll liess sich nicht schreiben: {exc}"
             ) from exc
         return candidate
+
+    def _stamp_after(self, last: dict[str, Any] | None) -> str:
+        """`ts` je Zeile: jetzt, aber mindestens eine Mikrosekunde später als
+        die vorige Zeile, damit ts streigend bleibt (R43, R48)."""
+        stamp = _parse_ts(now_ts())
+        if stamp is None:  # unmöglich: now_ts() liefert stets das Format von R43
+            return now_ts()
+        last_ts = _parse_ts(str(last["ts"])) if last is not None else None
+        if last_ts is not None and last_ts >= stamp:
+            stamp = last_ts + timedelta(microseconds=1)
+        return stamp.strftime(_TS_FORMAT)
 
     def _send_anchor(self, seq: int, entry_hash: str, ts: str) -> None:
         """Übermittelt {seq, entry_hash, ts} (R47)."""
@@ -236,14 +249,22 @@ def verify_chain(audit_path: str) -> tuple[bool, str]:
         return True, "Das Protokoll ist leer; die Kette gilt als gültig."
 
     prev: str = _EMPTY_PREV
+    previous_ts: datetime | None = None
     queues: dict[tuple[str, str, str], list[tuple[int, dict[str, Any]]]] = {}
     for index, line in enumerate(lines, start=1):
         if any(column not in line for column in _COLUMNS):
             return False, f"Zeile {index}: es fehlt ein Pflichtfeld."
         if line["seq"] != index:
             return False, f"Zeile {index}: die seq ist {line['seq']}."
-        if _parse_ts(line["ts"]) is None:
+        stamp = _parse_ts(line["ts"])
+        if stamp is None:
             return False, f"Zeile {index}: der Zeitstempel folgt nicht dem Format von R43."
+        if previous_ts is not None and stamp <= previous_ts:
+            return False, (
+                f"Zeile {index}: der Zeitstempel steigt von Zeile zu Zeile nicht"
+                " streigend an (R43)."
+            )
+        previous_ts = stamp
         if line["prev"] != prev:
             return False, f"Zeile {index}: prev passt nicht zur vorigen Zeile."
         if entry_hash_of(line) != line["entry_hash"]:

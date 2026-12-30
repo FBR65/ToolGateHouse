@@ -5,7 +5,7 @@ die Tests schreiben Kettendateien von Hand und fordern die deutsche Begründung.
 """
 
 import json
-import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 import support
@@ -94,7 +94,13 @@ def test_verify_leftover_allowed_reports_open_pair(tmp_path):
 def test_anchor_entry_beyond_end_with_fresh_ts(tmp_path):
     path, anchor = build_chain(tmp_path, count=1)
     entries = [json.loads(line) for line in anchor.read_text(encoding="utf-8").splitlines() if line.strip()]
-    entries.append({"seq": 99, "entry_hash": "f" * 64, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    entries.append(
+        {
+            "seq": 99,
+            "entry_hash": "f" * 64,
+            "ts": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
+        }
+    )
     anchor.write_text("\n".join(json.dumps(entry) for entry in entries) + "\n", encoding="utf-8")
     ok, message = tgh_audit.verify_anchor(str(path), str(anchor), 2.0)
     assert not ok and "jenseits" in message
@@ -116,7 +122,9 @@ def test_anchor_entry_beyond_end_with_equal_ts_is_false(tmp_path):
 def test_verify_anchor_entry_below_one_is_false(tmp_path):
     path, anchor = build_chain(tmp_path, count=1)
     entries = [json.loads(line) for line in anchor.read_text(encoding="utf-8").splitlines() if line.strip()]
-    entries.append({"seq": 0, "entry_hash": "f" * 64, "ts": "2026-01-01T00:00:00Z"})
+    entries.append(
+        {"seq": 0, "entry_hash": "f" * 64, "ts": "2026-01-01T00:00:00.000000Z"}
+    )
     anchor.write_text("\n".join(json.dumps(entry) for entry in entries) + "\n", encoding="utf-8")
     ok, message = tgh_audit.verify_anchor(str(path), str(anchor), 2.0)
     assert not ok and "unter 1" in message
