@@ -5,7 +5,7 @@ configfile: pyproject.toml
 testpaths: tests
 plugins: platformdirs-4.16.0, anyio-4.16.0, hypothesis-6.179.0, asyncio-1.5.0, cov-7.1.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
-collected 409 items
+collected 411 items
 
 tests/test_approval_client_units.py .......                              [  1%]
 tests/test_approval_page_paths.py .....                                  [  2%]
@@ -19,24 +19,24 @@ tests/test_core_branches.py .........                                    [ 15%]
 tests/test_discover_validation.py ...................                    [ 19%]
 tests/test_policy_validation.py ...........                              [ 22%]
 tests/test_preflight_battery.py ..                                       [ 22%]
-tests/test_preflight_states.py .......                                   [ 24%]
-tests/test_properties_approval.py ....                                   [ 25%]
+tests/test_preflight_states.py .........                                 [ 25%]
+tests/test_properties_approval.py ....                                   [ 26%]
 tests/test_properties_digest_redact_chain.py .......                     [ 27%]
 tests/test_properties_discover.py ...                                    [ 28%]
-tests/test_properties_preflight.py ...                                   [ 28%]
-tests/test_properties_proxy.py ....                                      [ 29%]
-tests/test_proxy_adapters.py .................                           [ 33%]
+tests/test_properties_preflight.py ...                                   [ 29%]
+tests/test_properties_proxy.py ....                                      [ 30%]
+tests/test_proxy_adapters.py .................                           [ 34%]
 tests/test_proxy_wiring.py ..............                                [ 37%]
-tests/test_store_support.py ......                                       [ 38%]
+tests/test_store_support.py ......                                       [ 39%]
 tests/test_t09_gate.py ...                                               [ 39%]
-tests/test_t10_confirmation_scope.py .....                               [ 40%]
-tests/test_t11_arguments.py .....................                        [ 45%]
-tests/test_t12_budget.py ....                                            [ 46%]
+tests/test_t10_confirmation_scope.py .....                               [ 41%]
+tests/test_t11_arguments.py .....................                        [ 46%]
+tests/test_t12_budget.py ....                                            [ 47%]
 tests/test_t15_ttl_revoke.py ...                                         [ 47%]
-tests/test_t16_lines.py .....                                            [ 48%]
+tests/test_t16_lines.py .....                                            [ 49%]
 tests/test_t18_chain_faults.py ..                                        [ 49%]
-tests/test_t19_shadow.py ......                                          [ 50%]
-tests/test_t1_definition_hash.py ........                                [ 52%]
+tests/test_t19_shadow.py ......                                          [ 51%]
+tests/test_t1_definition_hash.py ........                                [ 53%]
 tests/test_t20_trifecta.py ...                                           [ 53%]
 tests/test_t23_t52_redaction_limits.py .....                             [ 54%]
 tests/test_t24_startup_blockers.py ........                              [ 56%]
@@ -84,1203 +84,1211 @@ tests/test_waechter_scripts.py .                                         [100%]
 
 =============================== warnings summary ===============================
 tests/test_approval_units.py::test_api5_state_filter_and_422_on_unknown_filter
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/asyncio/base_events.py:818: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b38f40>
-    def call_soon(self, callback, *args, context=None):
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/inspect.py:668: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b000310>
+    def unwrap(func, *, stop=None):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_branch_coverage.py::test_cli_broken_environment_exits_2
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/re/_parser.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37465bf3d0>
-    def get(self):
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1692: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c289300>
+    return dict(kwargs, dest=dest, option_strings=option_strings)
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_branch_coverage.py::test_cli_broken_environment_exits_2
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/re/_parser.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37465bfe20>
-    def get(self):
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1692: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28af20>
+    return dict(kwargs, dest=dest, option_strings=option_strings)
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_branch_coverage.py::test_cli_broken_environment_exits_2
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/re/_parser.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37465bf5b0>
-    def get(self):
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1692: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c2897b0>
+    return dict(kwargs, dest=dest, option_strings=option_strings)
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_branch_coverage.py::test_cli_broken_environment_exits_2
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/re/_parser.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37465be5c0>
-    def get(self):
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1692: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28b880>
+    return dict(kwargs, dest=dest, option_strings=option_strings)
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_branch_coverage.py::test_cli_broken_environment_exits_2
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/re/_parser.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37465bef20>
-    def get(self):
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1692: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b002b60>
+    return dict(kwargs, dest=dest, option_strings=option_strings)
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_branch_coverage.py::test_cli_broken_environment_exits_2
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/re/_parser.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37465be7a0>
-    def get(self):
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1692: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b002f20>
+    return dict(kwargs, dest=dest, option_strings=option_strings)
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_branch_coverage.py::test_cli_broken_environment_exits_2
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/re/_parser.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37465bfc40>
-    def get(self):
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1692: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b0013f0>
+    return dict(kwargs, dest=dest, option_strings=option_strings)
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_branch_coverage.py::test_cli_broken_environment_exits_2
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/re/_parser.py:261: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37465be020>
-    def get(self):
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1692: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b001300>
+    return dict(kwargs, dest=dest, option_strings=option_strings)
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37465bf010>
+tests/test_chain_anchor.py::test_t21_entry_hash_recomputes_from_line_without_entry_hash
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28a5c0>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3746542e30>
+tests/test_chain_anchor.py::test_t21_entry_hash_recomputes_from_line_without_entry_hash
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28a020>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3a2f0>
+tests/test_chain_anchor.py::test_t21_entry_hash_recomputes_from_line_without_entry_hash
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28ad40>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3be20>
+tests/test_chain_anchor.py::test_t21_entry_hash_recomputes_from_line_without_entry_hash
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c2889a0>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b39c60>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3a6b0>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b39a80>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3a4d0>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b389a0>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b38c70>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3ad40>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b384f0>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3b100>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_chain_anchor.py::test_t58_added_fresh_entries_after_rewrite_fail
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3b4c0>
+tests/test_chain_anchor.py::test_t21_entry_hash_recomputes_from_line_without_entry_hash
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28ba60>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_cli_inproc.py::test_inproc_audit_verify_chain_and_anchor
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:2058: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b38220>
-    def _parse_known_args(self, arg_strings, namespace, intermixed):
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/gettext.py:496: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28ab60>
+    if val:
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_cli_inproc.py::test_inproc_audit_verify_chain_and_anchor
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:2058: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37465bee30>
-    def _parse_known_args(self, arg_strings, namespace, intermixed):
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/gettext.py:496: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c289120>
+    if val:
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_cli_inproc.py::test_inproc_audit_verify_chain_and_anchor
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:2058: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3b010>
-    def _parse_known_args(self, arg_strings, namespace, intermixed):
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/gettext.py:496: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c289030>
+    if val:
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37465be6b0>
+tests/test_cli_inproc.py::test_inproc_audit_verify_chain_and_anchor
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/gettext.py:496: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28ae30>
+    if val:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_cli_inproc.py::test_inproc_audit_verify_chain_and_anchor
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/gettext.py:496: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28b2e0>
+    if val:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_cli_inproc.py::test_inproc_audit_verify_chain_and_anchor
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/gettext.py:496: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28b100>
+    if val:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_cli_inproc.py::test_inproc_audit_verify_chain_and_anchor
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/gettext.py:496: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28be20>
+    if val:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_cli_inproc.py::test_inproc_audit_verify_chain_and_anchor
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/gettext.py:496: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b001120>
+    if val:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_cli_inproc.py::test_inproc_audit_verify_chain_and_anchor
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/gettext.py:496: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b0035b0>
+    if val:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_cli_inproc.py::test_inproc_audit_verify_chain_and_anchor
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/gettext.py:496: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b003d30>
+    if val:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_cli_inproc.py::test_inproc_audit_verify_chain_and_anchor
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/gettext.py:496: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c289a80>
+    if val:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_cli_inproc.py::test_inproc_audit_verify_chain_and_anchor
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/gettext.py:496: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b0009a0>
+    if val:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_core_branches.py::test_approval_consume_states_map_to_codes
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28ac50>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37465bd7b0>
+tests/test_core_branches.py::test_approval_consume_states_map_to_codes
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b0034c0>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b397b0>
+tests/test_core_branches.py::test_approval_consume_states_map_to_codes
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b001e40>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3a7a0>
+tests/test_core_branches.py::test_approval_consume_states_map_to_codes
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b0017b0>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3b970>
+tests/test_core_branches.py::test_approval_consume_states_map_to_codes
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b0007c0>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3b5b0>
+tests/test_core_branches.py::test_approval_consume_states_map_to_codes
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b002110>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3ae30>
+tests/test_core_branches.py::test_approval_consume_states_map_to_codes
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b0008b0>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3af20>
+tests/test_core_branches.py::test_approval_consume_states_map_to_codes
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b002890>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3bd30>
+tests/test_core_branches.py::test_approval_consume_states_map_to_codes
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b0036a0>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b395d0>
+tests/test_core_branches.py::test_approval_consume_states_map_to_codes
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b001c60>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3a980>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3b6a0>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b388b0>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b38a90>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b38d60>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3a890>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3a5c0>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b394e0>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b38e50>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3a020>
-    @property
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_core_branches.py::test_no_tool_argument_in_rule_reports_missing
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3b790>
+tests/test_core_branches.py::test_approval_consume_states_map_to_codes
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:341: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b002200>
     @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_discover_validation.py::test_policy_without_mode_and_without_tools
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374a180d60>
-    def __init__(self, name, index, line, column, buffer, pointer):
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/events.py:5: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28b5b0>
+    def __init__(self, start_mark=None, end_mark=None):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_discover_validation.py::test_policy_without_mode_and_without_tools
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3746540310>
-    def __init__(self, name, index, line, column, buffer, pointer):
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/events.py:5: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28bc40>
+    def __init__(self, start_mark=None, end_mark=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_discover_validation.py::test_policy_without_mode_and_without_tools
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/events.py:5: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28b010>
+    def __init__(self, start_mark=None, end_mark=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_discover_validation.py::test_policy_without_mode_and_without_tools
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/events.py:5: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28bd30>
+    def __init__(self, start_mark=None, end_mark=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_discover_validation.py::test_policy_without_mode_and_without_tools
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/events.py:5: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c28a4d0>
+    def __init__(self, start_mark=None, end_mark=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_discover_validation.py::test_policy_without_mode_and_without_tools
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/events.py:5: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b000b80>
+    def __init__(self, start_mark=None, end_mark=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_discover_validation.py::test_policy_without_mode_and_without_tools
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/events.py:5: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b002980>
+    def __init__(self, start_mark=None, end_mark=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_discover_validation.py::test_policy_without_mode_and_without_tools
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/events.py:5: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b000e50>
+    def __init__(self, start_mark=None, end_mark=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_discover_validation.py::test_policy_without_mode_and_without_tools
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/events.py:5: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b003100>
+    def __init__(self, start_mark=None, end_mark=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_discover_validation.py::test_policy_without_mode_and_without_tools
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/events.py:5: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b000400>
+    def __init__(self, start_mark=None, end_mark=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_properties_approval.py::test_property_service_digest_matches_reference_formula
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pydantic/type_adapter.py:160: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b000f40>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_properties_approval.py::test_property_service_digest_matches_reference_formula
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pydantic/type_adapter.py:160: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b0018a0>
+    def __init__(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_properties_digest_redact_chain.py::test_redaction_is_idempotent
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/hypothesis/strategies/_internal/strategies.py:117: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b38310>
-    def recursive_property(strategy: "SearchStrategy", name: str, default: object) -> Any:
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/hypothesis/internal/conjecture/data.py:404: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b003a60>
+    i = self.__index_of_labels.setdefault(label, len(self.labels))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_proxy_wiring.py::test_executor_default_wiring_runs_through_the_service
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/concurrent/futures/thread.py:112: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467ef20>
-    executor = executor_reference()
+tests/test_store_support.py::test_book_call_respects_expiry_and_limit
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37b010>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_proxy_wiring.py::test_executor_default_wiring_runs_through_the_service
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/concurrent/futures/thread.py:112: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467f4c0>
-    executor = executor_reference()
+tests/test_store_support.py::test_book_call_respects_expiry_and_limit
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37b5b0>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467ff10>
-    for name, tool in policy.tools.items():
+tests/test_store_support.py::test_book_call_respects_expiry_and_limit
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a459d50>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ac040>
-    for name, tool in policy.tools.items():
+tests/test_store_support.py::test_book_call_respects_expiry_and_limit
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a459e40>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ac130>
-    for name, tool in policy.tools.items():
+tests/test_store_support.py::test_book_call_respects_expiry_and_limit
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a459f30>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ac220>
-    for name, tool in policy.tools.items():
+tests/test_store_support.py::test_book_call_respects_expiry_and_limit
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45a020>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ac310>
-    for name, tool in policy.tools.items():
+tests/test_store_support.py::test_book_call_respects_expiry_and_limit
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45a110>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ac400>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507c20ee30>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ac4f0>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37be20>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ac5e0>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37bd30>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ac6d0>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37bf10>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ac7c0>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37bc40>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ac8b0>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37b2e0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ac9a0>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37b6a0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446aca90>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37b100>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446acb80>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37b4c0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446acc70>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37b1f0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446acd60>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37b3d0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ace50>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37ad40>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446acf40>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37ac50>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ad030>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37aa70>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ad120>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37ae30>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ad210>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37ab60>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ad300>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37af20>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ad5d0>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37a4d0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ad3f0>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37a6b0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ad4e0>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37a980>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ad6c0>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a379c60>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ad7b0>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37a5c0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ad8a0>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37a890>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ad990>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37a3e0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ada80>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507ff18d60>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446adb70>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507ae30d60>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t11_arguments.py::test_t11_enum_violation
-  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:532: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446adc60>
-    for name, tool in policy.tools.items():
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b002d40>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745159c60>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b003970>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467dc60>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507b001030>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467da80>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a7b6b60>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467d300>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a7b4e50>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467e3e0>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a4598a0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467dd50>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a459990>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467ee30>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a459a80>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467e020>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a459b70>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467e5c0>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a4597b0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467e4d0>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a459c60>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467e890>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a459300>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467e2f0>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a4593f0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467e7a0>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a458f40>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467e6b0>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a459120>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467ea70>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a4596c0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467ed40>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a459210>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467e980>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a4595d0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467f5b0>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a4594e0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467eb60>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a458d60>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467ec50>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a459030>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467f010>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a458e50>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467f3d0>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a458c70>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467f2e0>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a458b80>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467f100>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a458a90>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467f1f0>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a4585e0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467fe20>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a4586d0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467fa60>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a4588b0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467f880>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a4587c0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467fd30>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a4589a0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467fc40>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a4584f0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467f970>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a458040>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467f790>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a458130>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467f6a0>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a458220>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ade40>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a458400>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446adf30>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a458310>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ae020>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45a200>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ae110>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45a2f0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ae200>
-    def __init__(
+tests/test_t12_budget.py::test_t14_concurrent_calls_at_the_limit
+  /home/speedy/projects/ToolGateHouse/src/toolgatehouse/core.py:760: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45a3e0>
+    redacted = self._args_redacted(dict(args))
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ae2f0>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45a7a0>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ae3e0>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45a890>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ae4d0>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45aa70>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ae6b0>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45a980>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ae890>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45ab60>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ae5c0>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45ae30>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446aea70>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45ac50>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ae7a0>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45ad40>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446ae980>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45af20>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446aeb60>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45b1f0>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446aee30>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45b010>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446aec50>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45b2e0>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446aef20>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45b3d0>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446af010>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45b100>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446aed40>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45b4c0>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446af100>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d8130>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446afd30>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d8220>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446afe20>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d84f0>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446aff10>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d8310>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t18_chain_faults.py::test_t44_tool_result_line_write_fails_chain_ends_without_partner
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pluggy/_result.py:31: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f0130>
-    def __init__(
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d8b80>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446afa60>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d8c70>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446af970>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d8f40>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446afc40>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d8d60>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446af790>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d9120>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446af5b0>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d8e50>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446af1f0>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d9300>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446af6a0>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d9030>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446af2e0>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d9210>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446af4c0>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d93f0>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b39f30>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d94e0>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3a110>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d95d0>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b3745b3aa70>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d9d50>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f07c0>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d9e40>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f08b0>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3da110>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f0b80>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d9f30>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f09a0>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t20_trifecta.py::test_t20_two_tags_no_trifecta
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/json/encoder.py:254: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3da020>
+    _iterencode = c_make_encoder(
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f0d60>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45a6b0>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f0a90>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45b790>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f0f40>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45b970>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f0c70>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45b5b0>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f1120>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45ba60>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f0e50>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45b6a0>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f1300>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45b880>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f1030>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37bb50>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f14e0>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37b970>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f1210>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37ba60>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f16c0>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a37b880>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f13f0>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d98a0>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f15d0>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3dba60>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t25_anchor_timeout.py::test_t25_slow_anchor_fails_before_execution_and_closes_chain
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/threading.py:880: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f17b0>
-    def __init__(self, group=None, target=None, name=None,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3dbb50>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t26_request_creation_digest.py::test_t26_same_values_same_digest_and_same_id
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/copy.py:228: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b374467db70>
-    def _reconstruct(x, memo, func, args,
+tests/test_t25_anchor_timeout.py::test_t25_after_execution_result_line_stays_and_result_reaches_caller
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:330: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e08b0>
+    @property
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t26_request_creation_digest.py::test_t26_same_values_same_digest_and_same_id
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/copy.py:228: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446af880>
-    def _reconstruct(x, memo, func, args,
+tests/test_t26_request_creation_digest.py::test_t26_changed_arg_changes_digest_and_id
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3dbd30>
+    for level in list(self.possible_simple_keys):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t26_request_creation_digest.py::test_t26_same_values_same_digest_and_same_id
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/copy.py:228: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f2980>
-    def _reconstruct(x, memo, func, args,
+tests/test_t26_request_creation_digest.py::test_t26_changed_arg_changes_digest_and_id
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3db5b0>
+    for level in list(self.possible_simple_keys):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t26_request_creation_digest.py::test_t26_same_values_same_digest_and_same_id
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/copy.py:228: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f2890>
-    def _reconstruct(x, memo, func, args,
+tests/test_t32_roles.py::test_t32_read_token_reads_list_and_detail_only
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45a5c0>
+    for level in list(self.possible_simple_keys):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t26_request_creation_digest.py::test_t26_same_values_same_digest_and_same_id
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/copy.py:228: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f2b60>
-    def _reconstruct(x, memo, func, args,
+tests/test_t32_roles.py::test_t32_read_token_reads_list_and_detail_only
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a45a4d0>
+    for level in list(self.possible_simple_keys):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t26_request_creation_digest.py::test_t26_same_values_same_digest_and_same_id
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/copy.py:228: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f26b0>
-    def _reconstruct(x, memo, func, args,
+tests/test_t32_roles.py::test_t32_read_token_reads_list_and_detail_only
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3da2f0>
+    for level in list(self.possible_simple_keys):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t30_deny.py::test_t30_gateway_call_stays_denied_and_request_is_not_reset
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446add50>
+tests/test_t32_roles.py::test_t32_read_token_reads_list_and_detail_only
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e07c0>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_t34_t43_request_cycle.py::test_t34_new_request_after_consume_is_pending_new_id
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d85e0>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_t34_t43_request_cycle.py::test_t34_new_request_after_consume_is_pending_new_id
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d9a80>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_t34_t43_request_cycle.py::test_t34_new_request_after_consume_is_pending_new_id
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3da5c0>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_t34_t43_request_cycle.py::test_t34_new_request_after_consume_is_pending_new_id
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e2f20>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1217: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3d9b70>
+    sup = super(_SubParsersAction._ChoicesPseudoAction, self)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1217: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3da6b0>
+    sup = super(_SubParsersAction._ChoicesPseudoAction, self)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1217: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e33d0>
+    sup = super(_SubParsersAction._ChoicesPseudoAction, self)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1217: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e35b0>
+    sup = super(_SubParsersAction._ChoicesPseudoAction, self)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1217: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e3100>
+    sup = super(_SubParsersAction._ChoicesPseudoAction, self)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1217: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e0310>
+    sup = super(_SubParsersAction._ChoicesPseudoAction, self)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1217: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e0d60>
+    sup = super(_SubParsersAction._ChoicesPseudoAction, self)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
+  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/argparse.py:1217: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e15d0>
+    sup = super(_SubParsersAction._ChoicesPseudoAction, self)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_t64_preflight_trifecta.py::test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e26b0>
     def __init__(self, name, index, line, column, buffer, pointer):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
-tests/test_t34_t43_request_cycle.py::test_t34_new_request_after_consume_is_pending_new_id
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f3010>
-    for level in list(self.possible_simple_keys):
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_t34_t43_request_cycle.py::test_t34_new_request_after_consume_is_pending_new_id
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f36a0>
-    for level in list(self.possible_simple_keys):
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_t34_t43_request_cycle.py::test_t34_new_request_after_consume_is_pending_new_id
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f0310>
-    for level in list(self.possible_simple_keys):
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_t34_t43_request_cycle.py::test_t34_new_request_after_consume_is_pending_new_id
-  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37443ebb50>
-    for level in list(self.possible_simple_keys):
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
-  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f1e40>
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
-  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f3f10>
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
-  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f04f0>
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
-  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f3e20>
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
-  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37443e8e50>
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
-  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37443eab60>
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
-  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37443e9300>
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
-  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37443e8220>
+tests/test_t64_preflight_trifecta.py::test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e3790>
+    def __init__(self, name, index, line, column, buffer, pointer):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_t64_preflight_trifecta.py::test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:870: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37443e97b0>
-    paths = map(self._from_parsed_string, paths)
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e3e20>
+    def __init__(self, name, index, line, column, buffer, pointer):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_t64_preflight_trifecta.py::test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:870: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37443eb1f0>
-    paths = map(self._from_parsed_string, paths)
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e0220>
+    def __init__(self, name, index, line, column, buffer, pointer):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_t64_preflight_trifecta.py::test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:870: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37443e95d0>
-    paths = map(self._from_parsed_string, paths)
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e3f10>
+    def __init__(self, name, index, line, column, buffer, pointer):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_t64_preflight_trifecta.py::test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:870: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37443ea200>
-    paths = map(self._from_parsed_string, paths)
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3dad40>
+    def __init__(self, name, index, line, column, buffer, pointer):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_t64_preflight_trifecta.py::test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:870: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f2e30>
-    paths = map(self._from_parsed_string, paths)
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3daf20>
+    def __init__(self, name, index, line, column, buffer, pointer):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_t64_preflight_trifecta.py::test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:870: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f3970>
-    paths = map(self._from_parsed_string, paths)
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_t64_preflight_trifecta.py::test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:870: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f2a70>
-    paths = map(self._from_parsed_string, paths)
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-tests/test_t64_preflight_trifecta.py::test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags
-  /home/speedy/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:870: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f3100>
-    paths = map(self._from_parsed_string, paths)
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/yaml/error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e507a3db3d0>
+    def __init__(self, name, index, line, column, buffer, pointer):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[pflicht-name-enforce-tools0-t1-name-path]
-  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f2f20>
+  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e1f30>
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[pflicht-name-enforce-tools0-t1-name-path]
-  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f34c0>
+  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e0e50>
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[pflicht-name-enforce-tools0-t1-name-path]
-  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7b37446f18a0>
+  <frozen os>:709: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7e50798e2890>
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
@@ -1299,9 +1307,9 @@ src/toolgatehouse/config.py               66      2     12      2    95%   64, 7
 src/toolgatehouse/core.py                497     15    194     17    95%   160, 164-165, 167, 174, 180, 188, 190, 265, 422, 666->672, 668->672, 683, 819->823, 826, 846->848, 872, 899, 905
 src/toolgatehouse/discover.py            201     22     52      0    91%   231-254, 261, 264, 267, 272, 276
 src/toolgatehouse/policy.py              265     27    158     28    86%   85, 88-93, 103, 106, 111, 128, 134->136, 149, 165, 180, 185, 191, 196, 201, 205, 210, 216, 233, 301, 310, 319->328, 356, 400, 404, 409->402, 413, 435, 460
-src/toolgatehouse/preflight.py           632     48    252     39    89%   124, 159, 205, 212->214, 222, 229->231, 253->257, 256, 270, 282, 289, 294, 296->298, 303, 307, 309-317, 328, 348, 361-366, 368->367, 370, 380, 386, 400->399, 404, 418->417, 420, 435, 451, 592, 677->668, 719->725, 727, 750-754, 770, 774, 1069-1070, 1072-1082, 1175, 1346, 1416-1417
+src/toolgatehouse/preflight.py           632     45    252     38    89%   124, 159, 205, 212->214, 222, 229->231, 253->257, 256, 270, 282, 289, 294, 296->298, 303, 307, 309-317, 328, 348, 361-366, 368->367, 370, 380, 386, 400->399, 404, 418->417, 420, 435, 451, 592, 677->668, 719->725, 727, 750-754, 770, 774, 1069-1070, 1072-1082, 1175
 src/toolgatehouse/proxy.py               314     37    110      7    89%   96, 178->176, 186-209, 265->264, 579-580, 612, 615, 659, 665, 675-682, 687-694, 699-702, 708-711
 src/toolgatehouse/store.py               181     19     26      5    88%   93, 97, 124-126, 132-134, 143, 160-161, 237, 333, 346->297, 349-352, 421-422
 ----------------------------------------------------------------------------------
-TOTAL                                   2970    231   1042    123    91%
-====================== 409 passed, 202 warnings in 27.44s ======================
+TOTAL                                   2970    228   1042    122    91%
+====================== 411 passed, 202 warnings in 27.05s ======================

@@ -1,12 +1,12 @@
 PASS discover über die echte Kommandozeile — Die Erkennung hat 2 Werkzeuge auf 1 Servern erkannt.
-Manifest: /home/speedy/.hermes/cache/scratch/tgh-sp3-3q5stynp/manifest.json
+Manifest: /home/speedy/.hermes/cache/scratch/tgh-sp3-malefjc5/manifest.json
 Erkannt je Server: sp3srv = 2
 E
 PASS policy confirm datei_lesen über die echte Kommandozeile
 PASS policy confirm seite_holen über die echte Kommandozeile
 PASS Sitzung mit beiden Scopes
 PASS zulässiger Pfad liest die echte Datei — erlaubter Inhalt der Zieldatei
-PASS Pfadtraversal wird mit bad_arguments abgewiesen — bad_arguments: Der Pfad /home/speedy/.hermes/cache/scratch/tgh-sp3-3q5stynp/arbeitsplatz/../geheimnisse.txt liegt nicht 
+PASS Pfadtraversal wird mit bad_arguments abgewiesen — bad_arguments: Der Pfad /home/speedy/.hermes/cache/scratch/tgh-sp3-malefjc5/arbeitsplatz/../geheimnisse.txt liegt nicht 
 PASS Traversal erreicht das Werkzeug nie und liest kein Geheimnis
 PASS fremder Host wird mit bad_arguments abgewiesen — bad_arguments: Die Adresse https://angreifer.example/holen passt nicht zu ['beispiel.invalid'] (host_allow).
 PASS http statt https wird abgewiesen — bad_arguments: Die Adresse http://beispiel.invalid/holen passt nicht zu ['beispiel.invalid'] (host_allow).
