@@ -547,10 +547,18 @@ class Gateway:
         self, code: str, text: str, session: SessionRecord, server: str, tool: str,
         args_redacted: Mapping[str, Any], request_id: str = "",
     ) -> CallResult:
-        self._try_write(
+        entry = (
             self._base_line(session, server, tool, args_redacted, request_id)
             | {"decision": "denied", "reason": code, "result": ""}
         )
+        failure = self._executed_line(entry)
+        if failure is not None:
+            # R49: scheitert Protokoll oder Anker an der denied-Zeile, bleibt
+            # sie allein und der Aufruf endet mit audit_failed, nichts läuft.
+            return CallResult(
+                ok=False, code="audit_failed",
+                text=_TEXTS["audit_failed"], value=None, request_id=request_id,
+            )
         return CallResult(ok=False, code=code, text=text, value=None, request_id=request_id)
 
     @staticmethod
@@ -568,14 +576,17 @@ class Gateway:
         }
 
     def _try_write(self, entry: dict[str, Any]) -> None:
-        """Zeilen außerhalb der Ausführung: Ankerfehler brechen den Aufruf nicht (R49,
-        offener Befund Nr. 5: kein Pfad festgelegt, bewusstes Verhalten hier)."""
+        """Best-effort-Schreiben der Schliesszeile (R49): ein Fehlschlag der
+        Schliesszeile selbst bleibt unbeobachtet, die Paarung meldet das."""
         with suppress(LineWriteFailed, AnchorSendFailed):
             self._auditor.write(entry)
 
     def _executed_line(
         self, entry: dict[str, Any]
     ) -> LineWriteFailed | AnchorSendFailed | None:
+        """Schreibt eine Zeile, deren Scheitern den Aufruf bricht (R49): die
+        Zeilen `allowed`/`shadow_denied` vor der Ausführung sowie die
+        ungepaarten Zeilen `denied`, `consume_failed` und `session_start`."""
         try:
             self._auditor.write(entry)
         except LineWriteFailed as exc:
@@ -759,19 +770,24 @@ class Gateway:
         """Der eigentliche Kettendurchlauf."""
         redacted = self._args_redacted(dict(args))
         if session.id not in self._started:
-            self._try_write(
-                {
-                    "subject": session.subject,
-                    "session": session.id,
-                    "server": "",
-                    "tool": "",
-                    "request_id": "",
-                    "args_redacted": {},
-                    "result": "",
-                    "decision": "session_start",
-                    "reason": f"trifecta: {'true' if self._trifecta(session) else 'false'}",
-                }
-            )
+            startzeile = {
+                "subject": session.subject,
+                "session": session.id,
+                "server": "",
+                "tool": "",
+                "request_id": "",
+                "args_redacted": {},
+                "result": "",
+                "decision": "session_start",
+                "reason": f"trifecta: {'true' if self._trifecta(session) else 'false'}",
+            }
+            failure = self._executed_line(startzeile)
+            if failure is not None:
+                # R49: scheitert der Anker an der session_start-Zeile, bleibt
+                # sie allein und der Aufruf endet mit audit_failed.
+                return CallResult(
+                    ok=False, code="audit_failed", text=_TEXTS["audit_failed"]
+                )
             self._started.add(session.id)
 
         policy = self._policies.get(server)
@@ -974,11 +990,19 @@ class Gateway:
                     code, "Der Verbrauch der Freigabe ist gescheitert."
                 )
                 # R49: scheitert der Verbrauch, folgt die Zeile consume_failed
-                # und der Aufruf wird nicht ausgeführt (T46, R43).
-                self._try_write(
+                # und der Aufruf wird nicht ausgeführt (T46, R43). Scheitert
+                # Protokoll oder Anker an der Zeile, bleibt sie allein und der
+                # Aufruf endet mit audit_failed (R49).
+                fehl = self._executed_line(
                     self._base_line(session, server, tool, redacted, response.id)
                     | {"decision": "consume_failed", "reason": code, "result": ""}
                 )
+                if fehl is not None:
+                    return CallResult(
+                        ok=False, code="audit_failed",
+                        text=_TEXTS["audit_failed"], value=None,
+                        request_id=response.id,
+                    )
                 return CallResult(
                     ok=False, code=code, text=text, value=None, request_id=response.id
                 )
