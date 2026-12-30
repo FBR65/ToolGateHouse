@@ -9,6 +9,7 @@ import support
 import support_discover
 import yaml
 from support import ref_confirmation_sha256
+
 from toolgatehouse import cli as tgh_cli
 from toolgatehouse import discover as tgh_discover
 from toolgatehouse import policy as tgh_policy

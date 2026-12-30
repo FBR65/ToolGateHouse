@@ -9,9 +9,9 @@ import pytest
 import support
 import support_discover
 import yaml
+
 from toolgatehouse import cli as tgh_cli
 from toolgatehouse import discover as tgh_discover
-
 
 GOOD = {
     "name": "t1",

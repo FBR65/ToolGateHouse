@@ -82,32 +82,34 @@ _STUB = {"name", "description", "input_schema", "annotations"}
 
 
 def _probe_stdio() -> _Record:
-    from mcp.client.stdio import StdioServerParameters, stdio_client
     from mcp import ClientSession
+    from mcp.client.stdio import StdioServerParameters, stdio_client
 
     async def _run() -> _Record:
         params = StdioServerParameters(command=sys.executable, args=[__file__, "--serve-stdio"])
-        async with stdio_client(params) as (read, write):
-            async with ClientSession(read, write) as session:
-                init = await session.initialize()
-                _check(
-                    "stdio initialize liefert Ergebnis",
-                    init.protocol_version != "",
-                    f"Protokoll-Version: {init.protocol_version}",
-                )
-                result = await session.list_tools()
-                tools = list(result.tools)
-                _check(
-                    "stdio list_tools liefert Werkzeuge",
-                    len(tools) >= 1,
-                    f"Anzahl {len(tools)}, Felder {sorted(tools[0].model_dump())}",
-                )
-                _check(
-                    "stdio Werkzeug trägt die vier Felder",
-                    _STUB <= set(tools[0].model_dump()),
-                    "name, description, input_schema, annotations",
-                )
-                return _record(tools[0])
+        async with (
+            stdio_client(params) as (read, write),
+            ClientSession(read, write) as session,
+        ):
+            init = await session.initialize()
+            _check(
+                "stdio initialize liefert Ergebnis",
+                init.protocol_version != "",
+                f"Protokoll-Version: {init.protocol_version}",
+            )
+            result = await session.list_tools()
+            tools = list(result.tools)
+            _check(
+                "stdio list_tools liefert Werkzeuge",
+                len(tools) >= 1,
+                f"Anzahl {len(tools)}, Felder {sorted(tools[0].model_dump())}",
+            )
+            _check(
+                "stdio Werkzeug trägt die vier Felder",
+                _STUB <= set(tools[0].model_dump()),
+                "name, description, input_schema, annotations",
+            )
+            return _record(tools[0])
 
     return asyncio.run(_run())
 

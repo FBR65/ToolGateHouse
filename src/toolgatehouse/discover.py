@@ -21,7 +21,7 @@ from contextlib import AbstractContextManager
 from dataclasses import dataclass, field
 from pathlib import Path
 from re import Pattern
-from typing import Any, Protocol
+from typing import Any
 
 import yaml
 
@@ -121,14 +121,21 @@ def load_server_entries(servers_file: str) -> list[ServerEntry]:
         if not isinstance(raw, Mapping):
             raise DiscoveryError("Ein Servereintrag ist keine Zuordnung.")
         identifier = raw.get("id")
-        if not isinstance(identifier, str) or not _SERVER_ID_RE.fullmatch(identifier):
+        if not isinstance(identifier, str):
             raise DiscoveryError(
                 f"Die Serverkennung {identifier!r} ist unzulässig; erlaubt sind "
                 f"{ServerIdFilter}."
             )
+        # Die __-Prüfung steht vor dem Muster, damit die Meldung den Befund
+        # selbst nennt (R1: nie __; T7 verlangt die unterscheidbare Antwort).
         if "__" in identifier:
             raise DiscoveryError(
                 f"Die Serverkennung {identifier!r} enthält __ ({ServerIdFilter})."
+            )
+        if not _SERVER_ID_RE.fullmatch(identifier):
+            raise DiscoveryError(
+                f"Die Serverkennung {identifier!r} ist unzulässig; erlaubt sind "
+                f"{ServerIdFilter}."
             )
         if identifier in seen:
             raise DiscoveryError(
@@ -228,11 +235,13 @@ def _tools_over_mcp(entry: ServerEntry) -> list[Any]:
             from mcp.client.stdio import StdioServerParameters, stdio_client
 
             params = StdioServerParameters(command=entry.command, args=list(entry.args))
-            async with stdio_client(params) as (read, write):
-                async with ClientSession(read, write) as session:
-                    await session.initialize()
-                    result = await session.list_tools()
-                    return list(result.tools)
+            async with (
+                stdio_client(params) as (read, write),
+                ClientSession(read, write) as session,
+            ):
+                await session.initialize()
+                result = await session.list_tools()
+                return list(result.tools)
         from mcp.client.streamable_http import streamable_http_client
 
         async with streamable_http_client(entry.url) as streams:
@@ -254,8 +263,8 @@ class _McpListing:
     def __enter__(self) -> list[Any]:
         return _tools_over_mcp(self._entry)
 
-    def __exit__(self, *exc_info: object) -> bool:
-        return False
+    def __exit__(self, *exc_info: object) -> None:
+        return None
 
 
 def mcp_listener() -> Callable[[ServerEntry], AbstractContextManager[Sequence[Any]]]:
@@ -307,10 +316,12 @@ def _write_drafts(
     policy_dir: str,
     server_id: str,
     specs: Sequence[ToolSpec],
-    draft_paths: list[str],
+    prepared: list[tuple[Path, dict[str, Any]]],
 ) -> None:
     """Ein Entwurf, wenn die Policy-Datei fehlt (alle Werkzeuge) oder eines
-    fehlt; vorhandene Dateien bleiben sonst unberührt (R3)."""
+    fehlt; vorhandene Dateien bleiben sonst unberührt (R3). Die Paare landen
+    erst in `prepared`; das Schreiben folgt, wenn alle Server unbehindert
+    durch sind (R1)."""
     policy_path = Path(policy_dir) / f"{server_id}.yaml"
     mode = "enforce"
     if policy_path.exists():
@@ -332,10 +343,7 @@ def _write_drafts(
         "mode": mode,
         "tools": [draft_tool_entry(server_id, spec.name) for spec in sorted(pending, key=_name_of)],
     }
-    draft_path.write_text(
-        yaml.safe_dump(document, sort_keys=False, allow_unicode=True), encoding="utf-8"
-    )
-    draft_paths.append(str(draft_path))
+    prepared.append((draft_path, document))
 
 
 def _name_of(spec: ToolSpec) -> str:
@@ -405,14 +413,24 @@ def run_discovery(
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     policy_dir = Path(config.policy_dir)
     policy_dir.mkdir(parents=True, exist_ok=True)
+
+    # Erst alle Entwürfe vorbereiten (liest die Policy-Dateien); erst danach
+    # schreibt der Lauf Manifest und Entwürfe — ein Fehler an jedem Server
+    # oder jeder Policy-Datei schreibt nichts (R1).
+    prepared: list[tuple[Path, dict[str, Any]]] = []
+    for snapshot in snapshots:
+        _write_drafts(str(policy_dir), snapshot.entry.id, snapshot.specs, prepared)
+
     manifest_path.write_text(
         json.dumps({"servers": tools_doc}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-
     drafts: list[str] = []
-    for snapshot in snapshots:
-        _write_drafts(str(policy_dir), snapshot.entry.id, snapshot.specs, drafts)
+    for draft_path, document in prepared:
+        draft_path.write_text(
+            yaml.safe_dump(document, sort_keys=False, allow_unicode=True), encoding="utf-8"
+        )
+        drafts.append(str(draft_path))
     return DiscoveryResult(
         manifest_path=str(manifest_path), tool_counts=counts, drafts=tuple(drafts)
     )

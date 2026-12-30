@@ -62,8 +62,9 @@ def simple_tool(
 
 def servers_file(path: Any, entries: list[dict[str, Any]]) -> Any:
     """Schreibt eine Serverliste nach K4: id, transport, command/args oder url."""
-    import yaml
     from pathlib import Path
+
+    import yaml
 
     target = Path(path)
     document = {"servers": entries}
@@ -74,7 +75,6 @@ def servers_file(path: Any, entries: list[dict[str, Any]]) -> Any:
 def paths_of(config: Any) -> Any:
     """Pfadfelder der Prüfkonfiguration als Path (nur Prüfkomfort, str bleibt str)."""
     from pathlib import Path
-    from types import SimpleNamespace
 
     return SimpleNamespace(
         db_path=Path(config.db_path),

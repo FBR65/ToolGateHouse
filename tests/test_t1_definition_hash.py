@@ -14,7 +14,6 @@ from support import ref_definition_sha256
 from toolgatehouse import discover as tgh_discover
 from toolgatehouse.core import Manifest
 
-
 SCHEMA = {"type": "object", "properties": {"path": {"type": "string"}}}
 ANNOTATIONS = {"read_only_hint": True}
 

@@ -43,15 +43,18 @@ def _gateway_call(config, tmp_path: Path) -> str:
     manifest = Manifest.from_file(config.manifest_path)
     policies = tgh_policy.load_policies(str(config.policy_dir), ["srv1"])
     store = make_store(tmp_path)
-    gateway = make_gateway(
-        tmp_path,
-        config=config,
-        manifest=manifest,
-        policies=policies,
-        sessions=store,
-    )
-    _token, session_record = make_session(store, scopes=("srv1:t1",))
-    result = gateway.call(session_record, "srv1", "t1", {"path": "/data/workspace"})
+    try:
+        gateway = make_gateway(
+            tmp_path,
+            config=config,
+            manifest=manifest,
+            policies=policies,
+            sessions=store,
+        )
+        _token, session_record = make_session(store, scopes=("srv1:t1",))
+        result = gateway.call(session_record, "srv1", "t1", {"path": "/data/workspace"})
+    finally:
+        store.close()
     return result.code
 
 

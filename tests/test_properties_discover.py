@@ -3,12 +3,11 @@ die unabhängige Referenzformel, Reihenfolge-unabhängigkeit der kanonischen
 Schlüssel und Empfindlichkeit gegen jede Feldänderung (hypothesis).
 """
 
+import support
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-import support
 from toolgatehouse import discover as tgh_discover
-
 
 _small_text = st.from_regex(r"[a-z0-9_]{1,12}", fullmatch=True)
 _annotations = st.one_of(

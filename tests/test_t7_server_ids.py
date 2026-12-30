@@ -5,9 +5,9 @@ mit Exitcode 2 und deutscher Meldung (auch als echter CLI-Unterprozess).
 
 from pathlib import Path
 
+import pytest
 import support
 import support_discover
-import pytest
 
 from toolgatehouse import discover as tgh_discover
 from toolgatehouse.core import ToolGateError
@@ -32,6 +32,10 @@ def test_t7_invalid_server_id_rejected(tmp_path: Path, server_id: str):
         tgh_discover.load_server_entries(str(config.servers_file))
     assert str(server_id) in excinfo.value.message
     assert excinfo.value.code == "config"
+    if server_id == "srv__1":
+        assert "__" in excinfo.value.message
+    else:
+        assert "unzulässig" in excinfo.value.message
 
 
 @pytest.mark.parametrize("server_id", [
@@ -53,8 +57,9 @@ def test_t7_discovery_run_refuses_invalid_id(tmp_path: Path, server_id: str):
 
 def test_t7_duplicate_id_rejected(tmp_path: Path):
     config = _entries_file(tmp_path, "srv1")
-    import yaml
     from pathlib import Path
+
+    import yaml
 
     document = {
         "servers": [
