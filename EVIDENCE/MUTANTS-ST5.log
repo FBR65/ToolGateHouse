@@ -1,3 +1,13 @@
- M tests/test_preflight_states.py
 
-CLEAN-FAIL  1: restore nicht sauber
+KILLED    1: R59: der Pfadangriff zielt in die Basis statt aus ihr hinaus (der Angriff liefe) (Killer: tests/test_preflight_battery.py::test_katalog_trait_jede_fallart)
+
+KILLED    2: R59: der Protokollfall trägt https statt http (der Angriff liefe) (Killer: tests/test_t41_preflight_exit_codes.py::test_t41_gute_policies_enden_mit_null)
+
+KILLED    3: R59: das Fallurteil kehrt die Ausführungserwartung um (Killer: tests/test_preflight_battery.py::test_katalog_trait_jede_fallart)
+
+KILLED    4: T41: der fehlende Angriffsfall wird nicht gemeldet (Killer: tests/test_t41_preflight_exit_codes.py::test_t41_fehlender_angriffsfall_endet_mit_eins)
+
+KILLED    5: T42: die Ersatzumgebung schreibt in die Betriebsdatenbank (Killer: tests/test_t42_preflight_isolation.py::test_t42_benutzt_keine_betriebsablagen_und_dienste)
+
+KILLED    6: T64: die Markierung ist zugeschrieben statt gelesen (zwei Tags blieben wahr) (Killer: tests/test_t64_preflight_trifecta.py::test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags)
+6/6 Mutanten getötet; alle Reste per git geprüft.

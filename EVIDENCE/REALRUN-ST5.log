@@ -1,0 +1,15 @@
+PASS preflight auf der Kopie der Beispielpolicies endet mit 0 — 
+OK protokoll/zeile_geaendert
+Gesamt: 44 Fälle, 0 FEHLER.
+Preflight bestanden.
+Ersatzdateien entfernt: /home/speedy/.hermes/cache/scratch/tgh-preflight-kg8jm28h
+PASS Freigabedienst wurde nie angerufen (T42) — 0 Rufe
+PASS Ankerziel (TGH_ANCHOR_URL) wurde nie erreicht (T42) — 0 Rufe
+PASS Werkzeugserver wurde nie erreicht (R59) — 0 Rufe
+PASS Betriebsdatenbank blieb byteidentisch
+PASS Ersatzdateien sind entfernt; die Meldung nennt den Weg
+PASS Trifecta-Markierung mit drei und zwei Tags in der Ausgabe (T64)
+PASS kein Fall meldet FEHLER — Preflight bestanden.
+PASS entfernte Kontrolle endet mit 1 und benennt das Werkzeug (T41) — Gesamt: 38 Fälle, 1 FEHLER.
+PASS die Wegwerfdateien der echten Ausführung sind entfernt
+REALRUN ST5 bestanden.
