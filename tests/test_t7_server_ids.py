@@ -48,12 +48,13 @@ def test_t7_discovery_run_refuses_invalid_id(tmp_path: Path, server_id: str):
             config, listener=support_discover.RecordingListener().listen
         )
     # Keine Schreibtätigkeit vor dem Fehler: kein Manifest.
-    assert not config.manifest_path.exists()
+    assert not support_discover.paths_of(config).manifest_path.exists()
 
 
 def test_t7_duplicate_id_rejected(tmp_path: Path):
     config = _entries_file(tmp_path, "srv1")
     import yaml
+    from pathlib import Path
 
     document = {
         "servers": [
@@ -61,7 +62,7 @@ def test_t7_duplicate_id_rejected(tmp_path: Path):
             {"id": "srv1", "transport": "http", "url": "http://127.0.0.1:1/mcp"},
         ]
     }
-    config.servers_file.write_text(
+    Path(config.servers_file).write_text(
         yaml.safe_dump(document, sort_keys=False), encoding="utf-8"
     )
     with pytest.raises(ToolGateError) as excinfo:

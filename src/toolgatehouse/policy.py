@@ -393,13 +393,23 @@ def confirm_policy(
 def _tool_entry(
     doc: Any, tool_name: str, replace: Mapping[str, Any] | None = None
 ) -> dict[str, Any] | None:
+    """Werkzeugzeile zum Namen; ein Eintrag ohne name wird als Kandidat
+    zurückgegeben, damit `policy confirm` den fehlenden Pflichtwert benennt
+    (R9, T8) statt das Werkzeug als unbelegt zu melden."""
     if not isinstance(doc, Mapping) or not isinstance(doc.get("tools"), list):
         return None
+    unlabeled: tuple[int, Mapping[str, Any]] | None = None
     for index, entry in enumerate(doc["tools"]):
-        if isinstance(entry, Mapping) and entry.get("name") == tool_name:
+        if not isinstance(entry, Mapping):
+            continue
+        if entry.get("name") == tool_name:
             if replace is not None:
                 doc["tools"][index] = dict(replace)
             return dict(entry)
+        if "name" not in entry and unlabeled is None:
+            unlabeled = (index, entry)
+    if unlabeled is not None and replace is None:
+        return dict(unlabeled[1])
     return None
 
 

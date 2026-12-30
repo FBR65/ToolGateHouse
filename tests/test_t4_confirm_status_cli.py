@@ -20,8 +20,9 @@ def _confirmed_setup(tmp_path: Path):
     support_discover.servers_file(config.servers_file, [support_discover.stdio_entry("srv1")])
     listener = support_discover.RecordingListener({"srv1": [support_discover.simple_tool("t1")]})
     tgh_discover.run_discovery(config, listener=listener.listen)
-    draft = config.policy_dir / "srv1.draft.yaml"
-    policy_path = config.policy_dir / "srv1.yaml"
+    paths = support_discover.paths_of(config)
+    draft = paths.policy_dir / "srv1.draft.yaml"
+    policy_path = paths.policy_dir / "srv1.yaml"
     policy_path.write_text(draft.read_text(encoding="utf-8"), encoding="utf-8")
     return config, policy_path
 

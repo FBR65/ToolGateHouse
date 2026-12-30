@@ -207,7 +207,22 @@ def _audit_verify(parser: argparse.ArgumentParser, config: Config, args: argpars
 
 def _discover(parser: argparse.ArgumentParser, config: Config, args: argparse.Namespace) -> int:
     """R56: Werkzeuge erkennen und Manifest samt Entwürfe schreiben."""
-    raise NotImplementedError("cli discover: der Lauf folgt im GREEN.")
+    from . import discover as _discover_mod
+
+    result = _discover_mod.run_discovery(config)
+    total = sum(result.tool_counts.values())
+    server_count = len(result.tool_counts)
+    print(f"Die Erkennung hat {total} Werkzeuge auf {server_count} Servern erkannt.")
+    print(f"Manifest: {result.manifest_path}")
+    for server_id, count in result.tool_counts.items():
+        print(f"Erkannt je Server: {server_id} = {count}")
+    for draft in result.drafts:
+        print(f"Entwurf geschrieben: {draft}")
+    if not result.drafts:
+        print(
+            "Es ist kein Entwurf geschrieben; es fehlt kein Werkzeug gegenüber der Policy."
+        )
+    return 0
 
 
 def _policy_confirm(parser: argparse.ArgumentParser, config: Config, args: argparse.Namespace) -> int:

@@ -23,8 +23,9 @@ def _discover_and_confirm(tmp_path: Path, *, description: str = "Probes"):
         {"srv1": [support_discover.simple_tool("t1", description=description)]}
     )
     tgh_discover.run_discovery(config, listener=listener.listen)
-    draft = config.policy_dir / "srv1.draft.yaml"
-    policy_path = config.policy_dir / "srv1.yaml"
+    paths = support_discover.paths_of(config)
+    draft = paths.policy_dir / "srv1.draft.yaml"
+    policy_path = paths.policy_dir / "srv1.yaml"
     policy_path.write_text(draft.read_text(encoding="utf-8"), encoding="utf-8")
     manifest = Manifest.from_file(config.manifest_path)
     tgh_policy.confirm_policy(manifest, str(config.policy_dir), "srv1", "t1")
@@ -88,4 +89,4 @@ def test_t5_unchanged_stays_bestaetigt_after_repeated_run(tmp_path: Path):
     listener = support_discover.RecordingListener({"srv1": [support_discover.simple_tool("t1")]})
     tgh_discover.run_discovery(config, listener=listener.listen)
     assert _status(config) == {"t1": "bestaetigt"}
-    assert _gateway_call(config, tmp_path) == "ok"
+    assert _gateway_call(config, tmp_path) == "allowed"

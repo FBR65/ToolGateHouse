@@ -20,7 +20,11 @@ ANNOTATIONS = {"read_only_hint": True}
 
 
 def _discover_once(tmp_path: Path, tool) -> Manifest:
-    config = support.read_config(tmp_path)
+    from pathlib import Path as _P
+
+    base = _P(tmp_path)
+    base.mkdir(parents=True, exist_ok=True)
+    config = support.read_config(base)
     support_discover.servers_file(config.servers_file, [support_discover.stdio_entry("srv1")])
     listener = support_discover.RecordingListener({"srv1": [tool]})
     tgh_discover.run_discovery(config, listener=listener.listen)

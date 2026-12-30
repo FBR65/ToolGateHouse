@@ -17,17 +17,18 @@ from toolgatehouse import policy as tgh_policy
 from toolgatehouse.core import Manifest
 
 
-def _run_discovery(tmp_path: Path, tools: dict, server_id: str = "srv1"):
+def _run_discovery(tmp_path: Path, tools: list, server_id: str = "srv1"):
     config = support.read_config(tmp_path)
     support_discover.servers_file(config.servers_file, [support_discover.stdio_entry(server_id)])
     listener = support_discover.RecordingListener({server_id: list(tools)})
     result = tgh_discover.run_discovery(config, listener=listener.listen)
-    return config, result
+    paths = support_discover.paths_of(config)
+    return paths, result
 
 
 def test_t2_discovery_writes_manifest_and_draft(tmp_path: Path):
-    config, _result = _run_discovery(tmp_path, [support_discover.simple_tool("t1")])
-    manifest = Manifest.from_file(config.manifest_path)
+    paths, _result = _run_discovery(tmp_path, [support_discover.simple_tool("t1")])
+    manifest = Manifest.from_file(paths.manifest_path)
     definition = manifest.definition_of("srv1", "t1")
     assert definition is not None
     assert definition.description == "Probes"
@@ -38,7 +39,7 @@ def test_t2_discovery_writes_manifest_and_draft(tmp_path: Path):
     assert definition.definition_sha256 == ref_definition_sha256(
         "srv1", "t1", "Probes", definition.input_schema, definition.annotations
     )
-    data = json.loads(config.manifest_path.read_text(encoding="utf-8"))
+    data = json.loads(paths.manifest_path.read_text(encoding="utf-8"))
     server_entry = data["servers"][0]
     assert server_entry["id"] == "srv1"
     assert server_entry["fetched_at"].endswith("Z")
@@ -50,49 +51,53 @@ def test_t2_discovery_writes_manifest_and_draft(tmp_path: Path):
         "definition_sha256",
     ]
 
-    draft_path = config.policy_dir / "srv1.draft.yaml"
+    draft_path = paths.policy_dir / "srv1.draft.yaml"
     assert draft_path.exists()
     doc = yaml.safe_load(draft_path.read_text(encoding="utf-8"))
     assert [tool["name"] for tool in doc["tools"]] == ["t1"]
 
 
 def test_t2_second_run_leaves_confirmed_policy_unchanged(tmp_path: Path):
-    config, _result = _run_discovery(tmp_path, [support_discover.simple_tool("t1")])
-    draft_path = config.policy_dir / "srv1.draft.yaml"
-    policy_path = config.policy_dir / "srv1.yaml"
+    paths, _result = _run_discovery(tmp_path, [support_discover.simple_tool("t1")])
+    draft_path = paths.policy_dir / "srv1.draft.yaml"
+    policy_path = paths.policy_dir / "srv1.yaml"
     policy_path.write_text(draft_path.read_text(encoding="utf-8"), encoding="utf-8")
-    manifest = Manifest.from_file(config.manifest_path)
-    tgh_policy.confirm_policy(manifest, str(config.policy_dir), "srv1", "t1")
+    manifest = Manifest.from_file(paths.manifest_path)
+    tgh_policy.confirm_policy(manifest, str(paths.policy_dir), "srv1", "t1")
     confirmed = policy_path.read_bytes()
 
     # Zweiter Lauf mit derselben Werkzeugliste.
     listener = support_discover.RecordingListener({"srv1": [support_discover.simple_tool("t1")]})
-    result = tgh_discover.run_discovery(config, listener=listener.listen)
+    result = tgh_discover.run_discovery(
+        support.read_config(tmp_path), listener=listener.listen
+    )
     assert policy_path.read_bytes() == confirmed
     assert result.drafts == ()
 
 
 def test_t2_new_tool_on_existing_policy_appears_in_draft(tmp_path: Path):
-    config, _result = _run_discovery(tmp_path, [support_discover.simple_tool("t1")])
-    draft_path = config.policy_dir / "srv1.draft.yaml"
-    policy_path = config.policy_dir / "srv1.yaml"
+    paths, _result = _run_discovery(tmp_path, [support_discover.simple_tool("t1")])
+    draft_path = paths.policy_dir / "srv1.draft.yaml"
+    policy_path = paths.policy_dir / "srv1.yaml"
     policy_path.write_text(draft_path.read_text(encoding="utf-8"), encoding="utf-8")
-    manifest = Manifest.from_file(config.manifest_path)
-    tgh_policy.confirm_policy(manifest, str(config.policy_dir), "srv1", "t1")
+    manifest = Manifest.from_file(paths.manifest_path)
+    tgh_policy.confirm_policy(manifest, str(paths.policy_dir), "srv1", "t1")
     confirmed = policy_path.read_bytes()
 
     listener = support_discover.RecordingListener(
         {"srv1": [support_discover.simple_tool("t1"), support_discover.simple_tool("t2")]}
     )
-    result = tgh_discover.run_discovery(config, listener=listener.listen)
+    result = tgh_discover.run_discovery(
+        support.read_config(tmp_path), listener=listener.listen
+    )
     assert policy_path.read_bytes() == confirmed
-    doc = yaml.safe_load((config.policy_dir / "srv1.draft.yaml").read_text(encoding="utf-8"))
+    doc = yaml.safe_load((paths.policy_dir / "srv1.draft.yaml").read_text(encoding="utf-8"))
     assert [tool["name"] for tool in doc["tools"]] == ["t2"]
     assert result.drafts == (str(draft_path),)
 
 
 def test_t3_draft_carries_exact_values_and_no_schema_copy(tmp_path: Path):
-    config, _result = _run_discovery(
+    paths, _result = _run_discovery(
         tmp_path,
         [
             support_discover.simple_tool(
@@ -100,7 +105,7 @@ def test_t3_draft_carries_exact_values_and_no_schema_copy(tmp_path: Path):
             )
         ],
     )
-    draft_path = config.policy_dir / "srv1.draft.yaml"
+    draft_path = paths.policy_dir / "srv1.draft.yaml"
     doc = yaml.safe_load(draft_path.read_text(encoding="utf-8"))
     assert doc["mode"] == "enforce"
     assert len(doc["tools"]) == 1
@@ -128,12 +133,13 @@ def test_t2_manifest_tool_order_is_stable(tmp_path: Path):
     support_discover.servers_file(config.servers_file, [support_discover.stdio_entry("srv1")])
     listener = support_discover.RecordingListener({"srv1": tools[::-1]})
     tgh_discover.run_discovery(config, listener=listener.listen)
-    first = json.loads(config.manifest_path.read_text(encoding="utf-8"))
+    paths = support_discover.paths_of(config)
+    first = json.loads(paths.manifest_path.read_text(encoding="utf-8"))
     names_a = [tool["name"] for tool in first["servers"][0]["tools"]]
 
     listener2 = support_discover.RecordingListener({"srv1": tools})
     tgh_discover.run_discovery(config, listener=listener2.listen)
-    second = json.loads(config.manifest_path.read_text(encoding="utf-8"))
+    second = json.loads(paths.manifest_path.read_text(encoding="utf-8"))
     names_b = [tool["name"] for tool in second["servers"][0]["tools"]]
 
     assert names_a == names_b == ["a-tool", "b-tool", "c-tool"]
@@ -144,6 +150,7 @@ def test_cli_discover_prints_summary_and_needs_no_anchor(tmp_path, monkeypatch, 
     from toolgatehouse import cli as tgh_cli
 
     config = support.read_config(tmp_path)
+    paths = support_discover.paths_of(config)
     monkeypatch.setenv("TGH_SERVERS_FILE", str(config.servers_file))
     monkeypatch.setenv("TGH_MANIFEST_PATH", str(config.manifest_path))
     monkeypatch.setenv("TGH_POLICY_DIR", str(config.policy_dir))
@@ -163,5 +170,5 @@ def test_cli_discover_prints_summary_and_needs_no_anchor(tmp_path, monkeypatch, 
     assert code == 0
     text = capsys.readouterr().out
     assert "srv1" in text and "1" in text
-    assert config.manifest_path.exists()
-    assert (config.policy_dir / "srv1.draft.yaml").exists()
+    assert paths.manifest_path.exists()
+    assert (paths.policy_dir / "srv1.draft.yaml").exists()

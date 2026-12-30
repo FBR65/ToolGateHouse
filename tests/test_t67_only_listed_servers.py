@@ -31,7 +31,7 @@ def test_t67_discovery_writes_no_audit_line(tmp_path: Path):
     support_discover.servers_file(config.servers_file, [support_discover.stdio_entry("srv1")])
     listener = support_discover.RecordingListener({"srv1": [support_discover.simple_tool("t1")]})
     tgh_discover.run_discovery(config, listener=listener.listen)
-    assert not config.audit_path.exists()
+    assert not support_discover.paths_of(config).audit_path.exists()
     assert not (tmp_path / "anchor.jsonl").exists()
 
 

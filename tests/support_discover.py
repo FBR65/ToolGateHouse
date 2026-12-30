@@ -71,6 +71,21 @@ def servers_file(path: Any, entries: list[dict[str, Any]]) -> Any:
     return target
 
 
+def paths_of(config: Any) -> Any:
+    """Pfadfelder der Prüfkonfiguration als Path (nur Prüfkomfort, str bleibt str)."""
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    return SimpleNamespace(
+        db_path=Path(config.db_path),
+        policy_dir=Path(config.policy_dir),
+        manifest_path=Path(config.manifest_path),
+        servers_file=Path(config.servers_file),
+        audit_path=Path(config.audit_path),
+        anchor_path=Path(config.anchor_path),
+    )
+
+
 def stdio_entry(server_id: str = "srv1", command: str = "/bin/true") -> dict[str, Any]:
     return {"id": server_id, "transport": "stdio", "command": command, "args": []}
 
