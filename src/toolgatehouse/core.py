@@ -12,7 +12,7 @@ import hashlib
 import json
 import re
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
@@ -301,6 +301,9 @@ class PolicyError:
     message: str
 
 
+PolicyLader = Callable[[], Mapping[str, PolicyServer | PolicyError] | None]
+
+
 # ---------------------------------------------------------------------------
 # Protokolle der übergebenen Bausteine (R63)
 # ---------------------------------------------------------------------------
@@ -511,11 +514,13 @@ class Gateway:
         approvals: ApprovalService,
         sessions: SessionStore,
         executor: Executor,
+        nachlader: PolicyLader | None = None,
     ) -> None:
         validate_start_config(config)
         self._config = config
         self._manifest = manifest
         self._policies = dict(policies)
+        self._nachlader = nachlader
         self._auditor = auditor
         self._approvals = approvals
         self._sessions = sessions
@@ -538,6 +543,39 @@ class Gateway:
             if offenders:
                 mark = self._stale.setdefault(server_id, {})
                 mark[name] = f"Regel auf redigiertem Feld {offenders[0]} (R11)."
+
+    # ------------------------------------------------------------------
+    # Nachladen (R11, T79)
+    # ------------------------------------------------------------------
+
+    @property
+    def policies(self) -> Mapping[str, PolicyServer | PolicyError]:
+        """Der geladene Zustand des Kerns; der Wirtsprozess liest ihn für
+        Werkzeuglisten (R51) und zeigt dem Betrieb, was gerade gilt."""
+        return dict(self._policies)
+
+    def lade_policies_neu(
+        self, policies: Mapping[str, PolicyServer | PolicyError]
+    ) -> None:
+        """Ersetzt die geladenen Objekte nach dem Nachladen (R11, T79).
+
+        Ungültige Dateien stehen im Mapping als PolicyError und lassen danach
+        jeden Aufruf dieses Servers mit policy_invalid enden; die alte Policy
+        gilt nicht weiter.
+        """
+        self._policies = dict(policies)
+        self._stale = {}
+        for server_id, policy in self._policies.items():
+            if isinstance(policy, PolicyServer):
+                self._check_redaction_rules(server_id, policy)
+
+    def _lade_policies_neu(self) -> None:
+        """Fragt vor jedem Aufruf den Nachlader; None heißt unverändert (R11)."""
+        if self._nachlader is None:
+            return
+        frisch = self._nachlader()
+        if frisch is not None:
+            self.lade_policies_neu(frisch)
 
     # ------------------------------------------------------------------
     # Ergebnis- und Zeilenhelfer
@@ -750,6 +788,15 @@ class Gateway:
         args: Mapping[str, Any],
     ) -> CallResult:
         """Durchläuft die feste Reihenfolge von R13/R49."""
+        try:
+            self._lade_policies_neu()
+        except Exception as exc:  # noqa: BLE001 — Nachladen nur fail-closed (R11)
+            redacted = self._args_redacted(dict(args))
+            return self._denied(
+                "policy_invalid",
+                f"Die Policy liess sich nicht nachladen ({exc}).",
+                session, server, tool, redacted,
+            )
         try:
             return self._call(session, server, tool, args)
         except StoreBusy as exc:

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import getpass
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -266,6 +266,46 @@ def load_policies(
         except PolicyFileError as exc:
             out[server_id] = PolicyError(server_id=server_id, message=exc.message)
     return out
+
+
+def policy_waechter(
+    policy_dir: str, server_ids: Sequence[str]
+) -> Callable[[], dict[str, PolicyServer | PolicyError] | None]:
+    """Erzeugt die Nachladeschelle des Betriebs (R11, T79).
+
+    Der Wirtsprozess gibt sie dem Kern; sie liefert None, solange sich keine
+    Policy-Datei geändert hat, sonst die frisch geladenen Objekte (ungültige
+    Dateien darin als PolicyError, damit jeder Aufruf policy_invalid endet).
+    Ein Fehlschlag des Lesens verändert die Merker nicht; der nächste Aufruf
+    versucht es erneut.
+    """
+    merker: dict[str, tuple[int, int] | None] = {}
+
+    def stamp(pfad: Path) -> tuple[int, int] | None:
+        try:
+            umgang = pfad.stat()
+        except OSError:
+            return None
+        return (umgang.st_mtime_ns, umgang.st_size)
+
+    def seite() -> dict[str, PolicyServer | PolicyError] | None:
+        vorher = dict(merker)
+        geaendert = False
+        for server_id in server_ids:
+            stand = stamp(policy_path(policy_dir, server_id))
+            if merker.get(server_id) != stand:
+                geaendert = True
+                merker[server_id] = stand
+        if not geaendert:
+            return None
+        try:
+            return load_policies(policy_dir, server_ids)
+        except OSError:
+            merker.clear()
+            merker.update(vorher)
+            return None
+
+    return seite
 
 
 # ---------------------------------------------------------------------------

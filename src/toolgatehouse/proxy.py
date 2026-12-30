@@ -27,6 +27,7 @@ from typing import Any, NoReturn
 
 from .core import (
     Manifest,
+    PolicyLader,
     PolicyServer,
     PolicyTool,
     SessionRecord,
@@ -337,10 +338,12 @@ class ProxyService:
         executor: Any = None,
         opener: Any = None,
         stdio_session: SessionRecord | None = None,
+        nachlader: PolicyLader | None = None,
     ) -> None:
         self._config = config
         self._manifest = manifest
         self._policies = dict(policies)
+        self._nachlader = nachlader
         self._entries = dict(entries)
         self._table = dict(table)
         self._store = sessions
@@ -367,7 +370,14 @@ class ProxyService:
         # und den Ausführer übergeben; der Kern schreibt allowed/tool_result selbst.
         executor_callable = executor if executor is not None else self.executor
         self._gateway = self._build_gateway(
-            config, manifest, self._policies, sessions, auditor, approvals, executor_callable
+            config,
+            manifest,
+            self._policies,
+            sessions,
+            auditor,
+            approvals,
+            executor_callable,
+            nachlader,
         )
 
     @staticmethod
@@ -379,6 +389,7 @@ class ProxyService:
         auditor: Any,
         approvals: Any,
         executor: Any,
+        nachlader: PolicyLader | None,
     ) -> Any:
         from .core import Gateway
 
@@ -390,6 +401,7 @@ class ProxyService:
             approvals=approvals,
             sessions=sessions,
             executor=executor,
+            nachlader=nachlader,
         )
 
     @property
@@ -412,11 +424,17 @@ class ProxyService:
         return record if isinstance(record, SessionRecord) else None
 
     def list_for_session(self, session: SessionRecord) -> list[ProxyToolEntry]:
-        """tools/list: nur bestätigte, aktuelle Werkzeuge mit passendem Scope (R51, T37)."""
+        """tools/list: nur bestätigte, aktuelle Werkzeuge mit passendem Scope (R51, T37).
+
+        Der Zustand kommt aus dem Kern: mit Nachlader gilt der frisch
+        nachgeladene Stand (R11, T79), sonst der Anfangszustand.
+        """
+        self._nachgeladen()
+        policies = self._gateway.policies
         scopes = {scope for scope in session.scopes if scope != "*"}
         out: list[ProxyToolEntry] = []
         for external_name, (server, tool) in sorted(self._table.items()):
-            policy = self._policies.get(server)
+            policy = policies.get(server)
             if not isinstance(policy, PolicyServer):
                 continue
             entry = policy.tools.get(tool)
@@ -448,6 +466,17 @@ class ProxyService:
             entry.rules,
         )
         return entry.confirmed_sha256 == expected
+
+    def _nachgeladen(self) -> None:
+        """R11, T79: vor Werkzeuglisten nachfragen; der Kern fragt vor Aufrufen.
+
+        Die Änderung landet im Kern, so dass Auflistung und Aufruf denselben
+        Stand des Nachladens sehen; zwei Verbraucher teilen die Schelle."""
+        if self._nachlader is None:
+            return
+        frisch = self._nachlader()
+        if frisch is not None:
+            self._gateway.lade_policies_neu(frisch)
 
     def call_tool(
         self, session: SessionRecord, external_name: str, args: Mapping[str, Any]
@@ -496,6 +525,7 @@ def build_service(
     opener: Any = None,
     stdio_session: SessionRecord | None = None,
     table: Mapping[str, tuple[str, str]] | None = None,
+    nachlader: PolicyLader | None = None,
 ) -> ProxyService:
     """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare`.
 
@@ -526,6 +556,7 @@ def build_service(
         executor=executor,
         opener=opener,
         stdio_session=stdio_session,
+        nachlader=nachlader,
     )
 
 
@@ -641,6 +672,8 @@ def prepare(config: Any, transport: str, *, listener: Any = None) -> ProxyServic
         stdio_session = _stdio_session(config, store)
     table = build_name_table(_raw_pairs(config.manifest_path, entries))
     check_upstream_manifest(entries, manifest, listener)
+    from . import policy as policy_mod
+
     return build_service(
         config,
         manifest,
@@ -649,6 +682,11 @@ def prepare(config: Any, transport: str, *, listener: Any = None) -> ProxyServic
         sessions=store,
         stdio_session=stdio_session,
         table=table,
+        # R11, T79: die Prozessform des Gateways lädt die Policy bei Änderung
+        # der Datei neu; ungültige Dateien machen jeden Aufruf policy_invalid.
+        nachlader=policy_mod.policy_waechter(
+            config.policy_dir, [entry.id for entry in entries]
+        ),
     )
 
 
