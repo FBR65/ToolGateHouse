@@ -33,7 +33,8 @@ def test_t7_invalid_server_id_rejected(tmp_path: Path, server_id: str):
     assert str(server_id) in excinfo.value.message
     assert excinfo.value.code == "config"
     if server_id == "srv__1":
-        assert "__" in excinfo.value.message
+        # Die __-Meldung nennt den Befund selbst (nicht nur den Filtertext).
+        assert "enthält __" in excinfo.value.message
     else:
         assert "unzulässig" in excinfo.value.message
 
