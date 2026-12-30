@@ -73,6 +73,7 @@ def test_api10_decided_request_is_409_page(tmp_path):
     _app, page = setup_runtime(tmp_path)
     request_id = post_request(page, args={"x": 1}).json()["id"]
     assert approve_route(page, request_id).status_code == 200
+    cookie_login(page, token_sha(APPROVE_TOKEN))
     second = page.post(f"/ui/requests/{request_id}/approve")
     assert second.status_code == 409
     assert second.headers["X-Frame-Options"] == "DENY"
