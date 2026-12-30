@@ -11,6 +11,7 @@ import sqlite3
 import threading
 import uuid
 from collections.abc import Sequence
+from dataclasses import dataclass
 from typing import Any, NoReturn
 
 from .core import SessionRecord, StoreBusy, ToolGateError
@@ -46,9 +47,36 @@ CREATE TABLE IF NOT EXISTS approvals (
 );
 CREATE INDEX IF NOT EXISTS idx_approvals_digest
     ON approvals (digest, state);
+-- R29: höchstens eine offene Anfrage je Digest, gesichert als Teilindex.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_approvals_pending_digest
+    ON approvals (digest) WHERE state = 'pending';
 CREATE INDEX IF NOT EXISTS idx_sessions_token
     ON sessions (token_sha256);
 """
+
+
+@dataclass(frozen=True)
+class ApprovalRecord:
+    """Zeile der Tabelle approvals (DM4). Zeiten als Vergleichstext im festen ISO-Format.
+
+    `state` ist der rohe Zustand der Zeile; der effektive Zustand nach R33
+    (abgelaufenes granted erscheint als expired) liest der Freigabedienst.
+    """
+
+    id: str
+    digest: str
+    subject: str
+    server: str
+    tool: str
+    args_redacted: str
+    args_sha256: str
+    state: str
+    created_at: str
+    expires_at: str
+    decided_by: str
+    decided_at: str
+    request_reason: str
+    decision_reason: str
 
 
 class Store:
@@ -239,3 +267,64 @@ class Store:
             expires_at=float(row["expires_at"]),
             token_sha256=row["token_sha256"],
         )
+
+    # ------------------------------------------------------------------
+    # Freigaben (R28 bis R32, R62)
+    # ------------------------------------------------------------------
+
+    def create_or_get_request(
+        self,
+        *,
+        digest: str,
+        subject: str,
+        server: str,
+        tool: str,
+        args_redacted: str,
+        args_sha256: str,
+        request_reason: str,
+        now_iso: str,
+    ) -> tuple[ApprovalRecord, bool]:
+        """Legt eine Anfrage an oder liefert die neueste lebende (R29).
+
+        Lebend sind `pending`, ein gültiges `granted` (Frist in der Zukunft) und
+        `denied`. Verbrauchte und abgelaufene Freigaben erzeugen eine neue Anfrage.
+        „Die neueste" ist die mit dem grössten `created_at`, bei Gleichstand die
+        mit der grössten `id`. Der Teilindex hält je Digest genau eine Zeile in
+        `pending`; ein zweiter gleichzeitiger Anleger bekommt dieselbe Zeile.
+        Rückgabe: (Anfrage, neu angelegt).
+        """
+        raise NotImplementedError("ST2 GREEN: create_or_get_request")
+
+    def decide_request(
+        self,
+        request_id: str,
+        *,
+        decision: str,
+        decided_by: str,
+        decided_at: str,
+        decision_reason: str,
+        expires_at: str = "",
+    ) -> bool:
+        """R32: Grant oder Deny, nur aus `pending`; sonst False (nach aussen 409)."""
+        raise NotImplementedError("ST2 GREEN: decide_request")
+
+    def consume_request(self, request_id: str, now_iso: str) -> bool:
+        """R31: UPDATE auf `consumed`, nur bei `granted` und Frist in der Zukunft."""
+        raise NotImplementedError("ST2 GREEN: consume_request")
+
+    def drop_request(self, request_id: str) -> bool:
+        """R62: hebt jede Anfrage des Betreibers auf (Zustand `expired`)."""
+        raise NotImplementedError("ST2 GREEN: drop_request")
+
+    def get_request(self, request_id: str) -> ApprovalRecord | None:
+        """Eine Anfrage nach Kennung; sonst None (API6)."""
+        raise NotImplementedError("ST2 GREEN: get_request")
+
+    def list_requests(self, state: str | None = None) -> list[ApprovalRecord]:
+        """Liste der Anfragen, älteste zuerst; optional nach Zustand gefiltert (R34)."""
+        raise NotImplementedError("ST2 GREEN: list_requests")
+
+    @staticmethod
+    def _to_approval(row: sqlite3.Row | None) -> ApprovalRecord | None:
+        """Zeile der Tabelle approvals als ApprovalRecord (DM4)."""
+        raise NotImplementedError("ST2 GREEN: _to_approval")

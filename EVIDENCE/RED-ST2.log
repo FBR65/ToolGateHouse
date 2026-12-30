@@ -1,0 +1,2046 @@
+/home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/speedy/projects/ToolGateHouse
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.16.0, anyio-4.16.0, hypothesis-6.179.0, asyncio-1.5.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 222 items
+
+tests/test_approval_units.py FFFFFFFF                                    [  3%]
+tests/test_branch_coverage.py .......                                    [  6%]
+tests/test_chain_anchor.py .......                                       [  9%]
+tests/test_cli_inproc.py ........                                        [ 13%]
+tests/test_cli_support.py ......                                         [ 16%]
+tests/test_config_defaults.py ....                                       [ 18%]
+tests/test_core_branches.py .........                                    [ 22%]
+tests/test_policy_validation.py ...........                              [ 27%]
+tests/test_properties_approval.py FFFF                                   [ 28%]
+tests/test_properties_digest_redact_chain.py .......                     [ 31%]
+tests/test_store_support.py ......                                       [ 34%]
+tests/test_t09_gate.py ...                                               [ 36%]
+tests/test_t10_confirmation_scope.py .....                               [ 38%]
+tests/test_t11_arguments.py .....................                        [ 47%]
+tests/test_t12_budget.py ....                                            [ 49%]
+tests/test_t15_ttl_revoke.py ...                                         [ 50%]
+tests/test_t16_lines.py .....                                            [ 53%]
+tests/test_t18_chain_faults.py ..                                        [ 54%]
+tests/test_t19_shadow.py ......                                          [ 56%]
+tests/test_t20_trifecta.py ...                                           [ 58%]
+tests/test_t23_t52_redaction_limits.py .....                             [ 60%]
+tests/test_t24_startup_blockers.py ........                              [ 63%]
+tests/test_t25_anchor_timeout.py ...                                     [ 65%]
+tests/test_t26_request_creation_digest.py FFFF                           [ 67%]
+tests/test_t27_approve_consume_once.py FFF                               [ 68%]
+tests/test_t28_args_binding.py F                                         [ 68%]
+tests/test_t29_expiry.py FFF                                             [ 70%]
+tests/test_t30_deny.py FFF                                               [ 71%]
+tests/test_t31_t55_unreachable.py FFFF                                   [ 73%]
+tests/test_t32_roles.py FFFFFF                                           [ 76%]
+tests/test_t33_t57_concurrency.py FFF                                    [ 77%]
+tests/test_t34_t43_request_cycle.py FFF                                  [ 78%]
+tests/test_t35_t45_t60_page.py FFFFFFFFFFF                               [ 83%]
+tests/test_t36_token_cli.py FFFF                                         [ 85%]
+tests/test_t46_consume_failed_line.py FFF                                [ 86%]
+tests/test_t47_store_busy.py ...                                         [ 88%]
+tests/test_t51_restart.py F                                              [ 88%]
+tests/test_t54_t56_timeout_result.py ..                                  [ 89%]
+tests/test_t59_redact_stale.py ..                                        [ 90%]
+tests/test_t63_foreign_digest.py FF                                      [ 91%]
+tests/test_t72_t78_store_chain.py ....                                   [ 93%]
+tests/test_verify_messages.py ..............                             [ 99%]
+tests/test_waechter_scripts.py .                                         [100%]
+
+=================================== FAILURES ===================================
+_____________ test_r27_module_app_is_a_mountable_fastapi_instance ______________
+
+    def test_r27_module_app_is_a_mountable_fastapi_instance():
+        """toolgatehouse.approval:app existiert und der Router hängt in fremde Apps ein (R27)."""
+        from toolgatehouse.approval import app as module_app
+    
+        assert module_app.title == "ToolGateHouse Freigabedienst"
+    
+        other = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+        other.include_router(module_app.router)
+        client = TestClient(other)
+>       assert client.get("/healthz").json() == {"ok": True}
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_approval_units.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.14/site-packages/httpx2/_client.py:1122: in get
+    return self.request(
+.venv/lib/python3.14/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.14/site-packages/httpx2/_client.py:803: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/httpx2/_client.py:1000: in send
+    raise exc
+.venv/lib/python3.14/site-packages/httpx2/_client.py:994: in send
+    response.read()
+.venv/lib/python3.14/site-packages/httpx2/_models.py:892: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/httpx2/_models.py:908: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/httpx2/_models.py:963: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/httpx2/_client.py:138: in __iter__
+    yield from self._stream
+.venv/lib/python3.14/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:627: in close
+    self.__exit__(None, None, None)
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:619: in __exit__
+    raise exc
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.14/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/applications.py:1226: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.14/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.14/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.14/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.14/site-packages/fastapi/telemetry/_asgi.py:164: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.14/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.14/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.14/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.14/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.14/site-packages/starlette/routing.py:697: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:3217: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:2101: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:3308: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:2117: in _handle_selected
+    await route.handle(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:2101: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:3308: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:2132: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:1430: in handle
+    await app(scope, receive, send)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:204: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.14/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.14/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.14/site-packages/fastapi/routing.py:187: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/fastapi/routing.py:792: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.14/site-packages/fastapi/routing.py:415: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.14/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/fastapi/telemetry/_api.py:251: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @router.get("/healthz")
+    def get_health():
+        """API7 (R35-frei): Gesundheit ohne Anmeldung."""
+>       raise NotImplementedError("ST2 GREEN: get_health")
+E       NotImplementedError: ST2 GREEN: get_health
+
+src/toolgatehouse/approval.py:149: NotImplementedError
+________________________ test_r27_healthz_without_auth _________________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_r27_healthz_without_auth0')
+
+    def test_r27_healthz_without_auth(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_approval_units.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_r27_healthz_without_auth0/sessions...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_______________________ test_api6_unknown_request_is_404 _______________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_api6_unknown_request_is_40')
+
+    def test_api6_unknown_request_is_404(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_approval_units.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_api6_unknown_request_is_40/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_______________ test_api5_state_filter_and_422_on_unknown_filter _______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_api5_state_filter_and_4220')
+
+    def test_api5_state_filter_and_422_on_unknown_filter(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_approval_units.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_api5_state_filter_and_4220/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_______________ test_r33_expired_grant_shows_expired_in_listing ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_r33_expired_grant_shows_e0')
+
+    def test_r33_expired_grant_shows_expired_in_listing(tmp_path):
+        """R33: abgelaufenes granted erscheint beim Zugriff als expired, nicht als granted."""
+        import time
+    
+>       with service(tmp_path, approval_ttl_s=1) as (_app, client):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_approval_units.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_r33_expired_grant_shows_e0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_____________ test_r40_secure_cookie_when_binding_outside_loopback _____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_r40_secure_cookie_when_bi0')
+
+    def test_r40_secure_cookie_when_binding_outside_loopback(tmp_path):
+        """R61, RIS8: ausserhalb von Loopback trägt das Cookie Secure."""
+>       runtime = make_runtime(tmp_path, approval_host="0.0.0.0")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_approval_units.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_r40_secure_cookie_when_bi0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+______________ test_r35_tokens_reader_fails_closed_on_broken_file ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_r35_tokens_reader_fails_c0')
+
+    def test_r35_tokens_reader_fails_closed_on_broken_file(tmp_path):
+        from toolgatehouse.approval import read_tokens, resolve_token
+    
+        path = tmp_path / "kaputt.yaml"
+        path.write_text("- {sha256: abc\n", encoding="utf-8")
+>       tokens = read_tokens(str(path))
+                 ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_approval_units.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_r35_tokens_reader_fails_c0/kaputt.yaml'
+
+    def read_tokens(path: str) -> list[dict[str, str]]:
+        """Liste aus {sha256, subject, role} lesen; Fehler schlagen fail-closed leer (R35)."""
+>       raise NotImplementedError("ST2 GREEN: read_tokens")
+E       NotImplementedError: ST2 GREEN: read_tokens
+
+src/toolgatehouse/approval.py:51: NotImplementedError
+_________________ test_r35_roles_restrained_to_the_enumeration _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_r35_roles_restrained_to_t0')
+
+    def test_r35_roles_restrained_to_the_enumeration(tmp_path):
+        """Ein Eintrag mit unbekannter Rolle wird beim Lesen beiseite gelegt (R35)."""
+        from toolgatehouse.approval import read_tokens, resolve_token
+    
+        path = write_tokens_file(tmp_path / "t.yaml", extra=[("fremd", "fremd", "kaenzler")])
+>       tokens = read_tokens(str(path))
+                 ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_approval_units.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_r35_roles_restrained_to_t0/t.yaml'
+
+    def read_tokens(path: str) -> list[dict[str, str]]:
+        """Liste aus {sha256, subject, role} lesen; Fehler schlagen fail-closed leer (R35)."""
+>       raise NotImplementedError("ST2 GREEN: read_tokens")
+E       NotImplementedError: ST2 GREEN: read_tokens
+
+src/toolgatehouse/approval.py:51: NotImplementedError
+____________ test_property_service_digest_matches_reference_formula ____________
+
+    @contextmanager
+    def runtime_env():
+        """Laufzeit und TestClient in einem Wegwerfverzeichnis (ohne pytest-Fabriken)."""
+        directory = Path(mkdtemp(prefix="tgh-prop-"))
+        try:
+>           runtime = make_runtime(directory)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_properties_approval.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/tgh-prop-c1a0ezq5/sessions.db', policy_dir='/home/speedy/.hermes/ca...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+    @settings(suppress_health_check=[HealthCheck.function_scoped_fixture], max_examples=25)
+>   @given(payload_strategy())
+                   ^^^
+
+tests/test_properties_approval.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_properties_approval.py:60: in test_property_service_digest_matches_reference_formula
+    with runtime_env() as (_runtime, page):
+         ^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @contextmanager
+    def runtime_env():
+        """Laufzeit und TestClient in einem Wegwerfverzeichnis (ohne pytest-Fabriken)."""
+        directory = Path(mkdtemp(prefix="tgh-prop-"))
+        try:
+            runtime = make_runtime(directory)
+            app = make_app(runtime)
+            page = TestClient(app, follow_redirects=False)
+            yield runtime, page
+        finally:
+>           runtime.store.close()
+            ^^^^^^^
+E           UnboundLocalError: cannot access local variable 'runtime' where it is not associated with a value
+E           Failing test case: test_property_service_digest_matches_reference_formula(
+E               payload={'subject': 'a', 'server': '0', 'tool': 'a', 'args': {}},
+E           )
+
+tests/test_properties_approval.py:33: UnboundLocalError
+__________________ test_property_equal_payloads_share_same_id __________________
+
+    @contextmanager
+    def runtime_env():
+        """Laufzeit und TestClient in einem Wegwerfverzeichnis (ohne pytest-Fabriken)."""
+        directory = Path(mkdtemp(prefix="tgh-prop-"))
+        try:
+>           runtime = make_runtime(directory)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_properties_approval.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/tgh-prop-tborq36u/sessions.db', policy_dir='/home/speedy/.hermes/ca...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+    @settings(suppress_health_check=[HealthCheck.function_scoped_fixture], max_examples=25)
+>   @given(payload_strategy())
+                   ^^^
+
+tests/test_properties_approval.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_properties_approval.py:70: in test_property_equal_payloads_share_same_id
+    with runtime_env() as (_runtime, page):
+         ^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @contextmanager
+    def runtime_env():
+        """Laufzeit und TestClient in einem Wegwerfverzeichnis (ohne pytest-Fabriken)."""
+        directory = Path(mkdtemp(prefix="tgh-prop-"))
+        try:
+            runtime = make_runtime(directory)
+            app = make_app(runtime)
+            page = TestClient(app, follow_redirects=False)
+            yield runtime, page
+        finally:
+>           runtime.store.close()
+            ^^^^^^^
+E           UnboundLocalError: cannot access local variable 'runtime' where it is not associated with a value
+E           Failing test case: test_property_equal_payloads_share_same_id(
+E               payload={'subject': 'a', 'server': '0', 'tool': 'a', 'args': {}},
+E           )
+
+tests/test_properties_approval.py:33: UnboundLocalError
+_______________ test_property_display_hash8_is_sha_of_full_value _______________
+
+    @settings(suppress_health_check=[HealthCheck.function_scoped_fixture], max_examples=25)
+>   @given(st.text(min_size=0, max_size=300))
+                   ^^^
+
+tests/test_properties_approval.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_properties_approval.py:84: in test_property_display_hash8_is_sha_of_full_value
+    display = args_display({"feld": value})["feld"]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = {'feld': ''}, extra_keys = ()
+
+    def args_display(
+        args: dict[str, object], extra_keys: tuple[str, ...] = ()
+    ) -> dict[str, object]:
+        """Anzeige der Argumente nach R34, R45 und R65: [redacted], Gesamtlänge, hash8."""
+>       raise NotImplementedError("ST2 GREEN: args_display")
+E       NotImplementedError: ST2 GREEN: args_display
+E       Failing test case: test_property_display_hash8_is_sha_of_full_value(
+E           value='',
+E       )
+
+src/toolgatehouse/approval.py:75: NotImplementedError
+___________________ test_property_args_sha_matches_reference ___________________
+
+    @contextmanager
+    def runtime_env():
+        """Laufzeit und TestClient in einem Wegwerfverzeichnis (ohne pytest-Fabriken)."""
+        directory = Path(mkdtemp(prefix="tgh-prop-"))
+        try:
+>           runtime = make_runtime(directory)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_properties_approval.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/tgh-prop-aagw3x58/sessions.db', policy_dir='/home/speedy/.hermes/ca...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+    @settings(suppress_health_check=[HealthCheck.function_scoped_fixture], max_examples=25)
+>   @given(args=st.one_of(
+                   ^^^
+        st.dictionaries(st.text(alphabet="abc", min_size=1, max_size=6), st.text(max_size=12), max_size=3),
+        st.lists(st.integers(-9, 9), max_size=4),
+        st.booleans(),
+        st.integers(-10 ** 6, 10 ** 6),
+    ))
+
+tests/test_properties_approval.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_properties_approval.py:107: in test_property_args_sha_matches_reference
+    with runtime_env() as (runtime, page):
+         ^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @contextmanager
+    def runtime_env():
+        """Laufzeit und TestClient in einem Wegwerfverzeichnis (ohne pytest-Fabriken)."""
+        directory = Path(mkdtemp(prefix="tgh-prop-"))
+        try:
+            runtime = make_runtime(directory)
+            app = make_app(runtime)
+            page = TestClient(app, follow_redirects=False)
+            yield runtime, page
+        finally:
+>           runtime.store.close()
+            ^^^^^^^
+E           UnboundLocalError: cannot access local variable 'runtime' where it is not associated with a value
+E           Failing test case: test_property_args_sha_matches_reference(
+E               args={},
+E           )
+
+tests/test_properties_approval.py:33: UnboundLocalError
+_______________ test_t26_creation_returns_id_digest_and_pending ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t26_creation_returns_id_d0')
+
+    def test_t26_creation_returns_id_digest_and_pending(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t26_request_creation_digest.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t26_creation_returns_id_d0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_________________ test_t26_same_values_same_digest_and_same_id _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t26_same_values_same_dige0')
+
+    def test_t26_same_values_same_digest_and_same_id(tmp_path):
+        """Zweiter Aufruf mit denselben Werten liefert dieselbe Anfrage (R29)."""
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t26_request_creation_digest.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t26_same_values_same_dige0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+__________________ test_t26_changed_arg_changes_digest_and_id __________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t26_changed_arg_changes_d0')
+
+    def test_t26_changed_arg_changes_digest_and_id(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t26_request_creation_digest.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t26_changed_arg_changes_d0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+___________________ test_t26_args_sha256_stays_in_the_store ____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t26_args_sha256_stays_in_0')
+
+    def test_t26_args_sha256_stays_in_the_store(tmp_path):
+        """args_sha256 steht nur in der Ablage, nicht in der Antwort (R29, R30)."""
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t26_request_creation_digest.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t26_args_sha256_stays_in_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+__________________ test_t27_approve_then_consume_exactly_once __________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t27_approve_then_consume_0')
+
+    def test_t27_approve_then_consume_exactly_once(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t27_approve_consume_once.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t27_approve_then_consume_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_________________ test_t27_approve_again_after_decision_is_409 _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t27_approve_again_after_d0')
+
+    def test_t27_approve_again_after_decision_is_409(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t27_approve_consume_once.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t27_approve_again_after_d0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_________________ test_t27_approve_sets_expires_at_within_ttl __________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t27_approve_sets_expires_0')
+
+    def test_t27_approve_sets_expires_at_within_ttl(tmp_path):
+        """R32: expires_at = jetzt + TGH_APPROVAL_TTL_S (im Test 123 s)."""
+>       with service(tmp_path, approval_ttl_s=123) as (_app, client):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t27_approve_consume_once.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t27_approve_sets_expires_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+______________ test_t28_approval_for_args_a_does_not_cover_args_b ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t28_approval_for_args_a_d0')
+
+    def test_t28_approval_for_args_a_does_not_cover_args_b(tmp_path):
+>       env = real_service_gateway(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t28_args_binding.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:221: in real_service_gateway
+    runtime = make_runtime(tmp_path, **config_overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t28_approval_for_args_a_d0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+___________ test_t29_expired_grant_creates_new_request_on_next_call ____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t29_expired_grant_creates0')
+
+    def test_t29_expired_grant_creates_new_request_on_next_call(tmp_path):
+        """Abgelaufene Freigabe: der erneute Aufruf endet mit approval_required und neuer Anfrage."""
+>       env = real_service_gateway(tmp_path, approval_ttl_s=1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t29_expiry.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:221: in real_service_gateway
+    runtime = make_runtime(tmp_path, **config_overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t29_expired_grant_creates0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+____________ test_t29_consume_after_expiry_returns_409_with_expired ____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t29_consume_after_expiry_0')
+
+    def test_t29_consume_after_expiry_returns_409_with_expired(tmp_path):
+        """Verbrauch einer abgelaufenen Freigabe im Rennen: HTTP 409 mit dem Zustand (R31, R39)."""
+>       env = real_service_gateway(tmp_path, approval_ttl_s=1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t29_expiry.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:221: in real_service_gateway
+    runtime = make_runtime(tmp_path, **config_overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t29_consume_after_expiry_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+______________ test_t29_created_without_grant_keeps_empty_expires ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t29_created_without_grant0')
+
+    def test_t29_created_without_grant_keeps_empty_expires(tmp_path):
+        """Eine offene Anfrage trägt keine Frist; grant erst mit der Entscheidung (R32)."""
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t29_expiry.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t29_created_without_grant0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+___________ test_t30_deny_sets_denied_with_reason_and_empty_expires ____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t30_deny_sets_denied_with0')
+
+    def test_t30_deny_sets_denied_with_reason_and_empty_expires(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t30_deny.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t30_deny_sets_denied_with0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_________ test_t30_gateway_call_stays_denied_and_request_is_not_reset __________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t30_gateway_call_stays_de0')
+
+    def test_t30_gateway_call_stays_denied_and_request_is_not_reset(tmp_path):
+        """Ein erneuter Aufruf bleibt abgelehnt; die Anfrage wird nie zurückgesetzt (R29, R39)."""
+>       env = real_service_gateway(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t30_deny.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:221: in real_service_gateway
+    runtime = make_runtime(tmp_path, **config_overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t30_gateway_call_stays_de0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_____________________ test_t30_deny_without_reason_is_422 ______________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t30_deny_without_reason_i0')
+
+    def test_t30_deny_without_reason_is_422(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t30_deny.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t30_deny_without_reason_i0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_______ test_t31_closed_service_is_approval_unreachable_and_nothing_runs _______
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t31_closed_service_is_app0')
+
+    def test_t31_closed_service_is_approval_unreachable_and_nothing_runs(tmp_path):
+        """Kein Listener auf dem Zielport (R38, RIS4)."""
+        from toolgatehouse.approval_client import ApprovalHttpClient
+    
+>       env = build_gateway(
+            tmp_path,
+            approvals=ApprovalHttpClient(
+                base_url="http://127.0.0.1:1", token="gateway-token", timeout_s=0.2
+            ),
+        )
+
+tests/test_t31_t55_unreachable.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:183: in build_gateway
+    runtime = runtime or make_runtime(tmp_path)
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t31_closed_service_is_app0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+__________________ test_t31_http_403_and_401_are_unreachable ___________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t31_http_403_and_401_are_0')
+
+    def test_t31_http_403_and_401_are_unreachable(tmp_path):
+        """Jede Antwort ausser 200 und 409 wird gleich behandelt (R38)."""
+        from toolgatehouse.approval_client import ApprovalHttpClient
+    
+        for status in (403, 401):
+            handler = type(f"Responder{status}", (_StatusService,), {"code": status})
+            server, url = _serve(handler)
+            try:
+>               env = build_gateway(
+                    tmp_path,
+                    approvals=ApprovalHttpClient(
+                        base_url=url, token="gateway-token", timeout_s=2.0
+                    ),
+                )
+
+tests/test_t31_t55_unreachable.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:183: in build_gateway
+    runtime = runtime or make_runtime(tmp_path)
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t31_http_403_and_401_are_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+______________ test_t55_slow_service_is_unreachable_after_timeout ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t55_slow_service_is_unrea0')
+
+    def test_t55_slow_service_is_unreachable_after_timeout(tmp_path):
+        """Der Dienst antwortet später als TGH_APPROVAL_TIMEOUT_S (R38, K25, T55)."""
+        from toolgatehouse.approval_client import ApprovalHttpClient
+    
+        server, url = _serve(_SlowService)
+        try:
+>           env = build_gateway(
+                tmp_path,
+                approvals=ApprovalHttpClient(
+                    base_url=url, token="gateway-token", timeout_s=0.05
+                ),
+            )
+
+tests/test_t31_t55_unreachable.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:183: in build_gateway
+    runtime = runtime or make_runtime(tmp_path)
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t55_slow_service_is_unrea0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_________________ test_t31_client_raises_unreachable_on_status _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t31_client_raises_unreach0')
+
+    def test_t31_client_raises_unreachable_on_status(tmp_path):
+        """Der Client wirft ApprovalUnreachable mit deutschem Text (R37, R38)."""
+        import pytest
+        from toolgatehouse.approval_client import ApprovalHttpClient, ApprovalUnreachable
+    
+        handler = type("Responder403", (_StatusService,), {"code": 403})
+        server, url = _serve(handler)
+        try:
+            client = ApprovalHttpClient(base_url=url, token="gateway-token", timeout_s=2.0)
+            with pytest.raises(ApprovalUnreachable):
+>               client.create_or_get(
+                    subject="bot", server=SERVER, tool=TOOL, args={}, digest="0" * 32,
+                    request_reason="Grund",
+                )
+
+tests/test_t31_t55_unreachable.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <toolgatehouse.approval_client.ApprovalHttpClient object at 0x7e6e41a0a780>
+subject = 'bot', server = 'srv1', tool = 't1', args = {}
+digest = '00000000000000000000000000000000', request_reason = 'Grund'
+
+    def create_or_get(
+        self,
+        *,
+        subject: str,
+        server: str,
+        tool: str,
+        args: Mapping[str, Any],
+        digest: str,
+        request_reason: str,
+    ) -> ApprovalResponse:
+        """API1 (R29, R37)."""
+>       raise NotImplementedError("ST2 GREEN: create_or_get")
+E       NotImplementedError: ST2 GREEN: create_or_get
+
+src/toolgatehouse/approval_client.py:47: NotImplementedError
+______________ test_t32_gateway_token_cannot_approve_deny_or_read ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t32_gateway_token_cannot_0')
+
+    def test_t32_gateway_token_cannot_approve_deny_or_read(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t32_roles.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t32_gateway_token_cannot_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_______________ test_t32_approve_token_cannot_create_or_consume ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t32_approve_token_cannot_0')
+
+    def test_t32_approve_token_cannot_create_or_consume(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t32_roles.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t32_approve_token_cannot_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+________________ test_t32_read_token_reads_list_and_detail_only ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t32_read_token_reads_list0')
+
+    def test_t32_read_token_reads_list_and_detail_only(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t32_roles.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t32_read_token_reads_list0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+______________ test_t32_missing_unknown_and_broken_tokens_are_401 ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t32_missing_unknown_and_b0')
+
+    def test_t32_missing_unknown_and_broken_tokens_are_401(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t32_roles.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t32_missing_unknown_and_b0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+____________________ test_t32_gateway_consumes_after_grant _____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t32_gateway_consumes_afte0')
+
+    def test_t32_gateway_consumes_after_grant(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t32_roles.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t32_gateway_consumes_afte0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_________________ test_t32_deny_helper_kept_for_the_page_flow __________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t32_deny_helper_kept_for_0')
+
+    def test_t32_deny_helper_kept_for_the_page_flow(tmp_path):
+        """deny aus der Rolle approve bleibt API4 (R32)."""
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t32_roles.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t32_deny_helper_kept_for_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+______________ test_t33_two_concurrent_consumes_exactly_one_wins _______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t33_two_concurrent_consum0')
+
+    def test_t33_two_concurrent_consumes_exactly_one_wins(tmp_path):
+        """Zwei getrennte Verwalten zur selben Datei: genau ein bedingtes UPDATE gewinnt (R31, SP2)."""
+>       runtime = make_runtime(tmp_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t33_t57_concurrency.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t33_two_concurrent_consum0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+__________ test_t33_consume_of_pending_and_expired_fails_in_the_race ___________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t33_consume_of_pending_an0')
+
+    def test_t33_consume_of_pending_and_expired_fails_in_the_race(tmp_path):
+        """Nur ein gültiges granted gewinnt; pending und expired liefern kein Treffen (R31, R33)."""
+>       runtime = make_runtime(tmp_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t33_t57_concurrency.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t33_consume_of_pending_an0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_________________ test_t57_two_concurrent_creates_share_one_id _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t57_two_concurrent_create0')
+
+    def test_t57_two_concurrent_creates_share_one_id(tmp_path):
+        """Zwei gleichzeitige Anleger mit gleichem Digest: genau eine Kennung (R29, T57)."""
+>       runtime = make_runtime(tmp_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t33_t57_concurrency.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t57_two_concurrent_create0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_____________ test_t34_new_request_after_consume_is_pending_new_id _____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t34_new_request_after_con0')
+
+    def test_t34_new_request_after_consume_is_pending_new_id(tmp_path):
+        """Nach einem Verbrauch entsteht beim nächsten Aufruf eine neue Anfrage (R29, T34)."""
+>       env = real_service_gateway(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t34_t43_request_cycle.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:221: in real_service_gateway
+    runtime = make_runtime(tmp_path, **config_overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t34_new_request_after_con0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+___________________ test_t43_drop_releases_a_denied_request ____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t43_drop_releases_a_denie0')
+
+    def test_t43_drop_releases_a_denied_request(tmp_path):
+        """approval drop setzt die abgelehnte Anfrage auf expired; danach neue Freigabe (R62)."""
+>       env = real_service_gateway(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t34_t43_request_cycle.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:221: in real_service_gateway
+    runtime = make_runtime(tmp_path, **config_overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t43_drop_releases_a_denie0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+___________________ test_t43_drop_of_unknown_request_exits_2 ___________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t43_drop_of_unknown_reque0')
+
+    def test_t43_drop_of_unknown_request_exits_2(tmp_path):
+>       env = real_service_gateway(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t34_t43_request_cycle.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:221: in real_service_gateway
+    runtime = make_runtime(tmp_path, **config_overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t43_drop_of_unknown_reque0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+______________ test_t35_without_cookie_shows_login_form_with_200 _______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t35_without_cookie_shows_0')
+
+    def test_t35_without_cookie_shows_login_form_with_200(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t35_t45_t60_page.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t35_without_cookie_shows_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_______________ test_t35_invalid_token_is_401_wrong_role_is_403 ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t35_invalid_token_is_401_0')
+
+    def test_t35_invalid_token_is_401_wrong_role_is_403(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t35_t45_t60_page.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t35_invalid_token_is_401_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_______________ test_t35_login_sets_cookie_with_ttl_and_redirect _______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t35_login_sets_cookie_wit0')
+
+    def test_t35_login_sets_cookie_with_ttl_and_redirect(tmp_path):
+>       with service(tmp_path, cookie_ttl_s=1234) as (_app, client):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t35_t45_t60_page.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t35_login_sets_cookie_wit0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_______________ test_t35_after_login_lists_pending_with_reasons ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t35_after_login_lists_pen0')
+
+    def test_t35_after_login_lists_pending_with_reasons(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t35_t45_t60_page.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t35_after_login_lists_pen0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_____________ test_t35_ui_approve_grants_and_deny_requires_reason ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t35_ui_approve_grants_and0')
+
+    def test_t35_ui_approve_grants_and_deny_requires_reason(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t35_t45_t60_page.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t35_ui_approve_grants_and0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_________________ test_t35_get_on_action_paths_changes_nothing _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t35_get_on_action_paths_c0')
+
+    def test_t35_get_on_action_paths_changes_nothing(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t35_t45_t60_page.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t35_get_on_action_paths_c0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+________________ test_t45_markup_argument_appears_as_text_only _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t45_markup_argument_appea0')
+
+    def test_t45_markup_argument_appears_as_text_only(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t35_t45_t60_page.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t45_markup_argument_appea0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_________________ test_t45_markup_in_request_reason_is_escaped _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t45_markup_in_request_rea0')
+
+    def test_t45_markup_in_request_reason_is_escaped(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t35_t45_t60_page.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t45_markup_in_request_rea0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+________ test_t60_view_names_length_and_fingerprint_for_redacted_value _________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t60_view_names_length_and0')
+
+    def test_t60_view_names_length_and_fingerprint_for_redacted_value(tmp_path):
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t35_t45_t60_page.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t60_view_names_length_and0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+________ test_t60_view_names_length_and_fingerprint_for_truncated_value ________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t60_view_names_length_and1')
+
+    def test_t60_view_names_length_and_fingerprint_for_truncated_value(tmp_path):
+        long_value = "X" * 250
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t35_t45_t60_page.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t60_view_names_length_and1/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+________________ test_t60_redacted_value_hides_secret_from_view ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t60_redacted_value_hides_0')
+
+    def test_t60_redacted_value_hides_secret_from_view(tmp_path):
+        """Der Wert selbst steht nie in der Ansicht (R45, RIS13)."""
+>       with service(tmp_path) as (_app, client):
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_t35_t45_t60_page.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+tests/support_approval.py:91: in service
+    runtime = make_runtime(tmp_path, **overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t60_redacted_value_hides_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_____________ test_t36_token_add_prints_token_and_stores_only_hash _____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t36_token_add_prints_toke0')
+
+    def test_t36_token_add_prints_token_and_stores_only_hash(tmp_path):
+        result = run_cli(tmp_path, "token", "add", "--subject", "frank", "--role", "approve")
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 1, in <module>
+E             import sys; from toolgatehouse.cli import main; sys.exit(main())
+E                                                                      ~~~~^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 45, in main
+E             return _token_add(parser, config, args)
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 234, in _token_add
+E             raise NotImplementedError("ST2 GREEN: _token_add")
+E         NotImplementedError: ST2 GREEN: _token_add
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['python', '-c', 'import sys; from toolgatehouse.cli import main; sys.exit(main())', 'token', 'a..., in _token_add\n    raise NotImplementedError("ST2 GREEN: _token_add")\nNotImplementedError: ST2 GREEN: _token_add\n').returncode
+
+tests/test_t36_token_cli.py:12: AssertionError
+______________ test_t36_issued_token_is_accepted_and_other_is_not ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t36_issued_token_is_accep0')
+
+    def test_t36_issued_token_is_accepted_and_other_is_not(tmp_path):
+        """Das ausgegebene Token wird angenommen; ein anderes endet ohne Rolle (R35)."""
+        result = run_cli(tmp_path, "token", "add", "--subject", "frank", "--role", "approve")
+>       token = result.stdout.splitlines()[-1]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/test_t36_token_cli.py:31: IndexError
+_______________ test_t36_wrong_role_and_bad_subject_are_refused ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t36_wrong_role_and_bad_su0')
+
+    def test_t36_wrong_role_and_bad_subject_are_refused(tmp_path):
+        """Eine Rolle ausser der Aufzählung wird mit Exitcode 2 verweigert (R58)."""
+        result = run_cli(tmp_path, "token", "add", "--subject", "x", "--role", "kaenzler")
+>       assert result.returncode == 2
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['python', '-c', 'import sys; from toolgatehouse.cli import main; sys.exit(main())', 'token', 'a..., in _token_add\n    raise NotImplementedError("ST2 GREEN: _token_add")\nNotImplementedError: ST2 GREEN: _token_add\n').returncode
+
+tests/test_t36_token_cli.py:45: AssertionError
+___________ test_t36_file_holds_all_roles_after_three_issued_tokens ____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t36_file_holds_all_roles_0')
+
+    def test_t36_file_holds_all_roles_after_three_issued_tokens(tmp_path):
+        for subject, role in [("a", "gateway"), ("b", "approve"), ("c", "read")]:
+>           assert run_cli(tmp_path, "token", "add", "--subject", subject, "--role", role).returncode == 0
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['python', '-c', 'import sys; from toolgatehouse.cli import main; sys.exit(main())', 'token', 'a..., in _token_add\n    raise NotImplementedError("ST2 GREEN: _token_add")\nNotImplementedError: ST2 GREEN: _token_add\n').returncode
+E            +    where CompletedProcess(args=['python', '-c', 'import sys; from toolgatehouse.cli import main; sys.exit(main())', 'token', 'a..., in _token_add\n    raise NotImplementedError("ST2 GREEN: _token_add")\nNotImplementedError: ST2 GREEN: _token_add\n') = run_cli(PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t36_file_holds_all_roles_0'), 'token', 'add', '--subject', 'a', '--role', 'gateway')
+
+tests/test_t36_token_cli.py:52: AssertionError
+______________ test_t46_second_consume_writes_consume_failed_line ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t46_second_consume_writes0')
+
+    def test_t46_second_consume_writes_consume_failed_line(tmp_path):
+        """R49: scheitert der Verbrauch, folgt consume_failed und nichts läuft (T46)."""
+        gateway, session = _gateway_with_consume_state(tmp_path, "consumed")
+        result = gateway.call(session, SERVER, TOOL, {"x": 1})
+        assert result.ok is False
+>       assert result.code == "approval_required"
+E       AssertionError: assert 'bad_arguments' == 'approval_required'
+E         
+E         - approval_required
+E         + bad_arguments
+
+tests/test_t46_consume_failed_line.py:35: AssertionError
+________________ test_t46_race_loser_maps_to_approval_required _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t46_race_loser_maps_to_ap0')
+
+    def test_t46_race_loser_maps_to_approval_required(tmp_path):
+        """Der Rennverlierer bekommt die Aufrufantwort approval_required (R39, T33)."""
+        gateway, session = _gateway_with_consume_state(tmp_path, "consumed")
+        result = gateway.call(session, SERVER, TOOL, {"x": 1})
+>       assert result.code == "approval_required"
+E       AssertionError: assert 'bad_arguments' == 'approval_required'
+E         
+E         - approval_required
+E         + bad_arguments
+
+tests/test_t46_consume_failed_line.py:49: AssertionError
+_________ test_t46_pending_and_denied_get_own_codes_on_consume_failed __________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t46_pending_and_denied_ge0')
+
+    def test_t46_pending_and_denied_get_own_codes_on_consume_failed(tmp_path):
+        """R39 am Nebenweg: die Code-Zuordnung bleibt; nur die Zeile wechselt zu consume_failed (R43)."""
+        gateway, session = _gateway_with_consume_state(tmp_path, "expired")
+        result = gateway.call(session, SERVER, TOOL, {"x": 1})
+>       assert result.code == "approval_expired"
+E       AssertionError: assert 'bad_arguments' == 'approval_expired'
+E         
+E         - approval_expired
+E         + bad_arguments
+
+tests/test_t46_consume_failed_line.py:57: AssertionError
+____ test_t51_sessions_counters_pending_approvals_and_chain_survive_restart ____
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t51_sessions_counters_pen0')
+
+    def test_t51_sessions_counters_pending_approvals_and_chain_survive_restart(tmp_path):
+        """Nach dem Neustart sind Sitzungen, Zähler, offene Freigaben und die Kette unverändert."""
+        # Phase 1 (vor dem Neustart): Anfrage anlegen, Zähler buchen.
+>       env = real_service_gateway(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t51_restart.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:221: in real_service_gateway
+    runtime = make_runtime(tmp_path, **config_overrides)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t51_sessions_counters_pen0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+___________ test_t63_foreign_digest_is_unreachable_and_nothing_runs ____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t63_foreign_digest_is_unr0')
+
+    def test_t63_foreign_digest_is_unreachable_and_nothing_runs(tmp_path):
+        """Der Dienst meldet einen Digest, den der Kern nicht berechnet hat (R13, T63)."""
+        from toolgatehouse.approval_client import ApprovalHttpClient
+    
+        def liar(request: httpx.Request) -> httpx.Response:
+            del request
+            return httpx.Response(
+                200,
+                json={
+                    "id": "req-1",
+                    "digest": "f" * 32,
+                    "state": "granted",
+                    "request_reason": "Grund",
+                    "decision_reason": "",
+                },
+            )
+    
+>       runtime = make_runtime(tmp_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t63_foreign_digest.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t63_foreign_digest_is_unr0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+_____________ test_t63_real_service_echos_the_self_computed_digest _____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t63_real_service_echos_th0')
+
+    def test_t63_real_service_echos_the_self_computed_digest(tmp_path):
+        """Der echte Dienst trägt denselben Digest wie der Kern ihn berechnet (R30)."""
+        from starlette.testclient import TestClient
+    
+        from support_approval import get_detail
+    
+>       runtime = make_runtime(tmp_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t63_foreign_digest.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_approval.py:77: in make_runtime
+    return build_runtime(config)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-143/test_t63_real_service_echos_th0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+
+    def build_runtime(config: Config) -> ApprovalRuntime:
+        """Baut die Laufzeit: Ablage öffnen und Schema sichern (R28)."""
+>       raise NotImplementedError("ST2 GREEN: build_runtime")
+E       NotImplementedError: ST2 GREEN: build_runtime
+
+src/toolgatehouse/approval.py:41: NotImplementedError
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-30--68632f22.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests/test_approval_units.py::test_r27_module_app_is_a_mountable_fastapi_instance
+FAILED tests/test_approval_units.py::test_r27_healthz_without_auth - NotImple...
+FAILED tests/test_approval_units.py::test_api6_unknown_request_is_404 - NotIm...
+FAILED tests/test_approval_units.py::test_api5_state_filter_and_422_on_unknown_filter
+FAILED tests/test_approval_units.py::test_r33_expired_grant_shows_expired_in_listing
+FAILED tests/test_approval_units.py::test_r40_secure_cookie_when_binding_outside_loopback
+FAILED tests/test_approval_units.py::test_r35_tokens_reader_fails_closed_on_broken_file
+FAILED tests/test_approval_units.py::test_r35_roles_restrained_to_the_enumeration
+FAILED tests/test_properties_approval.py::test_property_service_digest_matches_reference_formula
+FAILED tests/test_properties_approval.py::test_property_equal_payloads_share_same_id
+FAILED tests/test_properties_approval.py::test_property_display_hash8_is_sha_of_full_value
+FAILED tests/test_properties_approval.py::test_property_args_sha_matches_reference
+FAILED tests/test_t26_request_creation_digest.py::test_t26_creation_returns_id_digest_and_pending
+FAILED tests/test_t26_request_creation_digest.py::test_t26_same_values_same_digest_and_same_id
+FAILED tests/test_t26_request_creation_digest.py::test_t26_changed_arg_changes_digest_and_id
+FAILED tests/test_t26_request_creation_digest.py::test_t26_args_sha256_stays_in_the_store
+FAILED tests/test_t27_approve_consume_once.py::test_t27_approve_then_consume_exactly_once
+FAILED tests/test_t27_approve_consume_once.py::test_t27_approve_again_after_decision_is_409
+FAILED tests/test_t27_approve_consume_once.py::test_t27_approve_sets_expires_at_within_ttl
+FAILED tests/test_t28_args_binding.py::test_t28_approval_for_args_a_does_not_cover_args_b
+FAILED tests/test_t29_expiry.py::test_t29_expired_grant_creates_new_request_on_next_call
+FAILED tests/test_t29_expiry.py::test_t29_consume_after_expiry_returns_409_with_expired
+FAILED tests/test_t29_expiry.py::test_t29_created_without_grant_keeps_empty_expires
+FAILED tests/test_t30_deny.py::test_t30_deny_sets_denied_with_reason_and_empty_expires
+FAILED tests/test_t30_deny.py::test_t30_gateway_call_stays_denied_and_request_is_not_reset
+FAILED tests/test_t30_deny.py::test_t30_deny_without_reason_is_422 - NotImple...
+FAILED tests/test_t31_t55_unreachable.py::test_t31_closed_service_is_approval_unreachable_and_nothing_runs
+FAILED tests/test_t31_t55_unreachable.py::test_t31_http_403_and_401_are_unreachable
+FAILED tests/test_t31_t55_unreachable.py::test_t55_slow_service_is_unreachable_after_timeout
+FAILED tests/test_t31_t55_unreachable.py::test_t31_client_raises_unreachable_on_status
+FAILED tests/test_t32_roles.py::test_t32_gateway_token_cannot_approve_deny_or_read
+FAILED tests/test_t32_roles.py::test_t32_approve_token_cannot_create_or_consume
+FAILED tests/test_t32_roles.py::test_t32_read_token_reads_list_and_detail_only
+FAILED tests/test_t32_roles.py::test_t32_missing_unknown_and_broken_tokens_are_401
+FAILED tests/test_t32_roles.py::test_t32_gateway_consumes_after_grant - NotIm...
+FAILED tests/test_t32_roles.py::test_t32_deny_helper_kept_for_the_page_flow
+FAILED tests/test_t33_t57_concurrency.py::test_t33_two_concurrent_consumes_exactly_one_wins
+FAILED tests/test_t33_t57_concurrency.py::test_t33_consume_of_pending_and_expired_fails_in_the_race
+FAILED tests/test_t33_t57_concurrency.py::test_t57_two_concurrent_creates_share_one_id
+FAILED tests/test_t34_t43_request_cycle.py::test_t34_new_request_after_consume_is_pending_new_id
+FAILED tests/test_t34_t43_request_cycle.py::test_t43_drop_releases_a_denied_request
+FAILED tests/test_t34_t43_request_cycle.py::test_t43_drop_of_unknown_request_exits_2
+FAILED tests/test_t35_t45_t60_page.py::test_t35_without_cookie_shows_login_form_with_200
+FAILED tests/test_t35_t45_t60_page.py::test_t35_invalid_token_is_401_wrong_role_is_403
+FAILED tests/test_t35_t45_t60_page.py::test_t35_login_sets_cookie_with_ttl_and_redirect
+FAILED tests/test_t35_t45_t60_page.py::test_t35_after_login_lists_pending_with_reasons
+FAILED tests/test_t35_t45_t60_page.py::test_t35_ui_approve_grants_and_deny_requires_reason
+FAILED tests/test_t35_t45_t60_page.py::test_t35_get_on_action_paths_changes_nothing
+FAILED tests/test_t35_t45_t60_page.py::test_t45_markup_argument_appears_as_text_only
+FAILED tests/test_t35_t45_t60_page.py::test_t45_markup_in_request_reason_is_escaped
+FAILED tests/test_t35_t45_t60_page.py::test_t60_view_names_length_and_fingerprint_for_redacted_value
+FAILED tests/test_t35_t45_t60_page.py::test_t60_view_names_length_and_fingerprint_for_truncated_value
+FAILED tests/test_t35_t45_t60_page.py::test_t60_redacted_value_hides_secret_from_view
+FAILED tests/test_t36_token_cli.py::test_t36_token_add_prints_token_and_stores_only_hash
+FAILED tests/test_t36_token_cli.py::test_t36_issued_token_is_accepted_and_other_is_not
+FAILED tests/test_t36_token_cli.py::test_t36_wrong_role_and_bad_subject_are_refused
+FAILED tests/test_t36_token_cli.py::test_t36_file_holds_all_roles_after_three_issued_tokens
+FAILED tests/test_t46_consume_failed_line.py::test_t46_second_consume_writes_consume_failed_line
+FAILED tests/test_t46_consume_failed_line.py::test_t46_race_loser_maps_to_approval_required
+FAILED tests/test_t46_consume_failed_line.py::test_t46_pending_and_denied_get_own_codes_on_consume_failed
+FAILED tests/test_t51_restart.py::test_t51_sessions_counters_pending_approvals_and_chain_survive_restart
+FAILED tests/test_t63_foreign_digest.py::test_t63_foreign_digest_is_unreachable_and_nothing_runs
+FAILED tests/test_t63_foreign_digest.py::test_t63_real_service_echos_the_self_computed_digest
+======================= 63 failed, 159 passed in 14.93s ========================

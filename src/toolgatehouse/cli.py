@@ -12,6 +12,8 @@ import secrets
 import sys
 import time
 from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -39,6 +41,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _policy_confirm(parser, config, args)
         if handler == _policy_status:
             return _policy_status(parser, config, args)
+        if handler == _token_add:
+            return _token_add(parser, config, args)
+        if handler == _approval:
+            return _approval(parser, config, args)
         parser.error("Es ist kein gültiges Kommando gegeben.")
         return 2
     except ToolGateError as exc:
@@ -102,6 +108,27 @@ def _build_parser() -> argparse.ArgumentParser:
     policy_status = policy_commands.add_parser("status", help="Bestätigungsstand melden")
     policy_status.add_argument("server", help="Serverkennung")
     policy_status.set_defaults(handler=_policy_status)
+
+    token = commands.add_parser("token", help="Freigabe-Token ausgeben")
+    token_commands = token.add_subparsers(dest="action", required=True, metavar="AKTION")
+    token_add = token_commands.add_parser(
+        "add", help="Token aus 32 Zufallsbytes erzeugen und den sha256 ablegen"
+    )
+    token_add.add_argument("--subject", required=True, help="Subjekt des Tokens")
+    token_add.add_argument("--role", required=True, help="Rolle: gateway, read oder approve")
+    token_add.set_defaults(handler=_token_add)
+
+    approval_cmd = commands.add_parser(
+        "approval",
+        help="Freigabedienst starten (ohne weiteres Wort) oder 'drop KENNUNG' heben",
+    )
+    approval_cmd.add_argument(
+        "aktion", nargs="?", default="", help='''"drop" — eine Anfrage aufheben'''
+    )
+    approval_cmd.add_argument(
+        "kennung", nargs="?", default="", help="Kennung der Anfrage bei 'drop'"
+    )
+    approval_cmd.set_defaults(handler=_approval)
     return parser
 
 
@@ -200,6 +227,16 @@ def _policy_status(parser: argparse.ArgumentParser, config: Config, args: argpar
         suffix = f" ({reason})" if reason else ""
         print(f"{name}: {state}{suffix}")
     return 0
+
+
+def _token_add(parser: argparse.ArgumentParser, config: Config, args: argparse.Namespace) -> int:
+    """R35: Token aus 32 zufälligen Bytes; nur sein sha256 landet in der Datei (Rechte 600)."""
+    raise NotImplementedError("ST2 GREEN: _token_add")
+
+
+def _approval(parser: argparse.ArgumentParser, config: Config, args: argparse.Namespace) -> int:
+    """R56: startet den Freigabedienst oder hebt eine Anfrage auf (R62)."""
+    raise NotImplementedError("ST2 GREEN: _approval")
 
 
 if __name__ == "__main__":  # pragma: no cover
