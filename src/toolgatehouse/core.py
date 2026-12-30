@@ -93,9 +93,16 @@ def confirmation_hash(
     approval: bool,
     cost: float,
     rules: Mapping[str, Any],
+    *,
+    terms: Sequence[Mapping[str, str]] = (),
 ) -> str:
-    """confirmed_sha256 nach R8 über {definition_sha256, scope, tags, approval, cost, rules}."""
-    payload = {
+    """confirmed_sha256 nach R8 über {definition_sha256, scope, tags, approval, cost, rules}.
+
+    Sind Terme gebunden (R5), geht der Schlüssel ``terms`` als Liste von
+    ``{id, term_sha256}`` zusätzlich ein. Ohne Terme bleibt der Hash der aus
+    Revision 23 (R27: ein System ohne Terme verhält sich wie die Basis).
+    """
+    payload: dict[str, Any] = {
         "definition_sha256": definition_sha256,
         "scope": scope,
         "tags": list(tags),
@@ -103,6 +110,8 @@ def confirmation_hash(
         "cost": float(cost),
         "rules": dict(rules),
     }
+    if terms:
+        payload["terms"] = [dict(item) for item in terms]
     return sha256_text(canonical_json(payload))
 
 
@@ -282,6 +291,7 @@ class PolicyTool:
     confirmed_sha256: str
     confirmed_by: str
     confirmed_at: str
+    terms: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -302,6 +312,33 @@ class PolicyError:
 
 
 PolicyLader = Callable[[], Mapping[str, PolicyServer | PolicyError] | None]
+
+
+def term_ground(entry: PolicyTool, terms_dir: str) -> str:
+    """Prüft gebundene Terme gegen die Termdateien (R6); Meldung oder Leer.
+
+    Die Termdateien werden je Aufruf neu gelesen, damit eine geänderte Definition
+    sofort als ``term_stale`` auffällt. Ein Fehler der Termdatei wirkt wie ein
+    fehlender Term (fail-closed). ``terms`` wird spät geladen, weil es an diesem
+    Modul hängt.
+    """
+    if not entry.terms:
+        return ""
+    from . import terms as _terms
+
+    try:
+        vorrat = _terms.load_terms(terms_dir)
+    except _terms.TermsError as exc:
+        return f"Die Termdateien sind ungültig: {exc.message}"
+    for term_id, gespeichert in entry.terms:
+        term = vorrat.get(term_id)
+        if term is None:
+            return f"Der Term {term_id} fehlt in den Termdateien."
+        if not term.zertifiziert:
+            return f"Der Term {term_id} ist nicht bestätigt."
+        if term.sha256 != gespeichert:
+            return f"Der Term {term_id} hat sich geändert (R5, R6)."
+    return ""
 
 
 # ---------------------------------------------------------------------------
@@ -646,8 +683,12 @@ class Gateway:
     # Prüfvorbereitung: Bestätigung, Trifecta, Argumente
     # ------------------------------------------------------------------
 
+    def _term_state(self, entry: PolicyTool) -> str:
+        """Prüft die gebundenen Terme gegen die Termdateien (R6); Meldung oder Leer."""
+        return term_ground(entry, getattr(self._config, "terms_dir", "./terms"))
+
     def _confirmation_state(self, server: str, tool: str) -> tuple[str, str]:
-        """(Zustand, Grund): ok, unconfirmed oder policy_stale (R8, R11, R13)."""
+        """(Zustand, Grund): ok, unconfirmed, policy_stale oder term_stale (R8, R11, R13, R6)."""
         if tool in self._stale.get(server, {}):
             return "policy_stale", self._stale[server][tool]
         policy = self._policies[server]
@@ -658,6 +699,9 @@ class Gateway:
             return "not_allowlisted", f"Das Werkzeug {tool} steht nicht im Manifest."
         if not entry.confirmed_sha256:
             return "unconfirmed", "Das Werkzeug ist nicht bestätigt."
+        term_ground = self._term_state(entry)
+        if term_ground:
+            return "term_stale", term_ground
         expected = confirmation_hash(
             definition.definition_sha256,
             entry.scope,
@@ -665,6 +709,7 @@ class Gateway:
             entry.approval,
             entry.cost,
             entry.rules,
+            terms=[{"id": term_id, "term_sha256": wert} for term_id, wert in entry.terms],
         )
         if entry.confirmed_sha256 != expected:
             return "policy_stale", "Die Bestätigung passt nicht zu Definition und Regeln (R8)."
@@ -1157,4 +1202,8 @@ _TEXTS = {
     "audit_failed": "Das Protokoll oder der Anker ist gescheitert; der Aufruf wurde nicht ausgeführt.",
     "store_busy": "Die Datenbank blieb gesperrt; der Aufruf wurde nicht ausgeführt.",
     "tool_error": "Der Werkzeugaufruf ist fehlgeschlagen.",
+    "term_stale": "Ein gebundener Term fehlt oder hat sich geändert; die Bestätigung gilt nicht mehr.",
+    "sinn_denied": "Der Sinnprüfer hat den Aufruf abgewiesen.",
+    "sinn_unreachable": "Der Sinnprüfer oder der Faktenleser ist nicht erreichbar oder hat das Zeitlimit überschritten.",
+    "sinn_config": "Die Konfiguration der Sinnschicht ist unvollständig oder falsch.",
 }

@@ -35,6 +35,7 @@ from .core import (
     canonical_json,
     confirmation_hash,
     sha256_text,
+    term_ground,
     validate_start_config,
 )
 from .store import Store
@@ -464,8 +465,11 @@ class ProxyService:
             entry.approval,
             entry.cost,
             entry.rules,
+            terms=[{"id": term_id, "term_sha256": wert} for term_id, wert in entry.terms],
         )
-        return entry.confirmed_sha256 == expected
+        if entry.confirmed_sha256 != expected:
+            return False
+        return not term_ground(entry, getattr(self._config, "terms_dir", "./terms"))
 
     def _nachgeladen(self) -> None:
         """R11, T79: vor Werkzeuglisten nachfragen; der Kern fragt vor Aufrufen.

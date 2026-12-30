@@ -22,6 +22,7 @@ from .core import (
     ToolDefinition,
     confirmation_hash,
     is_redacted_name,
+    term_ground,
 )
 
 _VALID_TAGS = frozenset({"private", "untrusted", "external", "write"})
@@ -238,6 +239,24 @@ def _validated_tool(entry: Any, composer: Any) -> PolicyTool:
 
     confirmed = entry.get("confirmed_sha256")
     confirmed_str = "" if confirmed is None else str(confirmed)
+    terms_raw = entry.get("terms", [])
+    if not isinstance(terms_raw, list) or any(not isinstance(item, str) for item in terms_raw):
+        raise _invalid(
+            composer, "terms ist keine Liste von Term-IDs.", tool=tool_name, key="terms"
+        )
+    hashes_raw = entry.get("term_sha256", {})
+    if not isinstance(hashes_raw, Mapping):
+        raise _invalid(
+            composer, "term_sha256 ist keine Zuordnung.", tool=tool_name, key="term_sha256"
+        )
+    for term_id in terms_raw:
+        if term_id not in hashes_raw:
+            raise _invalid(
+                composer,
+                f"zu der Term-ID {term_id} fehlt der Hash in term_sha256.",
+                tool=tool_name, key="term_sha256",
+            )
+    gebunden = tuple((term_id, str(hashes_raw[term_id])) for term_id in terms_raw)
     return PolicyTool(
         name=tool_name,
         scope=scope,
@@ -248,6 +267,7 @@ def _validated_tool(entry: Any, composer: Any) -> PolicyTool:
         confirmed_sha256=confirmed_str,
         confirmed_by=str(entry.get("confirmed_by", "") or ""),
         confirmed_at=str(entry.get("confirmed_at", "") or ""),
+        terms=gebunden,
     )
 
 
@@ -380,8 +400,11 @@ def confirm_policy(
     server_id: str,
     tool_name: str,
     extra_redact_keys: tuple[str, ...] = (),
+    terms_dir: str | None = None,
 ) -> PolicyTool:
-    """Setzt confirmed_* aus Manifest und aktueller Datei (R9)."""
+    """Setzt confirmed_* aus Manifest und aktueller Datei (R9, R4, R5)."""
+    from . import terms as _terms
+
     path = policy_path(policy_dir, server_id)
     if not path.exists():
         raise PolicyFileError(f"Es existiert keine Policy-Datei für {server_id}.")
@@ -401,13 +424,28 @@ def confirm_policy(
     if failure is not None:
         composer = _compose(path)
         raise _invalid(composer, failure, tool=tool_name, key=key)
+    terms_raw = entry.get("terms", [])
+    if not isinstance(terms_raw, list) or any(not isinstance(item, str) for item in terms_raw):
+        composer = _compose(path)
+        raise _invalid(composer, "terms ist keine Liste von Term-IDs.", tool=tool_name, key="terms")
+    if len(set(terms_raw)) != len(terms_raw):
+        composer = _compose(path)
+        raise _invalid(composer, "terms führt eine Term-ID doppelt.", tool=tool_name, key="terms")
+    basis = terms_dir if terms_dir is not None else _terms.terms_dir_from_env()
+    try:
+        gebunden = _terms.terme_fuer_policy(basis, list(terms_raw))
+    except _terms.TermsError as exc:
+        composer = _compose(path)
+        raise _invalid(composer, exc.message, tool=tool_name, key="terms") from exc
     scope = entry["scope"]
     tags = list(entry["tags"])
     approval = bool(entry.get("approval", False))
     cost = float(entry["cost"])
     rules = {name: dict(rule) for name, rule in entry["rules"].items()}
+    term_liste = [{"id": term_id, "term_sha256": wert} for term_id, wert in gebunden.items()]
+    entry["term_sha256"] = dict(gebunden)
     entry["confirmed_sha256"] = confirmation_hash(
-        definition.definition_sha256, scope, tags, approval, cost, rules
+        definition.definition_sha256, scope, tags, approval, cost, rules, terms=term_liste
     )
     entry["confirmed_by"] = getpass.getuser()
     entry["confirmed_at"] = _dt.datetime.now(_dt.UTC).replace(
@@ -427,6 +465,7 @@ def confirm_policy(
         confirmed_sha256=entry["confirmed_sha256"],
         confirmed_by=entry["confirmed_by"],
         confirmed_at=entry["confirmed_at"],
+        terms=tuple((term_id, wert) for term_id, wert in gebunden.items()),
     )
 
 
@@ -458,8 +497,12 @@ def policy_status(
     policy_dir: str,
     server_id: str,
     extra_redact_keys: tuple[str, ...] = (),
+    terms_dir: str | None = None,
 ) -> list[tuple[str, str, str]]:
-    """Meldet je Werkzeug bestaetigt, veraltet oder unbestaetigt mit Grund (R10)."""
+    """Meldet je Werkzeug bestaetigt, veraltet oder unbestaetigt mit Grund (R10, R6)."""
+    from . import terms as _terms
+
+    terms_dir_from_env = _terms.terms_dir_from_env
     path = policy_path(policy_dir, server_id)
     out: list[tuple[str, str, str]] = []
     if not path.exists():
@@ -482,6 +525,32 @@ def policy_status(
         if not confirmed:
             out.append((name, "unbestaetigt", "nicht bestätigt"))
             continue
+        hashes = entry.get("term_sha256", {}) if isinstance(entry, Mapping) else {}
+        if not isinstance(hashes, Mapping):
+            hashes = {}
+        gebunden = tuple(
+            (term_id, str(hashes.get(term_id, "")))
+            for term_id in (entry.get("terms", []) or [])
+            if isinstance(term_id, str)
+        )
+        ground = term_ground(
+            PolicyTool(
+                name=name,
+                scope=str(entry.get("scope", "")),
+                tags=tuple(entry.get("tags", [])),
+                approval=bool(entry.get("approval", False)),
+                cost=float(entry.get("cost", 0.0)),
+                rules={},
+                confirmed_sha256=confirmed,
+                confirmed_by="",
+                confirmed_at="",
+                terms=gebunden,
+            ),
+            terms_dir if terms_dir is not None else terms_dir_from_env(),
+        )
+        if ground:
+            out.append((name, "veraltet", ground))
+            continue
         expected = confirmation_hash(
             definition.definition_sha256,
             entry.get("scope", ""),
@@ -489,6 +558,7 @@ def policy_status(
             bool(entry.get("approval", False)),
             float(entry.get("cost", 0.0)),
             entry.get("rules", {}),
+            terms=[{"id": term_id, "term_sha256": wert} for term_id, wert in gebunden],
         )
         if confirmed == expected:
             out.append((name, "bestaetigt", ""))

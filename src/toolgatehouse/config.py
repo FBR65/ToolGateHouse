@@ -43,6 +43,7 @@ class Config:
     approval_timeout_s: float = 5.0  # K25
     preflight_baseline: str = "./preflight_baseline.json"  # K27
     discover_timeout_s: int = 30  # K28
+    terms_dir: str = "./terms"  # K1 der Sinnschicht
 
 
 def _read(env: Mapping[str, str], key: str, default: str) -> str:
@@ -128,4 +129,5 @@ def from_env(env: Mapping[str, str] | None = None) -> Config:
         approval_timeout_s=_read_float(env, "TGH_APPROVAL_TIMEOUT_S", 5.0),
         preflight_baseline=_read(env, "TGH_PREFLIGHT_BASELINE", "./preflight_baseline.json"),
         discover_timeout_s=_read_positive_int(env, "TGH_DISCOVER_TIMEOUT_S", 30),
+        terms_dir=_read(env, "SINN_TERMS_DIR", "./terms"),
     )
