@@ -25,6 +25,7 @@ from toolgatehouse.core import SessionRecord
 # von Behauptungen; die Zeiger bleiben auf toolgatehouse.proxy).
 from toolgatehouse.proxy import (  # noqa: F401
     ProxyConfigError,
+    ProxyService,
     ProxyToolEntry,
     build_mcp_server,
     build_name_table,

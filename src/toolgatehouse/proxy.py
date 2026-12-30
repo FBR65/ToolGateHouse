@@ -42,7 +42,6 @@ PROXY_TRANSPORTS = ("stdio", "http")
 
 BEARER_SCHEME = "bearer "
 SESSION_SCOPE_KEY = "tgh_session"
-_VERSION = "0.1.0"
 
 
 class ProxyConfigError(ToolGateError):
@@ -397,10 +396,6 @@ class ProxyService:
     def config(self) -> Any:
         return self._config
 
-    @property
-    def entries(self) -> Mapping[str, Any]:
-        return dict(self._entries)
-
     def resolve_session(self, token: str) -> SessionRecord | None:
         """R22: das Token ist in konstanter Zeit gegen den sha256 getrennt geprüft."""
         return resolve_session_from_store(self._store, token)
@@ -494,7 +489,7 @@ def build_service(
     policies: Mapping[str, PolicyServer | Any],
     entries: Sequence[Any],
     *,
-    sessions: Any,
+    sessions: Any = None,
     auditor: Any = None,
     approvals: Any = None,
     executor: Any = None,
@@ -581,8 +576,8 @@ def _version() -> str:
 
     try:
         return importlib_metadata.version("toolgatehouse")
-    except PackageNotFoundError:
-        return _VERSION
+    except PackageNotFoundError:  # Aufruf aus dem Quellbestand ohne Installation
+        return "0.1.0"
 
 
 # ---------------------------------------------------------------------------

@@ -25,14 +25,20 @@ def _policies_builder(*, stale: bool) -> Callable[[dict[str, Any]], dict[str, li
                 support_proxy.confirmed_tool(
                     SERVER_A, "t1", manifest_dict=manifest_dict, tags=("external",)
                 ),
+                # t2 hält den Fremd-Scope; t3 und t4 halten den Sitzungsscope,
+                # so dass nur Bestätigung bzw. Aktualität abscheiden.
                 support_proxy.confirmed_tool(
                     SERVER_A, "t2", manifest_dict=manifest_dict, scope="srv-a:t2-anders"
                 ),
                 support_proxy.confirmed_tool(
-                    SERVER_A, "t3", manifest_dict=manifest_dict, confirmed=False
+                    SERVER_A, "t3", manifest_dict=manifest_dict, scope="srv-a:t1", confirmed=False
                 ),
                 support_proxy.confirmed_tool(
-                    SERVER_A, "t4", manifest_dict=manifest_dict, stale=stale
+                    SERVER_A,
+                    "t4",
+                    manifest_dict=manifest_dict,
+                    scope="srv-a:t1",
+                    stale=stale,
                 ),
             ],
             SERVER_B: [
