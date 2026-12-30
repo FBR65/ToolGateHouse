@@ -24,6 +24,7 @@ _KILLER_FILES = (
     "tests/test_t64_preflight_trifecta.py",
     "tests/test_t69_preflight_no_anchor.py",
     "tests/test_preflight_battery.py",
+    "tests/test_preflight_states.py",
     "tests/test_properties_preflight.py",
 )
 

@@ -106,6 +106,35 @@ def test_fehlende_policy_datei_endet_mit_null(tmp_path, stufe, monkeypatch, caps
     assert "Preflight bestanden." in text
 
 
+def test_manifest_mit_zerschnittenem_eintrag_endet_mit_zwei(tmp_path, stufe, monkeypatch, capsys):
+    """Ein Manifest mit unvollständigem Werkzeugeintrag endet mit Exitcode 2 (R1, R58)."""
+    kopie = umgebung_kopie(tmp_path, stufe, monkeypatch)
+    (kopie / "manifest.json").write_text(
+        '{"servers": [{"id": "srv-a", "fetched_at": "2026-12-30T10:00:00Z",'
+        ' "tools": [{"description": "ohne Name"}]}]}\n',
+        encoding="utf-8",
+    )
+    code = tgh_cli.main(["preflight"])
+    fehler = capsys.readouterr().err
+    assert code == 2
+    assert "liess sich nicht lesen" in fehler
+
+
+def test_schattenmodus_laeuft_mit_hinweis(tmp_path, stufe, monkeypatch, capsys):
+    """Eine Policy im Schattenmodus lässt den Preflight laufen (R18, RIS5);
+    der Lauf meldet den Modus und fährt die Angriffsfälle im Enforce-Festweg."""
+    kopie = umgebung_kopie(tmp_path, stufe, monkeypatch)
+    daten = support_preflight.lese_policy(kopie / "policies" / f"{SERVER_A}.yaml")
+    daten["mode"] = "shadow"
+    support_preflight.schreibe_policy(kopie / "policies" / f"{SERVER_A}.yaml", daten)
+    code = tgh_cli.main(["preflight"])
+    text = capsys.readouterr().out
+    assert code == 0
+    assert f"Hinweis: {SERVER_A} läuft im Schattenmodus" in text
+    assert f"{SERVER_A}/datei_lesen.pfad" in text
+    assert "Preflight bestanden." in text
+
+
 def test_freigabepflichtiges_werkzeug_traegt_nur_angriffsfaelle(tmp_path, stufe, capsys):
     """Die Batterie eines freigabepflichtigen Werkzeugs endet in bad_arguments;
     die Zulässigkeitsprobe bleibt aus, weil der Aufruf in approval_required
