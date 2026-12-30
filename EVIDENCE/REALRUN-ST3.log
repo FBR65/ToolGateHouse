@@ -1,0 +1,38 @@
+[12/30/26 17:24:26] INFO     StreamableHTTP       streamable_http_manager.py:168
+                             session manager                                    
+                             started                                            
+[12/30/26 17:24:32] INFO     StreamableHTTP       streamable_http_manager.py:172
+                             session manager                                    
+                             shutting down                                      
+PASS discover als echter Unterprozess (stdio + http)
+PASS die Meldung nennt beide Server — Die Erkennung hat 4 Werkzeuge auf 2 Servern erkannt.
+Manifest: /home/speedy/.hermes/cache/scratch/tgh-st3-realrun-gofq_rbj/manifest.json
+Erkannt je Server: srv-stdio = 2
+Erkannt je Server: srv-http = 
+PASS Manifest trägt beide Server
+PASS fetched_at im Format JJJJ-MM-TTTHH:MM:SSZ
+PASS definition_sha256 stimmt mit der unabhängigen Formel (R2)
+PASS input_schema trägt die Felder des echten Werkzeugs
+PASS annotations kommen an (echtes Werkzeug)
+PASS entwürfe für beide Server geschrieben
+PASS der Entwurf trägt die R4-Felder exakt
+PASS der Entwurf trägt keine Schemaprüfkopie
+PASS policy confirm srv-stdio t_probe
+PASS policy confirm srv-http t_probe
+PASS Bestätigung trägt Hash, Benutzer und Zeitpunkt (R9)
+PASS policy status meldet bestaetigt (R10) — t_extra: unbestaetigt (nicht bestätigt)
+t_probe: bestaetigt
+PASS zweiter echter discover-Lauf
+PASS die bestätigte Policy bleibt unverändert (R3)
+PASS der geänderte Server ist eine echte Änderung
+PASS dritter echter discover-Lauf mit geändertem Server
+PASS das geänderte Werkzeug trägt den neuen Hash (R2 über den echten Lauf)
+PASS policy status meldet veraltet nach geänderter Definition (R10, T62) — t_extra: unbestaetigt (nicht bestätigt)
+t_probe: veraltet (Bestätigung passt nicht zu Definition und Regeln)
+PASS die bestätigte Policy bleibt beim geänderten Server unberührt (R3)
+PASS die Erkennung schreibt keine Protokollzeile (R5)
+PASS die Entwurfsfelder confirmed_* bleiben leer (Metadaten bestätigen nie)
+
+fetched_at-Stichprobe: 2026-12-30T16:24:27Z
+ERGEBNIS: alle Prüfungen PASS.
+EXIT=0

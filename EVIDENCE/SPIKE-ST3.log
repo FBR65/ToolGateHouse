@@ -1,0 +1,32 @@
+[12/30/26 17:24:25] INFO     StreamableHTTP       streamable_http_manager.py:168
+                             session manager                                    
+                             started                                            
+                    INFO     HTTP Request: POST                  _client.py:1935
+                             http://127.0.0.1:40843/mcp                         
+                             "HTTP/1.1 200 OK"                                  
+                    INFO     HTTP Request: POST                  _client.py:1935
+                             http://127.0.0.1:40843/mcp                         
+                             "HTTP/1.1 202 Accepted"                            
+                    INFO     HTTP Request: POST                  _client.py:1935
+                             http://127.0.0.1:40843/mcp                         
+                             "HTTP/1.1 200 OK"                                  
+mcp-Version (gepinnt in uv.lock): 2.4.1
+Client-Importpfade: mcp.client.stdio.stdio_client; mcp.client.streamable_http.streamable_http_client; mcp.client.session.ClientSession
+Fassung 2.x: streamablehttp_client (Kamelname) entfällt; der HTTP-Kontext liefert TransportStreams (Doppeltupel), nicht das alte Drillingstupel mit Sitzungskennung.
+PASS stdio initialize liefert Ergebnis — Protokoll-Version: 2025-11-25
+PASS stdio list_tools liefert Werkzeuge — Anzahl 1, Felder ['annotations', 'description', 'execution', 'icons', 'input_schema', 'meta', 'name', 'output_schema', 'title']
+PASS stdio Werkzeug trägt die vier Felder — name, description, input_schema, annotations
+PASS http list_tools liefert Werkzeuge — Anzahl 1
+PASS http Werkzeug trägt die vier Felder — name, description, input_schema, annotations
+PASS stdio Schemafeld trägt die Felder — input_schema-Felder: ['count', 'path']
+PASS stdio Annotationsfeld (falls geliefert) kommt an — annotations=title=None read_only_hint=True destructive_hint=None idempotent_hint=None open_world_hint=None
+PASS stdio Name und Beschreibung — name=probe_tool, description='Probe für SP1: liest eine kleine Probe.'
+PASS http Schemafeld trägt die Felder — input_schema-Felder: ['count', 'path']
+PASS http Annotationsfeld (falls geliefert) kommt an — annotations=title=None read_only_hint=True destructive_hint=None idempotent_hint=None open_world_hint=None
+PASS http Name und Beschreibung — name=probe_tool, description='Probe für SP1: liest eine kleine Probe.'
+PASS beide Transporte liefern dieselbe Form
+
+SP1 BEFUND: beide Transporte liefern tools/list mit name, description,
+input_schema und annotations; Objektfelder sind snake_case, am Draht
+inputSchema (Alias). Ein eigenes JSON-RPC-Cliente wäre unnötig (ALT6).
+EXIT=0

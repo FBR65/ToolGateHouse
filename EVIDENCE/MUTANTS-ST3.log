@@ -1,0 +1,7 @@
+KILLED    1: R2: die Formel lässt die kanonische Schlüsselsortierung fallen (Killer: tests/test_properties_discover.py::test_property_definition_hash_is_key_order_invariant)
+KILLED    2: R4: der Scope-Vorschlag des Entwurfs trägt nur den Werkzeugnamen (Killer: tests/test_t2_t3_discovery_run.py::test_t3_draft_carries_exact_values_and_no_schema_copy)
+KILLED    3: R3: der Entwurf schreibt alle Werkzeuge statt nur der fehlenden (Killer: tests/test_t2_t3_discovery_run.py::test_t2_new_tool_on_existing_policy_appears_in_draft)
+KILLED    4: R1, T7: die __-Prüfung der Serverkennung fällt weg (Killer: tests/test_t7_server_ids.py::test_t7_invalid_server_id_rejected[srv__1])
+KILLED    5: R8, T5, T62: die Stale-Prüfung der Bestätigung kehrt sich um (Killer: tests/test_t5_t62_stale.py::test_t5_rule_change_reports_veraltet_and_gateway_stale)
+5/5 Mutanten getötet; alle Reste per git geprüft.
+EXIT=0
