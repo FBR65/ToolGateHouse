@@ -15,6 +15,7 @@ from support_approval import (
     make_runtime,
     post_request,
     service,
+    token_sha,
     write_tokens_file,
 )
 
@@ -112,3 +113,32 @@ def test_r35_roles_restrained_to_the_enumeration(tmp_path):
     assert all(entry["role"] in {"gateway", "read", "approve"} for entry in tokens)
     assert resolve_token(tokens, "fremd") is None
     assert resolve_token(tokens, APPROVE_TOKEN) == ("frank", "approve")
+
+
+def test_r35_reader_fails_closed_against_broken_shapes(tmp_path):
+    """Auch eine Wurzel ausserhalb der Liste und fremde Zeilentypen schlagen leer zu (R35)."""
+    import yaml
+
+    from toolgatehouse.approval import read_tokens, resolve_token
+
+    mapping_root = tmp_path / "wurzel.yaml"
+    mapping_root.write_text("subject: frank\n", encoding="utf-8")
+    assert read_tokens(str(mapping_root)) == []
+
+    mixed = tmp_path / "gemischt.yaml"
+    mixed.write_text(
+        yaml.safe_dump(
+            [
+                "nur text",
+                {"sha256": token_sha(APPROVE_TOKEN), "subject": "frank", "role": "approve"},
+                {"sha256": token_sha(GATEWAY_TOKEN), "subject": "bot", "role": "kaenzler"},
+            ]
+        ),
+        encoding="utf-8",
+    )
+    tokens = read_tokens(str(mixed))
+    assert tokens == [
+        {"sha256": token_sha(APPROVE_TOKEN), "subject": "frank", "role": "approve"}
+    ]
+    assert resolve_token(tokens, APPROVE_TOKEN) == ("frank", "approve")
+    assert resolve_token(tokens, GATEWAY_TOKEN) is None

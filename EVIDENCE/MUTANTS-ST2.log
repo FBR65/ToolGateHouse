@@ -1,0 +1,6 @@
+KILLED    1: R36: die Rolle gateway wird für Freigeben und Ablehnen stillschweigend zugelassen (Killer: tests/test_t32_roles.py::test_t32_gateway_token_cannot_approve_deny_or_read)
+KILLED    2: R31: die Fristbedingung des Verbrauchs fällt weg; abgelaufene Freigaben sind beanspruchbar (Killer: tests/test_t29_expiry.py::test_t29_consume_after_expiry_returns_409_with_expired)
+KILLED    3: R49: die consume_failed-Zeile fällt zurück auf denied (T46) (Killer: tests/test_t46_consume_failed_line.py::test_t46_second_consume_writes_consume_failed_line)
+KILLED    4: R32: die Pending-Bedingung der Entscheidung fällt weg; entschiedene Anfragen werden umgebucht (Killer: tests/test_t33_t57_concurrency.py::test_decide_request_binds_only_from_pending)
+KILLED    5: R40: das Cookie trägt das Klartext-Token statt dem sha256 (Killer: tests/test_t35_t45_t60_page.py::test_t35_login_sets_cookie_with_ttl_and_redirect)
+5/5 Mutanten getötet; alle Reste per git geprüft.

@@ -1,0 +1,15 @@
+PASS token add (CLI) gibt ein Hex-Token aus
+PASS Token-Datei hat Rechte 600 und nur Hashes
+PASS healthz über echten Server
+PASS Anmeldeformular ohne Cookie (200, CSP)
+PASS Login mit Token der Rolle read endet 403
+PASS Login mit unbekanntem Token endet 401
+PASS Login der Rolle approve: 303, Cookie = sha256, HttpOnly, SameSite=Strict — tgh_approve=ad6c9aa0de1ec8967198fb1554bf2127adeaba1d89b44c76340aa76e8e7dad79; HttpOnly; Max-Age=28800; Path=/; SameSite=Strict
+PASS Seite nach Anmeldung ohne offene Anfragen (200)
+PASS Anlegen liefert id und den Digest nach R30 — {"id":"08f24c0a31cc4f268d92807759d4cfa7","digest":"6033fa0d581184e15b5901a2922902f8","state":"pending","request_reason":"Server srv1, Werkzeug tool_markdown, Scope der Sitzung","decision_reason":""}
+PASS Seite listet die offene Anfrage; Markup bleibt Text
+PASS Ablehnen ohne Grund 422, mit Grund 303, danach 409 denied
+PASS Formularfreigabe 303 und genau ein Verbrauch; Zweiter 409
+PASS drop setzt auf expired; neue Anfrage entsteht
+PASS Wegwerfartefakte entfernt
+14/14 Prüfungen PASS
