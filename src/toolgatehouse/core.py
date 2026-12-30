@@ -364,6 +364,20 @@ class Executor(Protocol):
     def __call__(self, server: str, tool: str, args: Mapping[str, Any]) -> Any: ...
 
 
+@runtime_checkable
+class SinnPruefer(Protocol):
+    """Sinnprüfer: (anfrage) -> urteil mit allowed und grund (R7)."""
+
+    def __call__(self, anfrage: Mapping[str, Any]) -> Mapping[str, Any]: ...
+
+
+@runtime_checkable
+class Fakten(Protocol):
+    """Faktenleser: (begriff, schluessel) -> wert (R16)."""
+
+    def wert(self, begriff: str, schluessel: str) -> Any: ...
+
+
 @dataclass(frozen=True)
 class ApprovalResponse:
     """Antwort des Freigabedienstes auf die Anfrage (R29)."""
@@ -552,6 +566,8 @@ class Gateway:
         sessions: SessionStore,
         executor: Executor,
         nachlader: PolicyLader | None = None,
+        pruefer: SinnPruefer | None = None,
+        fakten: Fakten | None = None,
     ) -> None:
         validate_start_config(config)
         self._config = config
@@ -562,12 +578,24 @@ class Gateway:
         self._approvals = approvals
         self._sessions = sessions
         self._executor = executor
+        self._pruefer = pruefer
+        self._fakten = fakten
+        self._blockiert = False
         self._extra_redact: tuple[str, ...] = tuple(getattr(config, "redact_keys", ()))
         self._started: set[str] = set()
         self._stale: dict[str, dict[str, str]] = {}
         for server_id, policy in self._policies.items():
             if isinstance(policy, PolicyServer):
                 self._check_redaction_rules(server_id, policy)
+        if self._pruefer is None:
+            for server_id, policy in self._policies.items():
+                if isinstance(policy, PolicyServer) and any(
+                    werkzeug.terms for werkzeug in policy.tools.values()
+                ):
+                    raise ToolGateError(
+                        "sinn_config",
+                        f"Der Server {server_id} bindet Terme, aber SINN_PRUEFER ist leer (R28).",
+                    )
 
     def _check_redaction_rules(self, server_id: str, policy: PolicyServer) -> None:
         """Regeln auf redigierten Feldnamen machen das Werkzeug policy_stale (R11, R45)."""
@@ -620,12 +648,14 @@ class Gateway:
 
     def _denied(
         self, code: str, text: str, session: SessionRecord, server: str, tool: str,
-        args_redacted: Mapping[str, Any], request_id: str = "",
+        args_redacted: Mapping[str, Any], request_id: str = "", detail: str = "",
     ) -> CallResult:
         entry = (
             self._base_line(session, server, tool, args_redacted, request_id)
             | {"decision": "denied", "reason": code, "result": ""}
         )
+        if detail:
+            entry["detail"] = detail
         failure = self._executed_line(entry)
         if failure is not None:
             # R49: scheitert Protokoll oder Anker an der denied-Zeile, bleibt
@@ -686,6 +716,111 @@ class Gateway:
     def _term_state(self, entry: PolicyTool) -> str:
         """Prüft die gebundenen Terme gegen die Termdateien (R6); Meldung oder Leer."""
         return term_ground(entry, getattr(self._config, "terms_dir", "./terms"))
+
+    # ------------------------------------------------------------------
+    # Sinnprüfung (R7 bis R11, R30)
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _detail_text(value: Any) -> str:
+        """Grund des Prüfers auf höchstens 200 Zeichen, Kürzung endet auf drei Punkte (R11)."""
+        text = str(value)
+        if len(text) <= 200:
+            return text
+        return text[:197] + "..."
+
+    def _term_anfrage_liste(
+        self, entry: PolicyTool, terms_dir: str
+    ) -> list[dict[str, Any]]:
+        """Terme mit Begriff, Definition und Quelle für den Prüfer (R7)."""
+        from . import terms as _terms
+
+        vorrat = _terms.load_terms(terms_dir)
+        liste: list[dict[str, Any]] = []
+        for term_id, wert in entry.terms:
+            term = vorrat.get(term_id)
+            if term is None:
+                continue
+            liste.append(
+                {
+                    "id": term.id,
+                    "begriff": term.begriff,
+                    "definition": term.definition,
+                    "quelle": term.quelle,
+                    "term_sha256": wert,
+                }
+            )
+        return liste
+
+    def _sinn_pruefen(
+        self,
+        session: SessionRecord,
+        server: str,
+        tool: str,
+        args: Mapping[str, Any],
+        entry: PolicyTool,
+        redacted: Mapping[str, Any],
+    ) -> CallResult | None:
+        """Befragt den Sinnprüfer (R7 bis R11); None heisst weiter, sonst die Abweisung."""
+        if not entry.terms:
+            return None
+        if self._blockiert or self._pruefer is None:
+            return self._denied(
+                "sinn_unreachable", _TEXTS["sinn_unreachable"],
+                session, server, tool, redacted,
+            )
+        terms_dir = getattr(self._config, "terms_dir", "./terms")
+
+        def leser(begriff: str, schluessel: str) -> Any:
+            if self._fakten is None:
+                return None
+            try:
+                return self._fakten.wert(begriff, schluessel)
+            except Exception:  # noqa: BLE001 — ein Fehler des Lesers ist kein Fakt (R10)
+                return None
+
+        anfrage: dict[str, Any] = {
+            "subject": session.subject,
+            "session": session.id,
+            "server": server,
+            "tool": tool,
+            "args": dict(args),
+            "terms": self._term_anfrage_liste(entry, terms_dir),
+            "leser": leser,
+        }
+        timeout = float(getattr(self._config, "sinn_check_timeout_s", 2.0))
+        pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+        try:
+            future = pool.submit(self._pruefer, anfrage)
+            try:
+                urteil = future.result(timeout=timeout)
+            except concurrent.futures.TimeoutError:
+                self._blockiert = True
+                return self._denied(
+                    "sinn_unreachable", _TEXTS["sinn_unreachable"],
+                    session, server, tool, redacted,
+                )
+            except Exception as exc:  # noqa: BLE001 — jeder Prüferfehler weist ab (R10)
+                return self._denied(
+                    "sinn_unreachable",
+                    f"{_TEXTS['sinn_unreachable']} ({exc})",
+                    session, server, tool, redacted,
+                )
+        finally:
+            pool.shutdown(wait=False)
+        if not isinstance(urteil, Mapping) or "allowed" not in urteil:
+            return self._denied(
+                "sinn_unreachable", _TEXTS["sinn_unreachable"],
+                session, server, tool, redacted,
+            )
+        if not bool(urteil.get("allowed")):
+            detail = self._detail_text(urteil.get("grund", ""))
+            return self._denied(
+                "sinn_denied",
+                f"{_TEXTS['sinn_denied']} Grund: {detail}",
+                session, server, tool, redacted, detail=detail,
+            )
+        return None
 
     def _confirmation_state(self, server: str, tool: str) -> tuple[str, str]:
         """(Zustand, Grund): ok, unconfirmed, policy_stale oder term_stale (R8, R11, R13, R6)."""
@@ -917,6 +1052,9 @@ class Gateway:
         # nicht-ausgeführten Klassen lehnen ohne Buchung ab (Zeile denied),
         # jede Ausführung bucht Aufrufzähler und Ausgabe genau einmal.
         if shadow:
+            sinn = self._sinn_pruefen(session, server, tool, args, entry, redacted)
+            if sinn is not None:
+                return sinn
             denial_code: str | None = None
             if not self._scope_ok(session, entry):
                 denial_code = "missing_scope"
@@ -973,6 +1111,10 @@ class Gateway:
             return self._denied(
                 "bad_arguments", argument_ground, session, server, tool, redacted
             )
+
+        sinn = self._sinn_pruefen(session, server, tool, args, entry, redacted)
+        if sinn is not None:
+            return sinn
 
         if not self._sessions.book_call(session.id, now):
             fresh = self._sessions.get_session(session.id)

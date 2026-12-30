@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import asyncio
 import hmac
+import importlib
 import json
 from collections.abc import Callable, Iterable, Mapping, MutableMapping, Sequence
 from dataclasses import dataclass
@@ -39,6 +40,39 @@ from .core import (
     validate_start_config,
 )
 from .store import Store
+
+
+def lade_pruefer(spec: str) -> Any:
+    """Lädt den Sinnprüfer aus ``modul:funktion`` (R28); leer heisst None.
+
+    Ein fehlendes oder falsches Format wirft ``ToolGateError`` mit Code
+    ``sinn_config``; der Proxy endet damit beim Start mit Exitcode 2.
+    """
+    wert = (spec or "").strip()
+    if not wert:
+        return None
+    if ":" not in wert:
+        raise ToolGateError(
+            "sinn_config", f"SINN_PRUEFER hat nicht die Form modul:funktion ({wert!r})."
+        )
+    modul_name, _, funktion_name = wert.partition(":")
+    if not modul_name or not funktion_name:
+        raise ToolGateError(
+            "sinn_config", f"SINN_PRUEFER hat nicht die Form modul:funktion ({wert!r})."
+        )
+    try:
+        module = importlib.import_module(modul_name)
+    except ImportError as exc:
+        raise ToolGateError(
+            "sinn_config", f"Das Modul des Sinnprüfers {modul_name} ist nicht ladbar ({exc})."
+        ) from exc
+    funktion = getattr(module, funktion_name, None)
+    if funktion is None or not callable(funktion):
+        raise ToolGateError(
+            "sinn_config",
+            f"Die Funktion {funktion_name} im Modul {modul_name} fehlt oder ist nicht aufrufbar.",
+        )
+    return funktion
 
 PROXY_TRANSPORTS = ("stdio", "http")
 
@@ -403,6 +437,7 @@ class ProxyService:
             sessions=sessions,
             executor=executor,
             nachlader=nachlader,
+            pruefer=lade_pruefer(getattr(config, "sinn_pruefer", "")),
         )
 
     @property
