@@ -56,7 +56,7 @@ def test_t44_tool_result_line_write_fails_chain_ends_without_partner(tmp_path):
     assert result.ok is True
     assert result.value == {"done": 1}
     lines = support.read_audit(tmp_path / "audit.jsonl")
-    assert [line["decision"] for line in lines] == ["session_start", "allowed"]
+    assert [line["decision"] for line in lines] == ["session_start", "allowed", "evidence"]
     # audit verify meldet falsch: allowed ohne Partner (R48).
     ok, message = tgh_audit.verify_chain(str(tmp_path / "audit.jsonl"))
     assert ok is False

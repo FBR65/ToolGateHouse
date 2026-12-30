@@ -46,6 +46,8 @@ class Config:
     terms_dir: str = "./terms"  # K1 der Sinnschicht
     sinn_pruefer: str = ""  # K2 der Sinnschicht
     sinn_check_timeout_s: float = 2.0  # K3 der Sinnschicht
+    sinn_evidence_max_bytes: int = 8192  # K6 der Sinnschicht
+    sinn_answer_min: int = 100  # K7 der Sinnschicht
 
 
 def _read(env: Mapping[str, str], key: str, default: str) -> str:
@@ -134,4 +136,6 @@ def from_env(env: Mapping[str, str] | None = None) -> Config:
         terms_dir=_read(env, "SINN_TERMS_DIR", "./terms"),
         sinn_pruefer=env.get("SINN_PRUEFER", "").strip(),
         sinn_check_timeout_s=_read_float(env, "SINN_CHECK_TIMEOUT_S", 2.0),
+        sinn_evidence_max_bytes=_read_positive_int(env, "SINN_EVIDENCE_MAX_BYTES", 8192),
+        sinn_answer_min=_read_int(env, "SINN_ANSWER_MIN", 100),
     )

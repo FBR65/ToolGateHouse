@@ -1305,6 +1305,13 @@ class Gateway:
                 error_code = "tool_error"
         finally:
             pool.shutdown(wait=False)
+        belege: list[dict[str, Any]] = []
+        if not error_code:
+            beleg_fehler, belege = self._belege_lesen(value, server, tool)
+            if beleg_fehler:
+                result_text = beleg_fehler
+                error_code = "tool_error"
+                belege = []
         # Die tool_result-Zeile schreibt der Kern selbst (R49, R63); ein
         # fehlgeschlagenes Schreiben ändert die Antwort nicht (R49).
         with suppress(LineWriteFailed, AnchorSendFailed):
@@ -1312,6 +1319,7 @@ class Gateway:
                 self._base_line(session, server, tool, redacted, "")
                 | {"decision": "tool_result", "reason": "", "result": result_text}
             )
+        self._belegzeile(session, server, tool, redacted, belege)
         if error_code:
             return CallResult(
                 ok=False, code=error_code, text=result_text, value=None
@@ -1319,6 +1327,60 @@ class Gateway:
         return CallResult(
             ok=True, code=result_code, text="Der Aufruf lief.", value=value
         )
+
+    def _belege_lesen(
+        self, wert: Any, server: str, tool: str
+    ) -> tuple[str, list[dict[str, Any]]]:
+        """Liest die Belege aus der Ausführer-Rückgabe (R12); Fehlertext oder Leer und Liste."""
+        if not (isinstance(wert, Mapping) and "belege" in wert):
+            return "", []
+        roh = wert.get("belege")
+        if roh is None:
+            return "", []
+        if not isinstance(roh, (list, tuple)):
+            return "tool_error: beleg ungueltig", []
+        policy = self._policies.get(server)
+        erlaubt: set[str] = set()
+        if isinstance(policy, PolicyServer):
+            eintrag = policy.tools.get(tool)
+            if eintrag is not None:
+                erlaubt = {term_id for term_id, _hash in eintrag.terms}
+        felder = ("term_id", "wert", "einheit", "zeitraum", "quelle", "term_sha256")
+        belege: list[dict[str, Any]] = []
+        for beleg in roh:
+            if not isinstance(beleg, Mapping):
+                return "tool_error: beleg ungueltig", []
+            if any(feld not in beleg for feld in felder):
+                return "tool_error: beleg ungueltig", []
+            if str(beleg["term_id"]) not in erlaubt:
+                return "tool_error: beleg ungueltig", []
+            belege.append({feld: beleg[feld] for feld in felder})
+        return "", belege
+
+    def _belegzeile(
+        self,
+        session: SessionRecord,
+        server: str,
+        tool: str,
+        redacted: Mapping[str, Any],
+        belege: list[dict[str, Any]],
+    ) -> None:
+        """Schreibt die Belegzeile nach `tool_result` (R13, R14); Fehlschlag bleibt Befund."""
+        detail = canonical_json(belege)
+        grenze = int(getattr(self._config, "sinn_evidence_max_bytes", 8192))
+        if len(detail.encode("utf-8")) > grenze:
+            detail = "[zu gross]"
+        with suppress(LineWriteFailed, AnchorSendFailed):
+            self._auditor.write(
+                self._base_line(session, server, tool, redacted, "")
+                | {
+                    "decision": "evidence",
+                    "reason": "",
+                    "result": "",
+                    "beleg_sha256": sha256_text(canonical_json(belege)),
+                    "detail": detail,
+                }
+            )
 
 
 _APPROVAL_TEXTS = {

@@ -96,7 +96,9 @@ def test_t25_after_execution_result_line_stays_and_result_reaches_caller(tmp_pat
     assert result.ok is True
     assert result.value == {"fertig": 7}
     lines = support.read_audit(tmp_path / "audit.jsonl")
-    assert [line["decision"] for line in lines] == ["session_start", "allowed", "tool_result"]
+    assert [line["decision"] for line in lines] == [
+        "session_start", "allowed", "tool_result", "evidence"
+    ]
 
 
 def test_t25_verification_reads_anchor_via_get(tmp_path):
@@ -110,7 +112,7 @@ def test_t25_verification_reads_anchor_via_get(tmp_path):
         _, session = make_session(make_store(tmp_path))
         gateway.call(session, DEFAULT_SERVER, DEFAULT_TOOL, {})
         entries = tgh_audit._read_anchor_entries(url, 2.0)
-        assert isinstance(entries, list) and len(entries) == 3
+        assert isinstance(entries, list) and len(entries) == 4
         ok, message = tgh_audit.verify_anchor(str(tmp_path / "audit.jsonl"), url, 2.0)
         assert ok is True, message
     finally:

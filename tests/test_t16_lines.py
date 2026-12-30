@@ -11,7 +11,9 @@ def test_t16_allowed_call_writes_allowed_and_tool_result(tmp_path):
     assert result.ok is True
     lines = support.read_audit(tmp_path / "audit.jsonl")
     # Erster Aufruf der Sitzung: session_start kommt hinzu.
-    assert [line["decision"] for line in lines] == ["session_start", "allowed", "tool_result"]
+    assert [line["decision"] for line in lines] == [
+        "session_start", "allowed", "tool_result", "evidence"
+    ]
     allowed = lines[1]
     assert allowed["server"] == DEFAULT_SERVER and allowed["tool"] == DEFAULT_TOOL
     tool_result = lines[2]
@@ -49,7 +51,7 @@ def test_t17_tool_error_writes_result_line_and_books_counters(tmp_path):
     assert result.code == "tool_error"
     assert "Werkzeug abgestürzt" in result.text
     lines = support.read_audit(tmp_path / "audit.jsonl")
-    tool_result = lines[-1]
+    tool_result = [line for line in lines if line["decision"] == "tool_result"][-1]
     assert tool_result["decision"] == "tool_result"
     assert "Werkzeug abgestürzt" in tool_result["result"]
     # Zähler sind gestiegen (R19).
@@ -79,4 +81,4 @@ def test_t61_core_calls_executor_and_writes_tool_result_itself(tmp_path):
     assert executor.calls == [(DEFAULT_SERVER, DEFAULT_TOOL, {})]
     assert observed == ["executed-after-allowed"]
     lines = support.read_audit(tmp_path / "audit.jsonl")
-    assert [line["decision"] for line in lines][-2:] == ["allowed", "tool_result"]
+    assert [line["decision"] for line in lines][-3:] == ["allowed", "tool_result", "evidence"]

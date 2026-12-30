@@ -18,7 +18,7 @@ def test_t54_timeout_is_tool_error_with_text_and_booked_counter(tmp_path):
     assert result.code == "tool_error"
     assert "Zeitüberschreitung" in result.text
     lines = support.read_audit(tmp_path / "audit.jsonl")
-    tool_result = lines[-1]
+    tool_result = [line for line in lines if line["decision"] == "tool_result"][-1]
     assert tool_result["decision"] == "tool_result"
     assert "Zeitüberschreitung" in tool_result["result"]
     record = store.get_session(session.id)
@@ -33,7 +33,7 @@ def test_t56_long_error_text_truncated_in_tool_result_line(tmp_path):
     result = gateway.call(session, DEFAULT_SERVER, DEFAULT_TOOL, {})
     assert result.code == "tool_error"
     lines = support.read_audit(tmp_path / "audit.jsonl")
-    tool_result = lines[-1]
+    tool_result = [line for line in lines if line["decision"] == "tool_result"][-1]
     text = tool_result["result"]
     assert len(text) <= 240  # 200 Zeichen plus Hinweis (Entscheidung, siehe EVIDENCE)
     assert text.count("F") < 300

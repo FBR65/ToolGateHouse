@@ -45,7 +45,7 @@ def test_t19_shadow_executes_denied_class_and_books_budget(tmp_path):
     # Zeilen: shadow_denied und tool_result.
     lines = support.read_audit(tmp_path / "audit.jsonl")
     decisions = [line["decision"] for line in lines]
-    assert decisions == ["session_start", "shadow_denied", "tool_result"]
+    assert decisions == ["session_start", "shadow_denied", "tool_result", "evidence"]
     shadow = lines[1]
     assert shadow["reason"] == "approval_required"
 

@@ -18,7 +18,7 @@ from typing import Any
 
 import httpx
 
-from .core import AnchorSendFailed, LineWriteFailed, canonical_json
+from .core import AnchorSendFailed, LineWriteFailed, canonical_json, sha256_text
 
 _EMPTY_PREV = "0" * 64
 _TS_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$")
@@ -251,6 +251,7 @@ def verify_chain(audit_path: str) -> tuple[bool, str]:
     prev: str = _EMPTY_PREV
     previous_ts: datetime | None = None
     queues: dict[tuple[str, str, str], list[tuple[int, dict[str, Any]]]] = {}
+    beleg_offen: dict[tuple[str, str, str], int] = {}
     for index, line in enumerate(lines, start=1):
         if any(column not in line for column in _COLUMNS):
             return False, f"Zeile {index}: es fehlt ein Pflichtfeld."
@@ -274,6 +275,11 @@ def verify_chain(audit_path: str) -> tuple[bool, str]:
         key = (str(line["session"]), str(line["server"]), str(line["tool"]))
         queue = queues.setdefault(key, [])
         if line["decision"] in ("allowed", "shadow_denied"):
+            if beleg_offen.get(key, 0):
+                return False, (
+                    f"Zeile {index}: der Belegzeile fehlt der Abschluss, bevor eine neue"
+                    " Zeile allowed derselben Sitzung und desselben Werkzeugs beginnt (R14)."
+                )
             queue.append((index, line))
         elif line["decision"] in ("tool_result", "audit_failed"):
             if not queue:
@@ -282,6 +288,26 @@ def verify_chain(audit_path: str) -> tuple[bool, str]:
                     " derselben Sitzung und desselben Werkzeugs."
                 ).strip()
             queue.pop(0)
+            if line["decision"] == "tool_result":
+                beleg_offen[key] = beleg_offen.get(key, 0) + 1
+        elif line["decision"] == "evidence":
+            if beleg_offen.get(key, 0) <= 0:
+                return False, (
+                    f"Zeile {index}: eine Belegzeile ohne tool_result derselben Sitzung"
+                    " und desselben Werkzeugs (R14)."
+                )
+            detail = str(line.get("detail", ""))
+            beleg_hash = str(line.get("beleg_sha256", "") or "")
+            if not beleg_hash:
+                return False, f"Zeile {index}: die Belegzeile trägt keinen beleg_sha256."
+            if detail != "[zu gross]" and sha256_text(detail) != beleg_hash:
+                return False, f"Zeile {index}: beleg_sha256 passt nicht zu detail (R14)."
+            beleg_offen[key] -= 1
+        elif beleg_offen.get(key, 0):
+            return False, (
+                f"Zeile {index}: auf die Zeile tool_result folgt vor der Belegzeile eine"
+                " andere Zeile derselben Sitzung und desselben Werkzeugs (R14)."
+            )
         # denied, session_start und consume_failed stehen in keiner Paarung (R48).
 
     for (session, server, tool), queue in queues.items():
@@ -289,6 +315,12 @@ def verify_chain(audit_path: str) -> tuple[bool, str]:
             return False, (
                 f"Zeile {queue[0][0]}: die Paarung bleibt offen"
                 f" (Sitzung {session}, Server {server}, Werkzeug {tool})."
+            )
+    for (session, server, tool), anzahl in beleg_offen.items():
+        if anzahl > 0:
+            return False, (
+                f"Sitzung {session}, Server {server}, Werkzeug {tool}:"
+                " es fehlt die Belegzeile nach tool_result (R14)."
             )
     return True, f"Die Kette ist gültig ({len(lines)} Zeilen)."
 

@@ -119,11 +119,13 @@ def test_t79_invalid_policy_blocks_next_call_until_restored(tmp_path):
         "session_start",
         "allowed",
         "tool_result",
+        "evidence",
         "denied",
         "allowed",
         "tool_result",
+        "evidence",
     ], decisions
-    abgewiesen = zeilen[3]
+    abgewiesen = zeilen[4]
     assert abgewiesen["reason"] == "policy_invalid"
     ok, message = tgh_audit.verify_chain(str(tmp_path / "audit.jsonl"))
     assert ok is True, message

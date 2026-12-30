@@ -63,6 +63,7 @@ def test_t76_allowed_call_leaves_the_core_triple(tmp_path):
         "session_start",
         "allowed",
         "tool_result",
+        "evidence",
     ]
 
 
