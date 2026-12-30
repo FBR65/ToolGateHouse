@@ -52,13 +52,46 @@ def test_ungueltige_policy_endet_mit_eins(tmp_path, stufe, monkeypatch, capsys):
     assert "Hinweis: Die Policy von srv-a ist ungültig" in text
 
 
+def test_fehlendes_policyverzeichnis_endet_mit_null(tmp_path, stufe, monkeypatch, capsys):
+    """Ohne jedes Policyverzeichnis bleibt jede Kontrolle: policy_missing je Werkzeug."""
+    kopie = umgebung_kopie(tmp_path, stufe, monkeypatch)
+    shutil.rmtree(kopie / "policies")
+    code = tgh_cli.main(["preflight"])
+    text = capsys.readouterr().out
+    assert code == 0
+    assert f"{SERVER_A}/datei_lesen.policy_missing" in text
+    assert f"{SERVER_B}/begruessung.policy_missing" in text
+    assert f"{SERVER_B}/unsichtbar.policy_missing" in text
+    assert "Preflight bestanden." in text
+
+
+def test_manifest_ohne_json_endet_mit_zwei(tmp_path, stufe, monkeypatch, capsys):
+    """Ein Manifest ohne JSON verhindert den Start mit Exitcode 2 (R58)."""
+    kopie = umgebung_kopie(tmp_path, stufe, monkeypatch)
+    (kopie / "manifest.json").write_text("kein json\n", encoding="utf-8")
+    code = tgh_cli.main(["preflight"])
+    fehler = capsys.readouterr().err
+    assert code == 2
+    assert "kein JSON" in fehler
+
+
 def test_fehlendes_manifest_endet_mit_zwei(tmp_path, stufe, monkeypatch, capsys):
     """Ohne Manifest endet der Start mit Exitcode 2 und deutscher Meldung (R58)."""
     monkeypatch.setenv("TGH_MANIFEST_PATH", str(tmp_path / "ohne" / "manifest.json"))
     code = tgh_cli.main(["preflight"])
     fehler = capsys.readouterr().err
     assert code == 2
-    assert "Manifest" in fehler
+    assert "liess sich nicht lesen" in fehler
+
+
+def test_manifest_ohne_struktur_endet_mit_zwei(tmp_path, stufe, monkeypatch, capsys):
+    """Ein Manifest ohne Serverliste verhindert den Start mit Exitcode 2 (R1, R58)."""
+    kopie = umgebung_kopie(tmp_path, stufe, monkeypatch)
+    (kopie / "manifest.json").write_text('{"falsch": true}\n', encoding="utf-8")
+    code = tgh_cli.main(["preflight"])
+    fehler = capsys.readouterr().err
+    assert code == 2
+    assert "Serverliste" in fehler
 
 
 def test_fehlende_policy_datei_endet_mit_null(tmp_path, stufe, monkeypatch, capsys):

@@ -1395,15 +1395,24 @@ def run_preflight(
 
 
 def _lies_manifest(pfad: str) -> Manifest:
-    """Liest das Manifest; ein Fehler endet mit deutscher Meldung (R58)."""
+    """Liest das Manifest und verlangt die R1-Form; Fehler enden deutsch (R58)."""
+    text = Path(pfad).read_text(encoding="utf-8")
     try:
-        return Manifest.from_file(pfad)
-    except FileNotFoundError as exc:
-        raise ToolGateError("config", f"Es existiert kein Manifest: {pfad}") from exc
+        daten = json.loads(text)
     except json.JSONDecodeError as exc:
         raise ToolGateError(
             "config", f"Das Manifest trägt kein JSON: {pfad} ({exc})."
         ) from exc
+    if (
+        not isinstance(daten, dict)
+        or "servers" not in daten
+        or not isinstance(daten["servers"], list)
+    ):
+        raise ToolGateError(
+            "config", f"Das Manifest trägt keine Serverliste: {pfad} (R1)."
+        )
+    try:
+        return Manifest.from_dict(daten)
     except (KeyError, TypeError, ValueError) as exc:
         raise ToolGateError(
             "config", f"Das Manifest liess sich nicht lesen ({type(exc).__name__}: {exc})."
