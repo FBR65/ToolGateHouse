@@ -1,0 +1,57 @@
+[12/30/26 18:00:07] INFO     StreamableHTTP       streamable_http_manager.py:168
+                             session manager                                    
+                             started                                            
+HTTP-Prüfserver auf 127.0.0.1:33767 (Suffix B).
+PASS discover erkennt beide echten Server als eigener Prozess — Entwurf geschrieben: /home/speedy/.hermes/cache/scratch/tgh-st4-realrun-107252/policies/srv-b.draft.yaml
+PASS policy confirm srv-a/langsam über die echte CLI
+PASS policy confirm srv-a/probe1 über die echte CLI
+PASS policy confirm srv-a/probe2 über die echte CLI
+PASS policy confirm srv-b/langsam über die echte CLI
+PASS policy confirm srv-b/probe1 über die echte CLI
+PASS policy confirm srv-b/probe2 über die echte CLI
+PASS session add gibt ein Hex-Token aus
+PASS tools/list über stdio führt genau die gescopeten Werkzeuge (T37) — ['srv-a__probe1', 'srv-b__langsam', 'srv-b__probe1']
+PASS erlaubter Aufruf über stdio liefert das Werkzeugergebnis (T38) — 'A#x1#7'
+PASS gleicher Werkzeugname auf zwei Servern bleibt getrennt (T39) — 'B#x2#8'
+PASS Abweisung ohne Ausführung: missing_scope als isError (T38) — 'missing_scope: Der Aufruf braucht den Scope srv-a:probe2, den die Sitzung nicht hält.'
+PASS Name ausserhalb der Werkzeugtabelle läuft nicht weiter (T68) — 'not_allowlisted: Das Werkzeug fremd__werkzeug steht nicht in der Werkzeugtabelle des Proxys; es wird nicht weitergeleitet (R54).'
+PASS Zeitlimit kommt als tool_error mit Grundtext (T54, T77) — Text='tool_error: Zeitüberschreitung nach 0.5 s (R66).' nach 0.52 s
+PASS abgewiesener Aufruf hat keinen Werkzeugserver erreicht — Werkzeuge der Anruferdatei: ['langsam', 'probe1']
+PASS die Zähler bleiben gebucht (T54) — calls=3
+[12/30/26 18:00:17] INFO     HTTP Request: POST                  _client.py:1935
+                             http://127.0.0.1:35203/mcp                         
+                             "HTTP/1.1 200 OK"                                  
+                    INFO     HTTP Request: POST                  _client.py:1935
+                             http://127.0.0.1:35203/mcp                         
+                             "HTTP/1.1 202 Accepted"                            
+                    INFO     HTTP Request: POST                  _client.py:1935
+                             http://127.0.0.1:35203/mcp                         
+                             "HTTP/1.1 200 OK"                                  
+                    INFO     HTTP Request: POST                  _client.py:1935
+                             http://127.0.0.1:35203/mcp                         
+                             "HTTP/1.1 200 OK"                                  
+PASS tools/list über HTTP mit Bearer führt die gescopeten Werkzeuge (T37) — ['srv-a__probe1', 'srv-b__langsam', 'srv-b__probe1']
+PASS erlaubter Aufruf über HTTP erreicht den echten Werkzeugserver (T38) — 'A#h1#1'
+                    INFO     HTTP Request: POST                  _client.py:1025
+                             http://127.0.0.1:35203/mcp                         
+                             "HTTP/1.1 401 Unauthorized"                        
+PASS ohne Token antwortet der HTTP-Proxy mit 401 (T40) — Status 401
+PASS Exitcode 2 ohne jedes Ankerziel (T50) — Exit 2, Ausgabe: ['Es ist kein Ankerziel gesetzt (TGH_ANCHOR_PATH oder TGH_ANCHOR_URL).']
+PASS Exitcode 2 bei beiden Ankerzielen (T75) — Exit 2, Ausgabe: ['Es sind beide Ankerziele gesetzt (TGH_ANCHOR_PATH und TGH_ANCHOR_URL).']
+PASS Exitcode 2 mit leerem TGH_APPROVAL_TOKEN (T70) — Exit 2, Ausgabe: ['TGH_APPROVAL_TOKEN ist leer; der Start ist verweigert (R37).']
+PASS Exitcode 2 mit http-Freigabeadresse ausserhalb Loopback (T71) — Exit 2, Ausgabe: ['TGH_APPROVAL_URL nutzt http ausserhalb von Loopback: http://192.0.2.10:8600 (R61: dort nur https).']
+PASS Exitcode 2 mit http-Ankeraddress ausserhalb Loopback (T71) — Exit 2, Ausgabe: ['TGH_ANCHOR_URL nutzt http ausserhalb von Loopback: http://anchor.example.net/anchor (R61: dort nur https).']
+PASS Exitcode 2 im stdio-Betrieb mit unbekanntem Token (T40) — Exit 2, Ausgabe: ['Das Sitzungstoken aus TGH_SESSION_TOKEN gehört zu keiner Sitzung; der stdio-Proxy startet nicht (R50).']
+PASS Exitcode 2 im stdio-Betrieb ohne Token (T40) — Exit 2
+PASS Exitcode 2 bei fehlerhaftem YAML mit Zeile (T6) — Exit 2, Meldung: ['Die Policy-Datei ist fehlerhaft: Zeile 2: das YAML liess sich nicht lesen (while parsing a flow sequence']
+PASS Exitcode 2 bei unbekanntem Modus mit Zeile (T66) — Exit 2, Meldung: ["Die Policy-Datei ist fehlerhaft: Zeile 1: unbekannter Modus 'streh'."]
+PASS Exitcode 2 bei Tag ausserhalb der Aufzählung mit Zeile (T66) — Exit 2, Meldung: ['Die Policy-Datei ist fehlerhaft: Zeile 3: tags ist keine Teilmenge aus private, untrusted, external, write.']
+PASS Exitcode 2 bei approval als Text mit Zeile (T66) — Exit 2, Meldung: ['Die Policy-Datei ist fehlerhaft: Zeile 3: approval ist kein Wahrheitswert.']
+PASS Exitcode 2 bei negativem cost mit Zeile (T66) — Exit 2, Meldung: ['Die Policy-Datei ist fehlerhaft: Zeile 3: cost ist keine Zahl ab 0.']
+PASS der echte Proxy-Start gegen den geänderten Server endet mit Exitcode 2 (T48) — Exit 2, Meldung: ['Das Werkzeug probe1 auf Server srv-a weicht vom Manifest ab; der Start ist verweigert (R64).']
+PASS audit verify --anchor besteht über alle Zeilen — Die Kette ist gültig und der Anker deckt sie (12 Zeilen).
+[12/30/26 18:00:21] INFO     StreamableHTTP       streamable_http_manager.py:172
+                             session manager                                    
+                             shutting down                                      
+
+REALRUN BEFUND: alle Prüfungen der echten Ausführung bestanden.

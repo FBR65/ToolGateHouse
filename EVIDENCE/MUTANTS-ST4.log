@@ -1,0 +1,8 @@
+ M tests/support_proxy.py
+ M tests/test_proxy_wiring.py
+?? scripts/mcp_tools_server.py
+?? scripts/mutants_st4.py
+?? scripts/verify_st4_realrun.py
+?? tests/conftest.py
+
+CLEAN-FAIL  1: restore nicht sauber

@@ -91,7 +91,7 @@ class MatchingListing:
 def test_prepare_happy_path_builds_the_service_with_the_raw_table(tmp_path):
     """Die Startkette liest Dateien, löst das stdio-Token und übernimmt die Tabelle."""
     manifest_dict = _tree(tmp_path, with_b=True)
-    store = support.make_store(tmp_path)
+    store = support_proxy.track_store(support.make_store(tmp_path))
     token, _record = support.make_session(store, scopes=("srv-a:t1", "srv-b:t1"))
     config = read_config(
         tmp_path, servers_file=str(tmp_path / "servers.yaml"), session_token=token
@@ -173,7 +173,7 @@ def test_listing_skips_servers_with_a_policy_error(tmp_path):
     from toolgatehouse.core import Manifest, PolicyError
 
     manifest_dict = _tree(tmp_path)
-    store = support.make_store(tmp_path)
+    store = support_proxy.track_store(support.make_store(tmp_path))
     _token, record = support.make_session(store, scopes=("srv-a:t1",))
     manifest = Manifest.from_dict(manifest_dict)
 
@@ -196,7 +196,7 @@ def test_listing_skips_tools_without_a_policy_line(tmp_path):
     from toolgatehouse.core import Manifest
 
     manifest_dict = _tree(tmp_path)
-    store = support.make_store(tmp_path)
+    store = support_proxy.track_store(support.make_store(tmp_path))
     _token, record = support.make_session(store, scopes=("srv-a:t1", "srv-a:t2"))
     manifest = Manifest.from_dict(manifest_dict)
     loaded = policy_mod.load_policy(str(tmp_path / "policies"), SERVER_A)

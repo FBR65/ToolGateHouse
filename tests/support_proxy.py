@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import subprocess
 import sys
+from contextlib import suppress
 from pathlib import Path
 from typing import Any
 
@@ -53,6 +54,22 @@ SCHEMA_PATH_COUNT = {
 }
 
 CONFIRMED_AT = "2026-12-29T10:00:00Z"
+
+# Beobachter der Prüfstandsablagen; tests/conftest.py schliesst sie am Testende
+# (R57-Hygiene, dieselbe Klasse wie die `finally: store.close()`-Wächter in ST1).
+_TRACKED_STORES: list[Any] = []
+
+
+def track_store(store: Any) -> Any:
+    _TRACKED_STORES.append(store)
+    return store
+
+
+def close_tracked_stores() -> None:
+    for store in _TRACKED_STORES:
+        with suppress(Exception):  # jede Ablage kann schon geschlossen sein
+            store.close()
+    _TRACKED_STORES.clear()
 
 
 # ---------------------------------------------------------------------------
@@ -191,7 +208,7 @@ def make_service(
         policies_loaded[server] = _policy.load_policy(policy_dir, server)
     manifest = Manifest.from_dict(manifest_dict)
     entries = _discover.load_server_entries(config.servers_file)
-    store = support.make_store(tmp_path)
+    store = track_store(support.make_store(tmp_path))
     token, session = support.make_session(store, scopes=session_scopes)
     stdio_session = session if transport == "stdio" else None
     service = _proxy.build_service(
