@@ -8,15 +8,13 @@ die Erzeugung ist damit an den SPEC-Wortlaut (R7) gebunden.
 
 import hypothesis as hyp
 import hypothesis.strategies as st
-import pytest
 
+from toolgatehouse import preflight as tgh_preflight
 from toolgatehouse.core import (
     domain_allowed,
     host_allowed_ok,
     path_within_ok,
 )
-
-from toolgatehouse import preflight as tgh_preflight
 
 _DOMAIN_ST = st.sampled_from(
     ["example.com", "mail.example.com", "example.org", "test.tgh.invalid"]

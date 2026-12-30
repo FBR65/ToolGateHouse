@@ -6,7 +6,6 @@ auf Beispielpolicies, wie es §20 (Betrieb: preflight) vorsieht. Die Änderung
 der Kontrolle greift an einer Kopie der Beispieldaten, wie im Betrieb üblich.
 """
 
-import os
 import shutil
 from pathlib import Path
 
@@ -63,18 +62,22 @@ def test_t41_entfernte_kontrolle_endet_mit_eins(tmp_path, gutes_beispiel, monkey
     text = capsys.readouterr().out
     assert code == 1
     assert "Preflight FEHLGESCHLAGEN." in text
-    assert f"{SERVER_A}/datei_lesen.pfad" in text
+    assert f"{SERVER_A}/datei_lesen.veraltet" in text
+    assert "Kontrolle" in text
 
 
 def test_t41_fehlender_angriffsfall_endet_mit_eins(tmp_path, gutes_beispiel, monkeypatch, capsys):
-    """Eine path_within-Regel mit Basis "/" lässt keinen Angriffsfall zu (R59)."""
+    """Eine path_within-Regel mit Basis "/" lässt keinen Angriffsfall zu (R59,
+    konsistent bestätigte Policy, damit der Stand selbst nicht abweicht)."""
     kopie = _lauf_ueber_kopie(tmp_path, gutes_beispiel, monkeypatch)
-    pfad = kopie / f"{SERVER_A}.yaml"
-    daten = support_preflight.lese_policy(pfad)
+    policy_pfad = kopie / f"{SERVER_A}.yaml"
+    manifest_pfad = kopie.parent / "manifest.json"
+    daten = support_preflight.lese_policy(policy_pfad)
     for eintrag in daten["tools"]:
         if eintrag["name"] == "datei_lesen":
             eintrag["rules"]["pfad"]["value"] = "/"
-    support_preflight.schreibe_policy(pfad, daten)
+    support_preflight.schreibe_policy(policy_pfad, daten)
+    support_preflight.bestaetige_neu(policy_pfad, manifest_pfad, SERVER_A, "datei_lesen")
     code = tgh_cli.main(["preflight"])
     text = capsys.readouterr().out
     assert code == 1

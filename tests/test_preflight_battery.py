@@ -6,10 +6,8 @@ Die Kennungen der Fälle sind Teil des Vertrags mit der Ausgabe:
 gescheiterten.
 """
 
-from pathlib import Path
 
 import pytest
-import support
 import support_preflight
 
 from toolgatehouse import cli as tgh_cli
@@ -36,9 +34,7 @@ def gutes_beispiel(tmp_path, monkeypatch):
 def _fall_ids(text: str) -> list[str]:
     ids = []
     for zeile in text.splitlines():
-        if zeile.startswith("OK "):
-            ids.append(zeile.split()[1])
-        elif zeile.startswith("FEHLER "):
+        if zeile.startswith(("OK ", "FEHLER ")):
             ids.append(zeile.split()[1])
     return ids
 
@@ -115,7 +111,7 @@ def test_jeder_angriffsfall_will_abweisung_und_lief_schon_nicht(
 ):
     """Kein Angriffsfall wird ausgeführt; der Sammler trägt die Ergebnisse."""
     config = from_env()
-    ergebnisse: list[tgh_preflight.FallErgebnis] = list()
+    ergebnisse: list[tgh_preflight.FallErgebnis] = []
     code = tgh_preflight.run_preflight(config, collector=ergebnisse)
     assert code == 0
     angreifer = [ergebnis for ergebnis in ergebnisse if ergebnis.angriff]

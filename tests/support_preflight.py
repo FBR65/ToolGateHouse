@@ -180,6 +180,12 @@ def beispieldaten(ziel: Path, *, pfadbasis: Path | None = None) -> dict[str, Pat
             entry["rules"] = {
                 "pfad": {"kind": "path_within", "value": str(basis)}
             }
+    # ghost_werkzeug steht allein in der Policy-Datei und fehlt im Manifest (R6,
+    # Probe nicht_im_manifest); unsichtbar liegt nur im Manifest (R6, Probe
+    # nicht_zugelassen).
+    manifest_b_werkzeuge = [
+        tool for tool in _TOOLS_B_CONFIRMED if tool["name"] != "ghost_werkzeug"
+    ]
     manifest = {
         "servers": [
             {
@@ -191,8 +197,8 @@ def beispieldaten(ziel: Path, *, pfadbasis: Path | None = None) -> dict[str, Pat
                 "id": SERVER_B,
                 "fetched_at": "2026-12-30T10:00:00Z",
                 "tools": [
-                    _definition_eintrag(SERVER_B, tool)
-                    for tool in ([*_TOOLS_B_CONFIRMED, _MANIFEST_ONLY_B])
+                    *[(_definition_eintrag(SERVER_B, tool)) for tool in manifest_b_werkzeuge],
+                    _definition_eintrag(SERVER_B, _MANIFEST_ONLY_B),
                 ],
             },
         ]
@@ -229,6 +235,36 @@ def schreibe_policy(pfad: Path, daten: dict[str, Any]) -> None:
     pfad.write_text(
         yaml.safe_dump(daten, sort_keys=False, allow_unicode=True), encoding="utf-8"
     )
+
+
+def bestaetige_neu(policy_pfad: Path, manifest_pfad: Path, server: str, werkzeug: str) -> None:
+    """Setzt confirmed_sha256 aus den Werten des Eintrags neu (unabhängige Formel).
+
+    So bleibt der Prüfstand konsistent, wenn der Test die Werte einer Regel
+    absichtlich ändert (T41-3: entartete Basis, T41-2: entfernte Kontrolle ohne
+    Neubestätigung), und verlässt sich dabei nicht auf den Kern.
+    """
+    dokument = lese_policy(policy_pfad)
+    import json
+
+    manifest_dict = json.loads(manifest_pfad.read_text(encoding="utf-8"))
+    definitionen = {
+        eintrag["id"]: {tool["name"]: tool for tool in eintrag["tools"]}
+        for eintrag in manifest_dict["servers"]
+    }
+    for eintrag in dokument["tools"]:
+        if not isinstance(eintrag, dict) or eintrag.get("name") != werkzeug:
+            continue
+        definition = definitionen[server][werkzeug]
+        eintrag["confirmed_sha256"] = support.ref_confirmation_sha256(
+            definition["definition_sha256"],
+            eintrag["scope"],
+            eintrag["tags"],
+            bool(eintrag.get("approval", False)),
+            float(eintrag["cost"]),
+            eintrag["rules"],
+        )
+    schreibe_policy(policy_pfad, dokument)
 
 
 def entferne_kontrolle(pfad: Path, werkzeug: str, feld: str) -> None:

@@ -3,7 +3,6 @@ ohne jedes Ankerziel (`discover`-Anteil: test_t67_only_listed_servers).
 """
 
 import hashlib
-from pathlib import Path
 
 import pytest
 import support
@@ -65,6 +64,8 @@ def test_t69_kommandos_laufen_ohne_ankerziel(tmp_path, ohne_anker, capsys):
     finally:
         lager.close()
 
+    # Ein Protokollstand-In: audit verify liest die Betriebsdatei (T21, ST1).
+    (tmp_path / "audit.jsonl").touch()
     assert tgh_cli.main(["policy", "status", "srv-a"]) == 0
     assert tgh_cli.main(["policy", "confirm", "srv-a", "datei_lesen"]) == 0
     code_session = tgh_cli.main(

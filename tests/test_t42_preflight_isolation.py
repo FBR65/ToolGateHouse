@@ -12,7 +12,6 @@ from pathlib import Path
 
 import httpx
 import pytest
-import support
 import support_preflight
 
 from toolgatehouse import cli as tgh_cli
