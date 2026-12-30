@@ -26,6 +26,7 @@ def gutes_beispiel(tmp_path, monkeypatch):
         ("TGH_ANCHOR_PATH", ""),
         ("TGH_ANCHOR_URL", ""),
         ("TGH_REDACT_KEYS", ""),
+        ("TGH_PREFLIGHT_BASELINE", str(tmp_path / "preflight_baseline.json")),
     ):
         monkeypatch.setenv(schluessel, wert)
     return daten

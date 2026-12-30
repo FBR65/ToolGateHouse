@@ -7,6 +7,7 @@ Dienstadressen; der Lauf muss sie unangerührt lassen. Kontakte über httpx
 ein einziger Ruf fällt die Prüfung.
 """
 
+import json
 import sqlite3
 from pathlib import Path
 
@@ -44,10 +45,13 @@ def betriebsumgebung(tmp_path, monkeypatch):
         "TGH_APPROVAL_URL": "http://127.0.0.1:10/",
         "TGH_APPROVAL_TOKEN": "",
         "TGH_SERVERS_FILE": "",
+        # K27: die Grundlinie liegt im Prüfstand; sie bleibt die einzige
+        # Datei, die der Preflight außerhalb des Wegwerfverzeichnisses schreibt.
+        "TGH_PREFLIGHT_BASELINE": str(tmp_path / "preflight_baseline.json"),
     }
     for schluessel, wert in werte.items():
         monkeypatch.setenv(schluessel, wert)
-    return {"db": db, "protokoll": protokoll, "anker": anker}
+    return {"db": db, "protokoll": protokoll, "anker": anker, "grundlinie": tmp_path / "preflight_baseline.json"}
 
 
 @pytest.fixture
@@ -80,6 +84,11 @@ def test_t42_benutzt_keine_betriebsablagen_und_dienste(
     assert code == 0
     # Kein Kontakt über httpx.
     assert httpx_waechter == []
+    # Die Grundlinie ist entstanden — die einzige Schreibung außerhalb der
+    # Ersatzdateien (K27, T42); die Werkzeuge der Beispieldaten stehen darin.
+    assert betriebsumgebung["grundlinie"].exists()
+    grund = json.loads(betriebsumgebung["grundlinie"].read_text(encoding="utf-8"))
+    assert "srv-a/datei_lesen" in grund["werkzeuge"]
     # Betriebsdateien unverändert; es entsteht keine WAL/SHM daneben (R57).
     assert betriebsumgebung["db"].read_bytes() == db_vorher
     for name in ("toolgatehouse.db-wal", "toolgatehouse.db-shm"):

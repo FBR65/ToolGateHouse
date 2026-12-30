@@ -330,6 +330,8 @@ def main() -> int:
             "TGH_APPROVAL_URL": f"http://127.0.0.1:{freigabe.server_address[1]}/v1/requests",
             "TGH_APPROVAL_TOKEN": "",
             "TGH_SERVERS_FILE": str(kopie / "servers.yaml"),
+            # K27: die Grundlinie gehört in den Prüfstand, nie ins Projekt.
+            "TGH_PREFLIGHT_BASELINE": str(basis / "preflight_baseline.json"),
             "PYTHONDONTWRITEBYTECODE": "1",
         }
         (kopie / "servers.yaml").write_text(

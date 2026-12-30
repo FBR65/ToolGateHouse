@@ -158,6 +158,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "preflight",
         help="Erzeugte Angriffsfälle gegen den Kern fahren (Ersatzaufbau, R59)",
     )
+    preflight_cmd.add_argument(
+        "--grundlinie-erneuern",
+        action="store_true",
+        help="die Grundlinie der Kontrollen neu schreiben (R59, K27, T80)",
+    )
     preflight_cmd.set_defaults(handler=_preflight)
     return parser
 
@@ -377,7 +382,8 @@ def _preflight(parser: argparse.ArgumentParser, config: Config, args: argparse.N
     """R56, R59: erzeugte Angriffsfälle gegen den Kern; 0 bestanden, 1 sonst, 2 Startfehler."""
     from . import preflight as _preflight_mod
 
-    return _preflight_mod.run_preflight(config)
+    erneuern = bool(getattr(args, "grundlinie_erneuern", False))
+    return _preflight_mod.run_preflight(config, grundlinie_erneuern=erneuern)
 
 
 if __name__ == "__main__":  # pragma: no cover

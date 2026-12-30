@@ -1163,6 +1163,114 @@ def _policy_server_ids(policy_verzeichnis: str) -> list[str]:
     return [pfad.stem for pfad in sorted(verzeichnis.glob("*.yaml"))]
 
 
+# ---------------------------------------------------------------------------
+# Grundlinie (R59, K27, T80)
+# ---------------------------------------------------------------------------
+
+
+def grundlinie_bestand(
+    policies: Mapping[str, PolicyServer | PolicyError],
+    manifest: Manifest,
+    redaktionsliste: Sequence[str],
+) -> dict[str, dict[str, Any]]:
+    """Die bestätigten Kontrollen (R59): je Werkzeug Regelnamen und Definition."""
+    bestand: dict[str, dict[str, Any]] = {}
+    for server_id, definitionen in sorted(manifest.servers.items()):
+        ladung = policies.get(server_id)
+        if not isinstance(ladung, PolicyServer):
+            continue
+        for name in sorted(definitionen):
+            definition = definitionen[name]
+            eintrag = ladung.tools.get(name)
+            if eintrag is None:
+                continue
+            if _bestaetigungs_zustand(eintrag, definition, redaktionsliste) != "ok":
+                continue
+            bestand[f"{server_id}/{name}"] = {
+                "regeln": sorted(str(feld) for feld in eintrag.rules),
+                "definition_sha256": definition.definition_sha256,
+            }
+    return bestand
+
+
+def _grundlinie_schreiben(pfad: Path, bestand: Mapping[str, dict[str, Any]]) -> None:
+    """Trägt die Grundlinie an den Ort aus K27 (die einzige Datei außerhalb des
+    Wegwerfverzeichnisses, die der Preflight schreibt)."""
+    dokument = {"version": 1, "werkzeuge": {name: dict(stand) for name, stand in bestand.items()}}
+    pfad.write_text(
+        json.dumps(dokument, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+
+def _grundlinie_lesen(pfad: Path) -> dict[str, Any]:
+    """Liest die Grundlinie; jede andere Form wird mit R58 abgewiesen."""
+    try:
+        dokument = json.loads(pfad.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        raise ToolGateError(
+            "config", f"Die Grundlinie {pfad} trägt kein gültiges JSON (K27): {exc}."
+        ) from exc
+    werkzeuge = dokument.get("werkzeuge") if isinstance(dokument, dict) else None
+    if not isinstance(werkzeuge, dict):
+        raise ToolGateError(
+            "config", f"Die Grundlinie {pfad} trägt keine Werkzeugzuordnung (K27)."
+        )
+    for name, stand in werkzeuge.items():
+        gueltig = (
+            isinstance(name, str)
+            and isinstance(stand, dict)
+            and isinstance(stand.get("regeln"), list)
+            and isinstance(stand.get("definition_sha256"), str)
+        )
+        if not gueltig:
+            raise ToolGateError(
+                "config", f"Die Grundlinie {pfad} trägt bei {name!r} keine Kontrolle (K27)."
+            )
+    return werkzeuge
+
+
+def _pruefe_grundlinie(
+    werkzeuge: Mapping[str, Any],
+    bestand: Mapping[str, dict[str, Any]],
+) -> list[FallErgebnis]:
+    """Vergleicht die Grundlinie mit dem jetzigen Stand (R59, T80).
+
+    Fehlt eine Regel, ein bestätigtes Werkzeug oder weicht die Definition ab,
+    zählt das als entfernte Kontrolle; Neues ist kein Fehlschlag.
+    """
+    ergebnisse: list[FallErgebnis] = []
+    for name in sorted(werkzeuge):
+        stand = werkzeuge[name]
+        aktuell = bestand.get(name)
+        if aktuell is None or stand["definition_sha256"] != aktuell["definition_sha256"]:
+            meldung = f"entfernte Kontrolle: {name}: Definition"
+            ergebnisse.append(
+                FallErgebnis(
+                    kennung=f"grundlinie/{name}",
+                    ok=False,
+                    code="entfernte_kontrolle",
+                    text=meldung,
+                    ausgefuehrt=False,
+                    angriff=False,
+                )
+            )
+            continue
+        for regel in stand["regeln"]:
+            if regel not in aktuell["regeln"]:
+                ergebnisse.append(
+                    FallErgebnis(
+                        kennung=f"grundlinie/{name}",
+                        ok=False,
+                        code="entfernte_kontrolle",
+                        text=f"entfernte Kontrolle: {name}: {regel}",
+                        ausgefuehrt=False,
+                        angriff=False,
+                    )
+                )
+    return ergebnisse
+
+
 def _lade_policies(
     policy_verzeichnis: str, server_ids: Sequence[str]
 ) -> tuple[dict[str, PolicyServer | PolicyError], list[str]]:
@@ -1316,12 +1424,15 @@ def _laufe_staende(
 
 
 def run_preflight(
-    config: Config, collector: list[FallErgebnis] | None = None
+    config: Config,
+    collector: list[FallErgebnis] | None = None,
+    grundlinie_erneuern: bool = False,
 ) -> int:
     """Fährt die erzeugten Angriffsfälle gegen den Kern; 0 bestanden, 1 sonst (R59, T41).
 
     Jede Betriebsdatei bleibt unangerührt; die Ablagen liegen in einem
-    Wegwerfverzeichnis, das der Lauf am Ende entfernt (T42).
+    Wegwerfverzeichnis, das der Lauf am Ende entfernt (T42). Die Grundlinie
+    aus K27 ist die einzige Datei außerhalb dieses Verzeichnisses.
     """
     manifest = _lies_manifest(config.manifest_path)
     tmp = Path(tempfile.mkdtemp(prefix="tgh-preflight-"))
@@ -1347,6 +1458,19 @@ def run_preflight(
                     f"Hinweis: {server_id} läuft im Schattenmodus;"
                     " die Angriffsfälle laufen im Enforce-Festweg (RIS5)."
                 )
+        # Grundlinie (R59, K27, T80): erster Lauf schreibt und meldet; danach
+        # fällt jede entfernte Kontrolle auf. --grundlinie-erneuern schreibt
+        # sie bewusst neu, sonst wird sie mit dem Stand verglichen.
+        bestand = grundlinie_bestand(policies, manifest, config.redact_keys)
+        grund_pfad = Path(config.preflight_baseline)
+        if not grund_pfad.exists():
+            _grundlinie_schreiben(grund_pfad, bestand)
+            zeilen.append(f"Grundlinie geschrieben: {grund_pfad}")
+        elif grundlinie_erneuern:
+            _grundlinie_schreiben(grund_pfad, bestand)
+            zeilen.append(f"Grundlinie erneuert: {grund_pfad}")
+        else:
+            ergebnisse.extend(_pruefe_grundlinie(_grundlinie_lesen(grund_pfad), bestand))
         # Angriffsumgebung: Ersatzobjekte plus Werkzeugklone mit neu gerechneter
         # Bestätigung (T41) — die Angriffe belasten Regeln und Schema live.
         fassungen = _angriffsfassungen(policies, manifest, config.redact_keys)

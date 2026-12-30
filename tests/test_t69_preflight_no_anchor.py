@@ -31,6 +31,7 @@ def ohne_anker(tmp_path, monkeypatch):
         ("TGH_SERVERS_FILE", config.servers_file),
         ("TGH_AUDIT_PATH", config.audit_path),
         ("TGH_APPROVAL_TOKENS_FILE", config.approval_tokens_file),
+        ("TGH_PREFLIGHT_BASELINE", str(tmp_path / "preflight_baseline.json")),
     ):
         monkeypatch.setenv(schluessel, wert)
     return config

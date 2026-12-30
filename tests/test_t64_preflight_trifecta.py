@@ -23,6 +23,7 @@ def preflight_umgebung(tmp_path, monkeypatch):
     monkeypatch.setenv("TGH_AUDIT_PATH", config.audit_path)
     monkeypatch.setenv("TGH_ANCHOR_PATH", "")
     monkeypatch.setenv("TGH_ANCHOR_URL", "")
+    monkeypatch.setenv("TGH_PREFLIGHT_BASELINE", str(tmp_path / "preflight_baseline.json"))
     return daten
 
 
