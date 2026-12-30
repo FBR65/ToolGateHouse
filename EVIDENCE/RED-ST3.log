@@ -1,0 +1,1585 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                  [100%]
+=================================== FAILURES ===================================
+________________ test_t1_same_definition_same_hash_via_discover ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t1_same_definition_same_h0')
+
+    def test_t1_same_definition_same_hash_via_discover(tmp_path: Path):
+        tool = support_discover.simple_tool("t1", annotations=ANNOTATIONS)
+>       manifest = _discover_once(tmp_path, tool)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t1_definition_hash.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t1_definition_hash.py:26: in _discover_once
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t1_same_definition_same_h0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae48a70e0>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+___________________ test_t1_changed_description_changes_hash ___________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t1_changed_description_ch0')
+
+    def test_t1_changed_description_changes_hash(tmp_path: Path):
+>       first = _discover_once(tmp_path, support_discover.simple_tool("t1"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t1_definition_hash.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t1_definition_hash.py:26: in _discover_once
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t1_changed_description_ch0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae486b250>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+___________________ test_t1_direct_formula_matches_reference ___________________
+
+    def test_t1_direct_formula_matches_reference():
+        """Die Formel selbst gegen die unabhängige Referenz (R2)."""
+        expected = ref_definition_sha256("srv1", "t1", "Probes", SCHEMA, ANNOTATIONS)
+>       assert tgh_discover.definition_sha256("srv1", "t1", "Probes", SCHEMA, ANNOTATIONS) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t1_definition_hash.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+server = 'srv1', name = 't1', description = 'Probes'
+input_schema = {'type': 'object', 'properties': {'path': {'type': 'string'}}}
+annotations = {'read_only_hint': True}
+
+    def definition_sha256(
+        server: str,
+        name: str,
+        description: str,
+        input_schema: Any,
+        annotations: Any,
+    ) -> str:
+        """definition_sha256 nach R2."""
+>       raise NotImplementedError("discover: die Formel nach R2 folgt im GREEN.")
+E       NotImplementedError: discover: die Formel nach R2 folgt im GREEN.
+
+src/toolgatehouse/discover.py:27: NotImplementedError
+________________ test_t1_any_field_change_changes_hash[server] _________________
+
+field = 'server'
+
+    @pytest.mark.parametrize("field", ["server", "name", "description", "schema", "annotations"])
+    def test_t1_any_field_change_changes_hash(field: str):
+        """Jede Feldänderung ergibt einen anderen Hash (R2, zweiter Satz)."""
+        variants = {
+            "server": ("srv2", "t1", "Probes", SCHEMA, ANNOTATIONS),
+            "name": ("srv1", "t2", "Probes", SCHEMA, ANNOTATIONS),
+            "description": ("srv1", "t1", "anders", SCHEMA, ANNOTATIONS),
+            "schema": ("srv1", "t1", "Probes", {"type": "object", "properties": {}}, ANNOTATIONS),
+            "annotations": ("srv1", "t1", "Probes", SCHEMA, {}),
+        }
+>       original = tgh_discover.definition_sha256("srv1", "t1", "Probes", SCHEMA, ANNOTATIONS)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t1_definition_hash.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+server = 'srv1', name = 't1', description = 'Probes'
+input_schema = {'type': 'object', 'properties': {'path': {'type': 'string'}}}
+annotations = {'read_only_hint': True}
+
+    def definition_sha256(
+        server: str,
+        name: str,
+        description: str,
+        input_schema: Any,
+        annotations: Any,
+    ) -> str:
+        """definition_sha256 nach R2."""
+>       raise NotImplementedError("discover: die Formel nach R2 folgt im GREEN.")
+E       NotImplementedError: discover: die Formel nach R2 folgt im GREEN.
+
+src/toolgatehouse/discover.py:27: NotImplementedError
+_________________ test_t1_any_field_change_changes_hash[name] __________________
+
+field = 'name'
+
+    @pytest.mark.parametrize("field", ["server", "name", "description", "schema", "annotations"])
+    def test_t1_any_field_change_changes_hash(field: str):
+        """Jede Feldänderung ergibt einen anderen Hash (R2, zweiter Satz)."""
+        variants = {
+            "server": ("srv2", "t1", "Probes", SCHEMA, ANNOTATIONS),
+            "name": ("srv1", "t2", "Probes", SCHEMA, ANNOTATIONS),
+            "description": ("srv1", "t1", "anders", SCHEMA, ANNOTATIONS),
+            "schema": ("srv1", "t1", "Probes", {"type": "object", "properties": {}}, ANNOTATIONS),
+            "annotations": ("srv1", "t1", "Probes", SCHEMA, {}),
+        }
+>       original = tgh_discover.definition_sha256("srv1", "t1", "Probes", SCHEMA, ANNOTATIONS)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t1_definition_hash.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+server = 'srv1', name = 't1', description = 'Probes'
+input_schema = {'type': 'object', 'properties': {'path': {'type': 'string'}}}
+annotations = {'read_only_hint': True}
+
+    def definition_sha256(
+        server: str,
+        name: str,
+        description: str,
+        input_schema: Any,
+        annotations: Any,
+    ) -> str:
+        """definition_sha256 nach R2."""
+>       raise NotImplementedError("discover: die Formel nach R2 folgt im GREEN.")
+E       NotImplementedError: discover: die Formel nach R2 folgt im GREEN.
+
+src/toolgatehouse/discover.py:27: NotImplementedError
+______________ test_t1_any_field_change_changes_hash[description] ______________
+
+field = 'description'
+
+    @pytest.mark.parametrize("field", ["server", "name", "description", "schema", "annotations"])
+    def test_t1_any_field_change_changes_hash(field: str):
+        """Jede Feldänderung ergibt einen anderen Hash (R2, zweiter Satz)."""
+        variants = {
+            "server": ("srv2", "t1", "Probes", SCHEMA, ANNOTATIONS),
+            "name": ("srv1", "t2", "Probes", SCHEMA, ANNOTATIONS),
+            "description": ("srv1", "t1", "anders", SCHEMA, ANNOTATIONS),
+            "schema": ("srv1", "t1", "Probes", {"type": "object", "properties": {}}, ANNOTATIONS),
+            "annotations": ("srv1", "t1", "Probes", SCHEMA, {}),
+        }
+>       original = tgh_discover.definition_sha256("srv1", "t1", "Probes", SCHEMA, ANNOTATIONS)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t1_definition_hash.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+server = 'srv1', name = 't1', description = 'Probes'
+input_schema = {'type': 'object', 'properties': {'path': {'type': 'string'}}}
+annotations = {'read_only_hint': True}
+
+    def definition_sha256(
+        server: str,
+        name: str,
+        description: str,
+        input_schema: Any,
+        annotations: Any,
+    ) -> str:
+        """definition_sha256 nach R2."""
+>       raise NotImplementedError("discover: die Formel nach R2 folgt im GREEN.")
+E       NotImplementedError: discover: die Formel nach R2 folgt im GREEN.
+
+src/toolgatehouse/discover.py:27: NotImplementedError
+________________ test_t1_any_field_change_changes_hash[schema] _________________
+
+field = 'schema'
+
+    @pytest.mark.parametrize("field", ["server", "name", "description", "schema", "annotations"])
+    def test_t1_any_field_change_changes_hash(field: str):
+        """Jede Feldänderung ergibt einen anderen Hash (R2, zweiter Satz)."""
+        variants = {
+            "server": ("srv2", "t1", "Probes", SCHEMA, ANNOTATIONS),
+            "name": ("srv1", "t2", "Probes", SCHEMA, ANNOTATIONS),
+            "description": ("srv1", "t1", "anders", SCHEMA, ANNOTATIONS),
+            "schema": ("srv1", "t1", "Probes", {"type": "object", "properties": {}}, ANNOTATIONS),
+            "annotations": ("srv1", "t1", "Probes", SCHEMA, {}),
+        }
+>       original = tgh_discover.definition_sha256("srv1", "t1", "Probes", SCHEMA, ANNOTATIONS)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t1_definition_hash.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+server = 'srv1', name = 't1', description = 'Probes'
+input_schema = {'type': 'object', 'properties': {'path': {'type': 'string'}}}
+annotations = {'read_only_hint': True}
+
+    def definition_sha256(
+        server: str,
+        name: str,
+        description: str,
+        input_schema: Any,
+        annotations: Any,
+    ) -> str:
+        """definition_sha256 nach R2."""
+>       raise NotImplementedError("discover: die Formel nach R2 folgt im GREEN.")
+E       NotImplementedError: discover: die Formel nach R2 folgt im GREEN.
+
+src/toolgatehouse/discover.py:27: NotImplementedError
+______________ test_t1_any_field_change_changes_hash[annotations] ______________
+
+field = 'annotations'
+
+    @pytest.mark.parametrize("field", ["server", "name", "description", "schema", "annotations"])
+    def test_t1_any_field_change_changes_hash(field: str):
+        """Jede Feldänderung ergibt einen anderen Hash (R2, zweiter Satz)."""
+        variants = {
+            "server": ("srv2", "t1", "Probes", SCHEMA, ANNOTATIONS),
+            "name": ("srv1", "t2", "Probes", SCHEMA, ANNOTATIONS),
+            "description": ("srv1", "t1", "anders", SCHEMA, ANNOTATIONS),
+            "schema": ("srv1", "t1", "Probes", {"type": "object", "properties": {}}, ANNOTATIONS),
+            "annotations": ("srv1", "t1", "Probes", SCHEMA, {}),
+        }
+>       original = tgh_discover.definition_sha256("srv1", "t1", "Probes", SCHEMA, ANNOTATIONS)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t1_definition_hash.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+server = 'srv1', name = 't1', description = 'Probes'
+input_schema = {'type': 'object', 'properties': {'path': {'type': 'string'}}}
+annotations = {'read_only_hint': True}
+
+    def definition_sha256(
+        server: str,
+        name: str,
+        description: str,
+        input_schema: Any,
+        annotations: Any,
+    ) -> str:
+        """definition_sha256 nach R2."""
+>       raise NotImplementedError("discover: die Formel nach R2 folgt im GREEN.")
+E       NotImplementedError: discover: die Formel nach R2 folgt im GREEN.
+
+src/toolgatehouse/discover.py:27: NotImplementedError
+_________________ test_t2_discovery_writes_manifest_and_draft __________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t2_discovery_writes_manif0')
+
+    def test_t2_discovery_writes_manifest_and_draft(tmp_path: Path):
+>       config, _result = _run_discovery(tmp_path, [support_discover.simple_tool("t1")])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t2_t3_discovery_run.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t2_t3_discovery_run.py:24: in _run_discovery
+    result = tgh_discover.run_discovery(config, listener=listener.listen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t2_discovery_writes_manif0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae486b110>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_____________ test_t2_second_run_leaves_confirmed_policy_unchanged _____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t2_second_run_leaves_conf0')
+
+    def test_t2_second_run_leaves_confirmed_policy_unchanged(tmp_path: Path):
+>       config, _result = _run_discovery(tmp_path, [support_discover.simple_tool("t1")])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t2_t3_discovery_run.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t2_t3_discovery_run.py:24: in _run_discovery
+    result = tgh_discover.run_discovery(config, listener=listener.listen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t2_second_run_leaves_conf0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae48bf360>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_____________ test_t2_new_tool_on_existing_policy_appears_in_draft _____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t2_new_tool_on_existing_p0')
+
+    def test_t2_new_tool_on_existing_policy_appears_in_draft(tmp_path: Path):
+>       config, _result = _run_discovery(tmp_path, [support_discover.simple_tool("t1")])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t2_t3_discovery_run.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t2_t3_discovery_run.py:24: in _run_discovery
+    result = tgh_discover.run_discovery(config, listener=listener.listen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t2_new_tool_on_existing_p0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae48be9e0>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+____________ test_t3_draft_carries_exact_values_and_no_schema_copy _____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t3_draft_carries_exact_va0')
+
+    def test_t3_draft_carries_exact_values_and_no_schema_copy(tmp_path: Path):
+>       config, _result = _run_discovery(
+            tmp_path,
+            [
+                support_discover.simple_tool(
+                    "t1", annotations={"read_only_hint": True}
+                )
+            ],
+        )
+
+tests/test_t2_t3_discovery_run.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t2_t3_discovery_run.py:24: in _run_discovery
+    result = tgh_discover.run_discovery(config, listener=listener.listen)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t3_draft_carries_exact_va0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae47fd130>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+____________________ test_t2_manifest_tool_order_is_stable _____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t2_manifest_tool_order_is0')
+
+    def test_t2_manifest_tool_order_is_stable(tmp_path: Path):
+        """Werkzeuge stehen sortiert im Manifest: wiederholte Läufe sind diff-stabil."""
+        tools = [support_discover.simple_tool(name) for name in ("b-tool", "a-tool", "c-tool")]
+        config = support.read_config(tmp_path)
+        support_discover.servers_file(config.servers_file, [support_discover.stdio_entry("srv1")])
+        listener = support_discover.RecordingListener({"srv1": tools[::-1]})
+>       tgh_discover.run_discovery(config, listener=listener.listen)
+
+tests/test_t2_t3_discovery_run.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t2_manifest_tool_order_is0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae4615150>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_____________ test_cli_discover_prints_summary_and_needs_no_anchor _____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_cli_discover_prints_summa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a8ae48bfce0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae48a6f90>
+
+    def test_cli_discover_prints_summary_and_needs_no_anchor(tmp_path, monkeypatch, capsys):
+        """Der CLI-Weg: discover schreibt Manifest und Entwurf, Ausgabe deutsch."""
+        from toolgatehouse import cli as tgh_cli
+    
+        config = support.read_config(tmp_path)
+        monkeypatch.setenv("TGH_SERVERS_FILE", str(config.servers_file))
+        monkeypatch.setenv("TGH_MANIFEST_PATH", str(config.manifest_path))
+        monkeypatch.setenv("TGH_POLICY_DIR", str(config.policy_dir))
+        monkeypatch.setenv("TGH_ANCHOR_PATH", "")  # kein Ankerziel nötig (R47)
+        monkeypatch.setenv("TGH_ANCHOR_URL", "")
+        support_discover.servers_file(config.servers_file, [support_discover.stdio_entry("srv1")])
+        fake = support_discover.RecordingListener({"srv1": [support_discover.simple_tool("t1")]})
+    
+        import toolgatehouse.discover as _dis
+    
+>       original = _dis.mcp_listener
+                   ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'toolgatehouse.discover' has no attribute 'mcp_listener'
+
+tests/test_t2_t3_discovery_run.py:157: AttributeError
+_________________ test_t67_discovery_calls_only_listed_servers _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t67_discovery_calls_only_0')
+
+    def test_t67_discovery_calls_only_listed_servers(tmp_path: Path):
+        config = support.read_config(tmp_path)
+        support_discover.servers_file(config.servers_file, [support_discover.stdio_entry("srv1")])
+        listener = support_discover.RecordingListener(
+            {"srv1": [support_discover.simple_tool("t1")], "ghost": [support_discover.simple_tool("g1")]}
+        )
+>       tgh_discover.run_discovery(config, listener=listener.listen)
+
+tests/test_t67_only_listed_servers.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t67_discovery_calls_only_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae47e7250>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+___________________ test_t67_discovery_writes_no_audit_line ____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t67_discovery_writes_no_a0')
+
+    def test_t67_discovery_writes_no_audit_line(tmp_path: Path):
+        """Erkennung schreibt nichts ins Protokoll (R43: Schreiber ist der Kern)."""
+        config = support.read_config(tmp_path)
+        support_discover.servers_file(config.servers_file, [support_discover.stdio_entry("srv1")])
+        listener = support_discover.RecordingListener({"srv1": [support_discover.simple_tool("t1")]})
+>       tgh_discover.run_discovery(config, listener=listener.listen)
+
+tests/test_t67_only_listed_servers.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t67_discovery_writes_no_a0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae47e4150>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+______________ test_t67_discovery_runs_without_any_anchor_target _______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t67_discovery_runs_withou0')
+
+    def test_t67_discovery_runs_without_any_anchor_target(tmp_path: Path):
+        """Ohne gesetztes Ankerziel läut die Erkennung (R47, CLI-Liste)."""
+        config = support.read_config(tmp_path, anchor_path="", anchor_url="")
+        support_discover.servers_file(config.servers_file, [support_discover.stdio_entry("srv1")])
+        listener = support_discover.RecordingListener({"srv1": [support_discover.simple_tool("t1")]})
+>       result = tgh_discover.run_discovery(config, listener=listener.listen)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t67_only_listed_servers.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t67_discovery_runs_withou0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae47f6e40>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+____________________ test_t7_invalid_server_id_rejected[..] ____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_invalid_server_id_reje0')
+server_id = '..'
+
+    @pytest.mark.parametrize("server_id", [
+        "..",
+        "srv__1",
+        "SRV",
+        "a" * 33,
+        "",
+    ])
+    def test_t7_invalid_server_id_rejected(tmp_path: Path, server_id: str):
+        config = _entries_file(tmp_path, server_id)
+        with pytest.raises(ToolGateError) as excinfo:
+>           tgh_discover.load_server_entries(str(config.servers_file))
+
+tests/test_t7_server_ids.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+servers_file = '/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_invalid_server_id_reje0/servers.yaml'
+
+    def load_server_entries(servers_file: str) -> list[Any]:
+        """Liest die Serverliste mit Prüfungen nach R1 und R5."""
+>       raise NotImplementedError("discover: die Serverliste folgt im GREEN.")
+E       NotImplementedError: discover: die Serverliste folgt im GREEN.
+
+src/toolgatehouse/discover.py:32: NotImplementedError
+__________________ test_t7_invalid_server_id_rejected[srv__1] __________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_invalid_server_id_reje1')
+server_id = 'srv__1'
+
+    @pytest.mark.parametrize("server_id", [
+        "..",
+        "srv__1",
+        "SRV",
+        "a" * 33,
+        "",
+    ])
+    def test_t7_invalid_server_id_rejected(tmp_path: Path, server_id: str):
+        config = _entries_file(tmp_path, server_id)
+        with pytest.raises(ToolGateError) as excinfo:
+>           tgh_discover.load_server_entries(str(config.servers_file))
+
+tests/test_t7_server_ids.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+servers_file = '/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_invalid_server_id_reje1/servers.yaml'
+
+    def load_server_entries(servers_file: str) -> list[Any]:
+        """Liest die Serverliste mit Prüfungen nach R1 und R5."""
+>       raise NotImplementedError("discover: die Serverliste folgt im GREEN.")
+E       NotImplementedError: discover: die Serverliste folgt im GREEN.
+
+src/toolgatehouse/discover.py:32: NotImplementedError
+___________________ test_t7_invalid_server_id_rejected[SRV] ____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_invalid_server_id_reje2')
+server_id = 'SRV'
+
+    @pytest.mark.parametrize("server_id", [
+        "..",
+        "srv__1",
+        "SRV",
+        "a" * 33,
+        "",
+    ])
+    def test_t7_invalid_server_id_rejected(tmp_path: Path, server_id: str):
+        config = _entries_file(tmp_path, server_id)
+        with pytest.raises(ToolGateError) as excinfo:
+>           tgh_discover.load_server_entries(str(config.servers_file))
+
+tests/test_t7_server_ids.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+servers_file = '/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_invalid_server_id_reje2/servers.yaml'
+
+    def load_server_entries(servers_file: str) -> list[Any]:
+        """Liest die Serverliste mit Prüfungen nach R1 und R5."""
+>       raise NotImplementedError("discover: die Serverliste folgt im GREEN.")
+E       NotImplementedError: discover: die Serverliste folgt im GREEN.
+
+src/toolgatehouse/discover.py:32: NotImplementedError
+____ test_t7_invalid_server_id_rejected[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] _____
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_invalid_server_id_reje3')
+server_id = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+
+    @pytest.mark.parametrize("server_id", [
+        "..",
+        "srv__1",
+        "SRV",
+        "a" * 33,
+        "",
+    ])
+    def test_t7_invalid_server_id_rejected(tmp_path: Path, server_id: str):
+        config = _entries_file(tmp_path, server_id)
+        with pytest.raises(ToolGateError) as excinfo:
+>           tgh_discover.load_server_entries(str(config.servers_file))
+
+tests/test_t7_server_ids.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+servers_file = '/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_invalid_server_id_reje3/servers.yaml'
+
+    def load_server_entries(servers_file: str) -> list[Any]:
+        """Liest die Serverliste mit Prüfungen nach R1 und R5."""
+>       raise NotImplementedError("discover: die Serverliste folgt im GREEN.")
+E       NotImplementedError: discover: die Serverliste folgt im GREEN.
+
+src/toolgatehouse/discover.py:32: NotImplementedError
+_____________________ test_t7_invalid_server_id_rejected[] _____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_invalid_server_id_reje4')
+server_id = ''
+
+    @pytest.mark.parametrize("server_id", [
+        "..",
+        "srv__1",
+        "SRV",
+        "a" * 33,
+        "",
+    ])
+    def test_t7_invalid_server_id_rejected(tmp_path: Path, server_id: str):
+        config = _entries_file(tmp_path, server_id)
+        with pytest.raises(ToolGateError) as excinfo:
+>           tgh_discover.load_server_entries(str(config.servers_file))
+
+tests/test_t7_server_ids.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+servers_file = '/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_invalid_server_id_reje4/servers.yaml'
+
+    def load_server_entries(servers_file: str) -> list[Any]:
+        """Liest die Serverliste mit Prüfungen nach R1 und R5."""
+>       raise NotImplementedError("discover: die Serverliste folgt im GREEN.")
+E       NotImplementedError: discover: die Serverliste folgt im GREEN.
+
+src/toolgatehouse/discover.py:32: NotImplementedError
+_________________ test_t7_discovery_run_refuses_invalid_id[..] _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_discovery_run_refuses_0')
+server_id = '..'
+
+    @pytest.mark.parametrize("server_id", [
+        "..",
+        "srv__1",
+        "SRV",
+        "a" * 33,
+    ])
+    def test_t7_discovery_run_refuses_invalid_id(tmp_path: Path, server_id: str):
+        """Der Gesamtlauf beendet sich mit demselben Fehler (Exitcode 2 über die CLI)."""
+        config = _entries_file(tmp_path, server_id)
+        with pytest.raises(ToolGateError):
+>           tgh_discover.run_discovery(
+                config, listener=support_discover.RecordingListener().listen
+            )
+
+tests/test_t7_server_ids.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_discovery_run_refuses_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae47f6a80>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_______________ test_t7_discovery_run_refuses_invalid_id[srv__1] _______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_discovery_run_refuses_1')
+server_id = 'srv__1'
+
+    @pytest.mark.parametrize("server_id", [
+        "..",
+        "srv__1",
+        "SRV",
+        "a" * 33,
+    ])
+    def test_t7_discovery_run_refuses_invalid_id(tmp_path: Path, server_id: str):
+        """Der Gesamtlauf beendet sich mit demselben Fehler (Exitcode 2 über die CLI)."""
+        config = _entries_file(tmp_path, server_id)
+        with pytest.raises(ToolGateError):
+>           tgh_discover.run_discovery(
+                config, listener=support_discover.RecordingListener().listen
+            )
+
+tests/test_t7_server_ids.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_discovery_run_refuses_1/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae47b5c50>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+________________ test_t7_discovery_run_refuses_invalid_id[SRV] _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_discovery_run_refuses_2')
+server_id = 'SRV'
+
+    @pytest.mark.parametrize("server_id", [
+        "..",
+        "srv__1",
+        "SRV",
+        "a" * 33,
+    ])
+    def test_t7_discovery_run_refuses_invalid_id(tmp_path: Path, server_id: str):
+        """Der Gesamtlauf beendet sich mit demselben Fehler (Exitcode 2 über die CLI)."""
+        config = _entries_file(tmp_path, server_id)
+        with pytest.raises(ToolGateError):
+>           tgh_discover.run_discovery(
+                config, listener=support_discover.RecordingListener().listen
+            )
+
+tests/test_t7_server_ids.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_discovery_run_refuses_2/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae47b5710>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_ test_t7_discovery_run_refuses_invalid_id[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] __
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_discovery_run_refuses_3')
+server_id = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+
+    @pytest.mark.parametrize("server_id", [
+        "..",
+        "srv__1",
+        "SRV",
+        "a" * 33,
+    ])
+    def test_t7_discovery_run_refuses_invalid_id(tmp_path: Path, server_id: str):
+        """Der Gesamtlauf beendet sich mit demselben Fehler (Exitcode 2 über die CLI)."""
+        config = _entries_file(tmp_path, server_id)
+        with pytest.raises(ToolGateError):
+>           tgh_discover.run_discovery(
+                config, listener=support_discover.RecordingListener().listen
+            )
+
+tests/test_t7_server_ids.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_discovery_run_refuses_3/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae47aad00>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+________________________ test_t7_duplicate_id_rejected _________________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_duplicate_id_rejected0')
+
+    def test_t7_duplicate_id_rejected(tmp_path: Path):
+        config = _entries_file(tmp_path, "srv1")
+        import yaml
+    
+        document = {
+            "servers": [
+                {"id": "srv1", "transport": "stdio", "command": "/bin/true", "args": []},
+                {"id": "srv1", "transport": "http", "url": "http://127.0.0.1:1/mcp"},
+            ]
+        }
+>       config.servers_file.write_text(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            yaml.safe_dump(document, sort_keys=False), encoding="utf-8"
+        )
+E       AttributeError: 'str' object has no attribute 'write_text'
+
+tests/test_t7_server_ids.py:64: AttributeError
+___________________ test_t7_cli_discover_exits_two_on_bad_id ___________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_cli_discover_exits_two0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a8ae48befd0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae486b750>
+
+    def test_t7_cli_discover_exits_two_on_bad_id(tmp_path: Path, monkeypatch, capsys):
+        """Echter Unterprozessaufweg über cli.main: Exitcode 2, Meldung auf stderr."""
+        config = _entries_file(tmp_path, "srv__Bad")
+        monkeypatch.setenv("TGH_SERVERS_FILE", str(config.servers_file))
+        from toolgatehouse import cli as tgh_cli
+    
+>       code = tgh_cli.main(["discover"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t7_server_ids.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/toolgatehouse/cli.py:41: in main
+    return _discover(parser, config, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parser = ArgumentParser(prog='toolgatehouse', usage=None, description='Least-Privilege-Gateway für Werkzeuge von KI-Agenten.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+config = Config(db_path='./toolgatehouse.db', policy_dir='./policies', manifest_path='./manifest.json', servers_file='/home/spe...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+args = Namespace(command='discover', handler=<function _discover at 0x7a8ae4ed4f60>)
+
+    def _discover(parser: argparse.ArgumentParser, config: Config, args: argparse.Namespace) -> int:
+        """R56: Werkzeuge erkennen und Manifest samt Entwürfe schreiben."""
+>       raise NotImplementedError("cli discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: cli discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/cli.py:210: NotImplementedError
+__________________________ test_t7_valid_ids_accepted __________________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_valid_ids_accepted0')
+
+    def test_t7_valid_ids_accepted(tmp_path: Path):
+        """Gültige Kennungen — auch mit Bindestrichen bis 32 Zeichen — gehen durch."""
+        server_id = "srv-1" + "-x" * 12
+        config = _entries_file(tmp_path, server_id)
+>       entries = tgh_discover.load_server_entries(str(config.servers_file))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t7_server_ids.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+servers_file = '/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_valid_ids_accepted0/servers.yaml'
+
+    def load_server_entries(servers_file: str) -> list[Any]:
+        """Liest die Serverliste mit Prüfungen nach R1 und R5."""
+>       raise NotImplementedError("discover: die Serverliste folgt im GREEN.")
+E       NotImplementedError: discover: die Serverliste folgt im GREEN.
+
+src/toolgatehouse/discover.py:32: NotImplementedError
+_________________ test_t7_missing_servers_file_names_the_path __________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_missing_servers_file_n0')
+
+    def test_t7_missing_servers_file_names_the_path(tmp_path: Path):
+        config = support.read_config(tmp_path)
+        with pytest.raises(FileNotFoundError):
+>           tgh_discover.load_server_entries(str(config.servers_file))
+
+tests/test_t7_server_ids.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+servers_file = '/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t7_missing_servers_file_n0/servers.yaml'
+
+    def load_server_entries(servers_file: str) -> list[Any]:
+        """Liest die Serverliste mit Prüfungen nach R1 und R5."""
+>       raise NotImplementedError("discover: die Serverliste folgt im GREEN.")
+E       NotImplementedError: discover: die Serverliste folgt im GREEN.
+
+src/toolgatehouse/discover.py:32: NotImplementedError
+___________________ test_t4_confirm_via_cli_sets_the_fields ____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t4_confirm_via_cli_sets_t0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a8ae47fe330>
+
+    def test_t4_confirm_via_cli_sets_the_fields(tmp_path: Path, monkeypatch):
+>       config, policy_path = _confirmed_setup(tmp_path)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t4_confirm_status_cli.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t4_confirm_status_cli.py:22: in _confirmed_setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t4_confirm_via_cli_sets_t0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae4bd2f90>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+__________________ test_t4_status_via_cli_reports_bestaetigt ___________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t4_status_via_cli_reports0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a8ae4615bf0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae4625090>
+
+    def test_t4_status_via_cli_reports_bestaetigt(tmp_path: Path, monkeypatch, capsys):
+>       config, _policy_path = _confirmed_setup(tmp_path)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t4_confirm_status_cli.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t4_confirm_status_cli.py:22: in _confirmed_setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t4_status_via_cli_reports0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae460c7d0>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+______________ test_t4_status_before_confirm_reports_unbestaetigt ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t4_status_before_confirm_0')
+
+    def test_t4_status_before_confirm_reports_unbestaetigt(tmp_path: Path):
+>       config, _policy_path = _confirmed_setup(tmp_path)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t4_confirm_status_cli.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t4_confirm_status_cli.py:22: in _confirmed_setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t4_status_before_confirm_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae46a87e0>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+____________ test_t5_rule_change_reports_veraltet_and_gateway_stale ____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t5_rule_change_reports_ve0')
+
+    def test_t5_rule_change_reports_veraltet_and_gateway_stale(tmp_path: Path):
+>       config, policy_path = _discover_and_confirm(tmp_path)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t5_t62_stale.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t5_t62_stale.py:25: in _discover_and_confirm
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t5_rule_change_reports_ve0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae46a8f70>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+________ test_t62_changed_definition_reports_veraltet_and_gateway_stale ________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t62_changed_definition_re0')
+
+    def test_t62_changed_definition_reports_veraltet_and_gateway_stale(tmp_path: Path):
+>       config, policy_path = _discover_and_confirm(tmp_path)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t5_t62_stale.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t5_t62_stale.py:25: in _discover_and_confirm
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t62_changed_definition_re0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae465b570>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+____________ test_t5_unchanged_stays_bestaetigt_after_repeated_run _____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t5_unchanged_stays_bestae0')
+
+    def test_t5_unchanged_stays_bestaetigt_after_repeated_run(tmp_path: Path):
+>       config, _policy_path = _discover_and_confirm(tmp_path)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t5_t62_stale.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t5_t62_stale.py:25: in _discover_and_confirm
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t5_unchanged_stays_bestae0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae465b390>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+__ test_t8_confirm_refuses_with_exit_two[pflicht-name-enforce-tools0-t1-name] __
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e0')
+label = 'pflicht-name', mode = 'enforce'
+tools = [{'scope': 'srv1:t1', 'tags': ['external'], 'approval': False, 'cost': 2, ...}]
+tool_name = 't1', fragment = 'name'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae46723f0>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae467b650>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_ test_t8_confirm_refuses_with_exit_two[pflicht-scope-enforce-tools1-t1-scope] _
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e1')
+label = 'pflicht-scope', mode = 'enforce'
+tools = [{'name': 't1', 'tags': ['external'], 'approval': False, 'cost': 2, ...}]
+tool_name = 't1', fragment = 'scope'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae4671ba0>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e1/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae46f9c50>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+__ test_t8_confirm_refuses_with_exit_two[pflicht-tags-enforce-tools2-t1-tags] __
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e2')
+label = 'pflicht-tags', mode = 'enforce'
+tools = [{'name': 't1', 'scope': 'srv1:t1', 'approval': False, 'cost': 2, ...}]
+tool_name = 't1', fragment = 'tags'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae489b1d0>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e2/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae46f97d0>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+__ test_t8_confirm_refuses_with_exit_two[pflicht-cost-enforce-tools3-t1-cost] __
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e3')
+label = 'pflicht-cost', mode = 'enforce'
+tools = [{'name': 't1', 'scope': 'srv1:t1', 'tags': ['external'], 'approval': False, ...}]
+tool_name = 't1', fragment = 'cost'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae4614e20>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e3/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae46b12b0>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_ test_t8_confirm_refuses_with_exit_two[pflicht-rules-enforce-tools4-t1-rules] _
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e4')
+label = 'pflicht-rules', mode = 'enforce'
+tools = [{'name': 't1', 'scope': 'srv1:t1', 'tags': ['external'], 'approval': False, ...}]
+tool_name = 't1', fragment = 'rules'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae4615e10>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e4/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae46b2580>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_ test_t8_confirm_refuses_with_exit_two[fremdes-feld-enforce-tools5-t1-nicht im Schema] _
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e5')
+label = 'fremdes-feld', mode = 'enforce'
+tools = [{'name': 't1', 'scope': 'srv1:t1', 'tags': ['external'], 'approval': False, ...}]
+tool_name = 't1', fragment = 'nicht im Schema'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae4629350>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e5/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae468b8f0>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_ test_t8_confirm_refuses_with_exit_two[token-feld-enforce-tools6-t1-redigiert] _
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e6')
+label = 'token-feld', mode = 'enforce'
+tools = [{'name': 't1', 'scope': 'srv1:t1', 'tags': ['external'], 'approval': False, ...}]
+tool_name = 't1', fragment = 'redigiert'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae47e4c50>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e6/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae468b410>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_ test_t8_confirm_refuses_with_exit_two[unbekanntes-kind-enforce-tools7-t1-Regelart] _
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e7')
+label = 'unbekanntes-kind', mode = 'enforce'
+tools = [{'name': 't1', 'scope': 'srv1:t1', 'tags': ['external'], 'approval': False, ...}]
+tool_name = 't1', fragment = 'Regelart'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae47f5c70>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e7/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae468ad50>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_ test_t8_confirm_refuses_with_exit_two[falscher-wertetyp-enforce-tools8-t1-host_allow] _
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e8')
+label = 'falscher-wertetyp', mode = 'enforce'
+tools = [{'name': 't1', 'scope': 'srv1:t1', 'tags': ['external'], 'approval': False, ...}]
+tool_name = 't1', fragment = 'host_allow'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae47f6a80>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e8/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae46c02f0>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_ test_t8_confirm_refuses_with_exit_two[tag-ausserhalb-enforce-tools9-t1-tags] _
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e9')
+label = 'tag-ausserhalb', mode = 'enforce'
+tools = [{'name': 't1', 'scope': 'srv1:t1', 'tags': ['geheim'], 'approval': False, ...}]
+tool_name = 't1', fragment = 'tags'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae47b5710>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e9/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae46c0770>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_ test_t8_confirm_refuses_with_exit_two[approval-kein-wahrheitswert-enforce-tools10-t1-Wahrheitswert] _
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e10')
+label = 'approval-kein-wahrheitswert', mode = 'enforce'
+tools = [{'name': 't1', 'scope': 'srv1:t1', 'tags': ['external'], 'approval': 'ja', ...}]
+tool_name = 't1', fragment = 'Wahrheitswert'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae47b5fd0>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e10/sessio...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae468b110>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_ test_t8_confirm_refuses_with_exit_two[cost-negativ-enforce-tools11-t1-cost] __
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e11')
+label = 'cost-negativ', mode = 'enforce'
+tools = [{'name': 't1', 'scope': 'srv1:t1', 'tags': ['external'], 'approval': False, ...}]
+tool_name = 't1', fragment = 'cost'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae464ad00>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e11/sessio...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae46c0170>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+__ test_t8_confirm_refuses_with_exit_two[mode-unbekannt-ja-tools12-t1-Modus] ___
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e12')
+label = 'mode-unbekannt', mode = 'ja'
+tools = [{'name': 't1', 'scope': 'srv1:t1', 'tags': ['external'], 'approval': False, ...}]
+tool_name = 't1', fragment = 'Modus'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae4bd2990>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e12/sessio...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae46c0f50>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_ test_t8_confirm_refuses_with_exit_two[write-mit-kosten-null-enforce-tools13-t1-Kosten] _
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e13')
+label = 'write-mit-kosten-null', mode = 'enforce'
+tools = [{'name': 't1', 'scope': 'srv1:t1', 'tags': ['write'], 'approval': False, ...}]
+tool_name = 't1', fragment = 'Kosten'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae460c7d0>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e13/sessio...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae46c1490>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_ test_t8_confirm_refuses_with_exit_two[kein-manifest-eintrag-enforce-tools14-t-ohne-liste-Manifest] _
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e14')
+label = 'kein-manifest-eintrag', mode = 'enforce'
+tools = [{'name': 't1', 'scope': 'srv1:t1', 'tags': ['external'], 'approval': False, ...}]
+tool_name = 't-ohne-liste', fragment = 'Manifest'
+capsys = <_pytest.capture.CaptureFixture object at 0x7a8ae46a9c80>
+
+    @pytest.mark.parametrize("label,mode,tools,tool_name,fragment", _REFUSALS)
+    def test_t8_confirm_refuses_with_exit_two(tmp_path, label, mode, tools, tool_name, fragment, capsys):
+>       _setup(tmp_path, mode, tools)
+
+tests/test_t8_confirm_refusals_cli.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_confirm_refuses_with_e14/sessio...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae46c1610>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+________________ test_t8_valid_rule_on_schema_field_is_accepted ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_valid_rule_on_schema_f0')
+
+    def test_t8_valid_rule_on_schema_field_is_accepted(tmp_path):
+        """Eine gültige Regel auf einem Schemafeld wird bestätigt (Königsweg)."""
+>       _setup(
+            tmp_path,
+            "enforce",
+            [{**GOOD, "rules": {"path": {"kind": "path_within", "value": "/data/workspace"}}}],
+        )
+
+tests/test_t8_confirm_refusals_cli.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t8_confirm_refusals_cli.py:32: in _setup
+    tgh_discover.run_discovery(config, listener=listener.listen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-232/test_t8_valid_rule_on_schema_f0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+listener = <bound method RecordingListener.listen of <support_discover.RecordingListener object at 0x7a8ae468b410>>
+
+    def run_discovery(config: Any, listener: Any = None) -> Any:
+        """Gesamtlauf: Manifest und Entwürfe schreiben (R1 bis R5)."""
+>       raise NotImplementedError("discover: der Lauf folgt im GREEN.")
+E       NotImplementedError: discover: der Lauf folgt im GREEN.
+
+src/toolgatehouse/discover.py:42: NotImplementedError
+_______________ test_property_definition_hash_matches_reference ________________
+
+    @given(
+>       server=_small_text,
+                   ^^^
+        name=_small_text,
+        description=_small_text,
+        schema=_schema,
+        annotations=_annotations,
+    )
+
+tests/test_properties_discover.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_properties_discover.py:38: in test_property_definition_hash_matches_reference
+    assert tgh_discover.definition_sha256(server, name, description, schema, annotations) == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+server = '0', name = '0', description = '0'
+input_schema = {'type': 'object', 'properties': {}}, annotations = None
+
+    def definition_sha256(
+        server: str,
+        name: str,
+        description: str,
+        input_schema: Any,
+        annotations: Any,
+    ) -> str:
+        """definition_sha256 nach R2."""
+>       raise NotImplementedError("discover: die Formel nach R2 folgt im GREEN.")
+E       NotImplementedError: discover: die Formel nach R2 folgt im GREEN.
+E       Failing test case: test_property_definition_hash_matches_reference(
+E           server='0',
+E           name='0',
+E           description='0',
+E           schema={'type': 'object', 'properties': {}},
+E           annotations=None,
+E       )
+
+src/toolgatehouse/discover.py:27: NotImplementedError
+_____________ test_property_definition_hash_is_key_order_invariant _____________
+
+    @given(
+>       name=_small_text,
+                   ^^^
+        fields=st.dictionaries(_small_text, st.integers(min_value=0, max_value=9), max_size=5),
+        annotations=st.dictionaries(_small_text, st.integers(min_value=0, max_value=9), max_size=5),
+    )
+
+tests/test_properties_discover.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_properties_discover.py:53: in test_property_definition_hash_is_key_order_invariant
+    first = tgh_discover.definition_sha256("srv1", name, "Probes", schema_a, annotations)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+server = 'srv1', name = '0', description = 'Probes'
+input_schema = {'type': 'object', 'properties': {}, 'required': []}
+annotations = {}
+
+    def definition_sha256(
+        server: str,
+        name: str,
+        description: str,
+        input_schema: Any,
+        annotations: Any,
+    ) -> str:
+        """definition_sha256 nach R2."""
+>       raise NotImplementedError("discover: die Formel nach R2 folgt im GREEN.")
+E       NotImplementedError: discover: die Formel nach R2 folgt im GREEN.
+E       Failing test case: test_property_definition_hash_is_key_order_invariant(
+E           name='0',
+E           fields={},
+E           annotations={},
+E       )
+
+src/toolgatehouse/discover.py:27: NotImplementedError
+____________ test_property_definition_hash_changes_on_field_change _____________
+
+    @given(
+>       name=_small_text,
+                   ^^^
+        description=_small_text,
+        field=_small_text,
+        kind=st.sampled_from(["name", "description", "property"]),
+    )
+
+tests/test_properties_discover.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_properties_discover.py:68: in test_property_definition_hash_changes_on_field_change
+    changed = tgh_discover.definition_sha256(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+server = 'srv1', name = '0x', description = '0'
+input_schema = {'type': 'object', 'properties': {'0': {'type': 'string'}}}
+annotations = None
+
+    def definition_sha256(
+        server: str,
+        name: str,
+        description: str,
+        input_schema: Any,
+        annotations: Any,
+    ) -> str:
+        """definition_sha256 nach R2."""
+>       raise NotImplementedError("discover: die Formel nach R2 folgt im GREEN.")
+E       NotImplementedError: discover: die Formel nach R2 folgt im GREEN.
+E       Failing test case: test_property_definition_hash_changes_on_field_change(
+E           name='0',
+E           description='0',
+E           field='0',
+E           kind='name',
+E       )
+
+src/toolgatehouse/discover.py:27: NotImplementedError
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-30--c071996b.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests/test_t1_definition_hash.py::test_t1_same_definition_same_hash_via_discover
+FAILED tests/test_t1_definition_hash.py::test_t1_changed_description_changes_hash
+FAILED tests/test_t1_definition_hash.py::test_t1_direct_formula_matches_reference
+FAILED tests/test_t1_definition_hash.py::test_t1_any_field_change_changes_hash[server]
+FAILED tests/test_t1_definition_hash.py::test_t1_any_field_change_changes_hash[name]
+FAILED tests/test_t1_definition_hash.py::test_t1_any_field_change_changes_hash[description]
+FAILED tests/test_t1_definition_hash.py::test_t1_any_field_change_changes_hash[schema]
+FAILED tests/test_t1_definition_hash.py::test_t1_any_field_change_changes_hash[annotations]
+FAILED tests/test_t2_t3_discovery_run.py::test_t2_discovery_writes_manifest_and_draft
+FAILED tests/test_t2_t3_discovery_run.py::test_t2_second_run_leaves_confirmed_policy_unchanged
+FAILED tests/test_t2_t3_discovery_run.py::test_t2_new_tool_on_existing_policy_appears_in_draft
+FAILED tests/test_t2_t3_discovery_run.py::test_t3_draft_carries_exact_values_and_no_schema_copy
+FAILED tests/test_t2_t3_discovery_run.py::test_t2_manifest_tool_order_is_stable
+FAILED tests/test_t2_t3_discovery_run.py::test_cli_discover_prints_summary_and_needs_no_anchor
+FAILED tests/test_t67_only_listed_servers.py::test_t67_discovery_calls_only_listed_servers
+FAILED tests/test_t67_only_listed_servers.py::test_t67_discovery_writes_no_audit_line
+FAILED tests/test_t67_only_listed_servers.py::test_t67_discovery_runs_without_any_anchor_target
+FAILED tests/test_t7_server_ids.py::test_t7_invalid_server_id_rejected[..] - ...
+FAILED tests/test_t7_server_ids.py::test_t7_invalid_server_id_rejected[srv__1]
+FAILED tests/test_t7_server_ids.py::test_t7_invalid_server_id_rejected[SRV]
+FAILED tests/test_t7_server_ids.py::test_t7_invalid_server_id_rejected[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+FAILED tests/test_t7_server_ids.py::test_t7_invalid_server_id_rejected[] - No...
+FAILED tests/test_t7_server_ids.py::test_t7_discovery_run_refuses_invalid_id[..]
+FAILED tests/test_t7_server_ids.py::test_t7_discovery_run_refuses_invalid_id[srv__1]
+FAILED tests/test_t7_server_ids.py::test_t7_discovery_run_refuses_invalid_id[SRV]
+FAILED tests/test_t7_server_ids.py::test_t7_discovery_run_refuses_invalid_id[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+FAILED tests/test_t7_server_ids.py::test_t7_duplicate_id_rejected - Attribute...
+FAILED tests/test_t7_server_ids.py::test_t7_cli_discover_exits_two_on_bad_id
+FAILED tests/test_t7_server_ids.py::test_t7_valid_ids_accepted - NotImplement...
+FAILED tests/test_t7_server_ids.py::test_t7_missing_servers_file_names_the_path
+FAILED tests/test_t4_confirm_status_cli.py::test_t4_confirm_via_cli_sets_the_fields
+FAILED tests/test_t4_confirm_status_cli.py::test_t4_status_via_cli_reports_bestaetigt
+FAILED tests/test_t4_confirm_status_cli.py::test_t4_status_before_confirm_reports_unbestaetigt
+FAILED tests/test_t5_t62_stale.py::test_t5_rule_change_reports_veraltet_and_gateway_stale
+FAILED tests/test_t5_t62_stale.py::test_t62_changed_definition_reports_veraltet_and_gateway_stale
+FAILED tests/test_t5_t62_stale.py::test_t5_unchanged_stays_bestaetigt_after_repeated_run
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[pflicht-name-enforce-tools0-t1-name]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[pflicht-scope-enforce-tools1-t1-scope]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[pflicht-tags-enforce-tools2-t1-tags]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[pflicht-cost-enforce-tools3-t1-cost]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[pflicht-rules-enforce-tools4-t1-rules]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[fremdes-feld-enforce-tools5-t1-nicht im Schema]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[token-feld-enforce-tools6-t1-redigiert]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[unbekanntes-kind-enforce-tools7-t1-Regelart]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[falscher-wertetyp-enforce-tools8-t1-host_allow]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[tag-ausserhalb-enforce-tools9-t1-tags]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[approval-kein-wahrheitswert-enforce-tools10-t1-Wahrheitswert]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[cost-negativ-enforce-tools11-t1-cost]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[mode-unbekannt-ja-tools12-t1-Modus]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[write-mit-kosten-null-enforce-tools13-t1-Kosten]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_confirm_refuses_with_exit_two[kein-manifest-eintrag-enforce-tools14-t-ohne-liste-Manifest]
+FAILED tests/test_t8_confirm_refusals_cli.py::test_t8_valid_rule_on_schema_field_is_accepted
+FAILED tests/test_properties_discover.py::test_property_definition_hash_matches_reference
+FAILED tests/test_properties_discover.py::test_property_definition_hash_is_key_order_invariant
+FAILED tests/test_properties_discover.py::test_property_definition_hash_changes_on_field_change
+55 failed in 0.82s

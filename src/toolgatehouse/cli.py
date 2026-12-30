@@ -37,6 +37,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _session_revoke(parser, config, args)
         if handler == _audit_verify:
             return _audit_verify(parser, config, args)
+        if handler == _discover:
+            return _discover(parser, config, args)
         if handler == _policy_confirm:
             return _policy_confirm(parser, config, args)
         if handler == _policy_status:
@@ -98,6 +100,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "--anchor", action="store_true", help="zusätzlich die volle Ankerdeckung verlangen"
     )
     audit_verify.set_defaults(handler=_audit_verify)
+
+    discover = commands.add_parser(
+        "discover", help="Werkzeuge erkennen: Manifest und Entwürfe schreiben"
+    )
+    discover.set_defaults(handler=_discover)
 
     policy = commands.add_parser("policy", help="Policies bestätigen und melden")
     policy_commands = policy.add_subparsers(dest="action", required=True, metavar="AKTION")
@@ -196,6 +203,11 @@ def _audit_verify(parser: argparse.ArgumentParser, config: Config, args: argpars
         return 0
     print(message, file=sys.stderr)
     return 1
+
+
+def _discover(parser: argparse.ArgumentParser, config: Config, args: argparse.Namespace) -> int:
+    """R56: Werkzeuge erkennen und Manifest samt Entwürfe schreiben."""
+    raise NotImplementedError("cli discover: der Lauf folgt im GREEN.")
 
 
 def _policy_confirm(parser: argparse.ArgumentParser, config: Config, args: argparse.Namespace) -> int:
