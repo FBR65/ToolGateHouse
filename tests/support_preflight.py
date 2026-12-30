@@ -61,11 +61,12 @@ _TOOLS_A: list[dict[str, Any]] = [
         "schema": {
             "type": "object",
             "properties": {
-                "zahl": {"type": "integer", "enum": [1, 2, 3], "minimum": 1, "maximum": 3},
-                "grenze": {"type": "number", "minimum": 0, "maximum": 5},
+                # Aufzählung und Typ allein: das Aufzählungsfeld trägt keinen Typfall.
+                "zahl": {"type": "integer", "minimum": 1, "maximum": 3},
+                "wahl": {"type": "string", "enum": ["ja", "nein"], "maxLength": 4},
                 "muster": {"type": "string", "pattern": "^tgh-[a-z]+$", "maxLength": 10},
             },
-            "required": ["zahl", "grenze", "muster"],
+            "required": ["zahl", "wahl", "muster"],
         },
         "rules": {},
         "tags": (),
