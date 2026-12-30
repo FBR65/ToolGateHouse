@@ -4,7 +4,7 @@ Least-Privilege-Gateway für Werkzeuge von KI-Agenten. Jeder Werkzeugaufruf läu
 `Gateway.call`. Der Kern prüft Policy, Sitzung, Scope, Argumente, Budgets und Freigabe.
 Das Protokoll ist eine Hash-Kette mit Anker.
 
-Der Vertrag steht in `SPEC.md` (Revision 21). Der Code folgt den Stufen ST1 bis ST5.
+Der Vertrag steht in `SPEC.md` (Revision 22). Der Code folgt den Stufen ST1 bis ST5.
 Die Nachweise je Stufe stehen in `EVIDENCE/`.
 
 ## Voraussetzungen
@@ -27,6 +27,7 @@ Die Nachweise je Stufe stehen in `EVIDENCE/`.
 | Proxy starten | `uv run toolgatehouse proxy` |
 | Freigeben | `http://127.0.0.1:8600/` im Browser öffnen, Token eingeben |
 | Angriffsfälle prüfen | `uv run toolgatehouse preflight` |
+| Grundlinie erneuern | `uv run toolgatehouse preflight --grundlinie-erneuern` |
 | Kette prüfen | `uv run toolgatehouse audit verify --anchor` |
 
 Der Freigabedienst ist eine eigene FastAPI-App (`toolgatehouse.approval:app`) und lässt sich mit
@@ -41,6 +42,25 @@ Aufrufzähler und Ausgabengrenze.
 
 Warnung: Im Schattenmodus laufen Werkzeuge, die die Policy verbietet. Setze ihn nur ein, um
 Entwürfe zu prüfen. Für den Echtbetrieb gilt `mode: enforce`.
+
+## Konfiguration aus Revision 22
+
+| Schlüssel | Vorgabe | Bedeutung |
+|---|---|---|
+| `TGH_PREFLIGHT_BASELINE` | `./preflight_baseline.json` | Grundlinie der Preflight-Kontrollen (K27). Der erste `preflight`-Lauf schreibt sie und meldet das: je bestätigtem Werkzeug die Namen der Regeln und `definition_sha256`. Fehlt später eine Regel, ein Werkzeug, das jetzt bestätigt ist, oder weicht `definition_sha256` ab, endet der Lauf mit `entfernte Kontrolle: <server>/<werkzeug>: <Regel oder Definition>` und Exitcode 1. Ein neues Werkzeug oder eine zusätzliche Regel ist kein Fehlschlag. Nur `preflight --grundlinie-erneuern` schreibt die Grundlinie bewusst neu; sie ist die einzige Datei, die der Preflight außerhalb seines Wegwerfverzeichnisses schreibt. Lege sie in ein Betriebsverzeichnis, damit sie nicht im Projekt landet. |
+| `TGH_DISCOVER_TIMEOUT_S` | `30` | Zeitlimit der Erkennung (K28): je Server für Verbindung und `tools/list`, ganze Zahl ab 1. Läuft es ab oder scheitert die Verbindung, endet `discover` mit Exitcode 2, deutscher Meldung mit Server-ID und ohne neues Manifest und ohne neuen Entwurf. |
+
+## Protokoll und Nachladen
+
+- `ts` in `audit.jsonl` trägt UTC mit sechs Nachkommastellen
+  (`YYYY-MM-DDTHH:MM:SS.ffffffZ`) und steigt von Zeile zu Zeile streigend,
+  mindestens um eine Mikrosekunde; eine Rotation in derselben Sekunde bleibt
+  bei `audit verify --anchor` geordnet (R43, R48).
+- Die Policy wird beim Start und bei Änderung der Datei gelesen. Der Proxy als
+  Prozessform lädt die Policy-Dateien nach; wird eine Datei während des Betriebs
+  ungültig, beantwortet der Kern jeden Aufruf dieses Servers mit `policy_invalid`
+  und einer Zeile `denied`, bis die Datei wieder gültig ist; die alte Policy
+  gilt nicht weiter (R11).
 
 ## Grenzen und Betriebshinweise
 
