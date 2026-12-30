@@ -50,6 +50,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _approval(parser, config, args)
         if handler == _proxy:
             return _proxy(parser, config, args)
+        if handler == _preflight:
+            return _preflight(parser, config, args)
         parser.error("Es ist kein gültiges Kommando gegeben.")
         return 2
     except ToolGateError as exc:
@@ -151,6 +153,12 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Transportform des Proxys (Vorgabe http)",
     )
     proxy_cmd.set_defaults(handler=_proxy)
+
+    preflight_cmd = commands.add_parser(
+        "preflight",
+        help="Erzeugte Angriffsfälle gegen den Kern fahren (Ersatzaufbau, R59)",
+    )
+    preflight_cmd.set_defaults(handler=_preflight)
     return parser
 
 
@@ -363,6 +371,13 @@ def _proxy(parser: argparse.ArgumentParser, config: Config, args: argparse.Names
 
     _proxy_mod.run_proxy(config, transport=args.transport)
     return 0
+
+
+def _preflight(parser: argparse.ArgumentParser, config: Config, args: argparse.Namespace) -> int:
+    """R56, R59: erzeugte Angriffsfälle gegen den Kern; 0 bestanden, 1 sonst, 2 Startfehler."""
+    from . import preflight as _preflight_mod
+
+    return _preflight_mod.run_preflight(config)
 
 
 if __name__ == "__main__":  # pragma: no cover

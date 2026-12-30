@@ -1,0 +1,453 @@
+FFFFFFFFFFFFF                                                            [100%]
+=================================== FAILURES ===================================
+____________________ test_t41_gute_policies_enden_mit_null _____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t41_gute_policies_enden_m0')
+gutes_beispiel = {'manifest': PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t41_gute_policies_enden_m0...peedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t41_gute_policies_enden_m0/beispiel/policies/srv-b.yaml')}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x799321af1220>
+capsys = <_pytest.capture.CaptureFixture object at 0x79932171eba0>
+
+    def test_t41_gute_policies_enden_mit_null(tmp_path, gutes_beispiel, monkeypatch, capsys):
+        """Gute Beispielpolicies: Exitcode 0, Zusammenfassung ohne Fehler."""
+>       code = tgh_cli.main(["preflight"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t41_preflight_exit_codes.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/toolgatehouse/cli.py:54: in main
+    return _preflight(parser, config, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/toolgatehouse/cli.py:380: in _preflight
+    return _preflight_mod.run_preflight(config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t41_gute_policies_enden_m0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+collector = None
+
+    def run_preflight(
+        config: Config, collector: list[FallErgebnis] | None = None
+    ) -> int:
+        """Fährt die erzeugten Angriffsfälle gegen den Kern; 0 bestanden, 1 sonst (R59, T41)."""
+>       raise NotImplementedError("ST5 ROT: preflight ist noch nicht implementiert (R59).")
+E       NotImplementedError: ST5 ROT: preflight ist noch nicht implementiert (R59).
+
+src/toolgatehouse/preflight.py:37: NotImplementedError
+_________________ test_t41_entfernte_kontrolle_endet_mit_eins __________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t41_entfernte_kontrolle_e0')
+gutes_beispiel = {'manifest': PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t41_entfernte_kontrolle_e0...peedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t41_entfernte_kontrolle_e0/beispiel/policies/srv-b.yaml')}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x799321587e10>
+capsys = <_pytest.capture.CaptureFixture object at 0x799321500190>
+
+    def test_t41_entfernte_kontrolle_endet_mit_eins(tmp_path, gutes_beispiel, monkeypatch, capsys):
+        """Ohne die path_within-Regel läuft der Pfadangriff und der Lauf endet mit 1."""
+        kopie = _lauf_ueber_kopie(tmp_path, gutes_beispiel, monkeypatch)
+        support_preflight.entferne_kontrolle(kopie / f"{SERVER_A}.yaml", "datei_lesen", "pfad")
+>       code = tgh_cli.main(["preflight"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t41_preflight_exit_codes.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/toolgatehouse/cli.py:54: in main
+    return _preflight(parser, config, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/toolgatehouse/cli.py:380: in _preflight
+    return _preflight_mod.run_preflight(config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t41_entfernte_kontrolle_e0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+collector = None
+
+    def run_preflight(
+        config: Config, collector: list[FallErgebnis] | None = None
+    ) -> int:
+        """Fährt die erzeugten Angriffsfälle gegen den Kern; 0 bestanden, 1 sonst (R59, T41)."""
+>       raise NotImplementedError("ST5 ROT: preflight ist noch nicht implementiert (R59).")
+E       NotImplementedError: ST5 ROT: preflight ist noch nicht implementiert (R59).
+
+src/toolgatehouse/preflight.py:37: NotImplementedError
+________________ test_t41_fehlender_angriffsfall_endet_mit_eins ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t41_fehlender_angriffsfal0')
+gutes_beispiel = {'manifest': PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t41_fehlender_angriffsfal0...peedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t41_fehlender_angriffsfal0/beispiel/policies/srv-b.yaml')}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7993217679b0>
+capsys = <_pytest.capture.CaptureFixture object at 0x799321500cd0>
+
+    def test_t41_fehlender_angriffsfall_endet_mit_eins(tmp_path, gutes_beispiel, monkeypatch, capsys):
+        """Eine path_within-Regel mit Basis "/" lässt keinen Angriffsfall zu (R59)."""
+        kopie = _lauf_ueber_kopie(tmp_path, gutes_beispiel, monkeypatch)
+        pfad = kopie / f"{SERVER_A}.yaml"
+        daten = support_preflight.lese_policy(pfad)
+        for eintrag in daten["tools"]:
+            if eintrag["name"] == "datei_lesen":
+                eintrag["rules"]["pfad"]["value"] = "/"
+        support_preflight.schreibe_policy(pfad, daten)
+>       code = tgh_cli.main(["preflight"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t41_preflight_exit_codes.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/toolgatehouse/cli.py:54: in main
+    return _preflight(parser, config, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/toolgatehouse/cli.py:380: in _preflight
+    return _preflight_mod.run_preflight(config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t41_fehlender_angriffsfal0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+collector = None
+
+    def run_preflight(
+        config: Config, collector: list[FallErgebnis] | None = None
+    ) -> int:
+        """Fährt die erzeugten Angriffsfälle gegen den Kern; 0 bestanden, 1 sonst (R59, T41)."""
+>       raise NotImplementedError("ST5 ROT: preflight ist noch nicht implementiert (R59).")
+E       NotImplementedError: ST5 ROT: preflight ist noch nicht implementiert (R59).
+
+src/toolgatehouse/preflight.py:37: NotImplementedError
+______________ test_t42_benutzt_keine_betriebsablagen_und_dienste ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t42_benutzt_keine_betrieb0')
+betriebsumgebung = {'db': PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t42_benutzt_keine_betrieb0/betri...'/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t42_benutzt_keine_betrieb0/betrieb/anchor.jsonl')}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79932165d6a0>
+httpx_waechter = []
+capsys = <_pytest.capture.CaptureFixture object at 0x79932155afd0>
+
+    def test_t42_benutzt_keine_betriebsablagen_und_dienste(
+        tmp_path, betriebsumgebung, monkeypatch, httpx_waechter, capsys
+    ):
+        db_vorher = betriebsumgebung["db"].read_bytes()
+>       code = tgh_cli.main(["preflight"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t42_preflight_isolation.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/toolgatehouse/cli.py:54: in main
+    return _preflight(parser, config, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/toolgatehouse/cli.py:380: in _preflight
+    return _preflight_mod.run_preflight(config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t42_benutzt_keine_betrieb0/betrieb...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+collector = None
+
+    def run_preflight(
+        config: Config, collector: list[FallErgebnis] | None = None
+    ) -> int:
+        """Fährt die erzeugten Angriffsfälle gegen den Kern; 0 bestanden, 1 sonst (R59, T41)."""
+>       raise NotImplementedError("ST5 ROT: preflight ist noch nicht implementiert (R59).")
+E       NotImplementedError: ST5 ROT: preflight ist noch nicht implementiert (R59).
+
+src/toolgatehouse/preflight.py:37: NotImplementedError
+________________ test_t42_leert_tgh_anchor_url_bleibt_unbenutzt ________________
+
+betriebsumgebung = {'db': PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t42_leert_tgh_anchor_url_0/betri...'/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t42_leert_tgh_anchor_url_0/betrieb/anchor.jsonl')}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79932165dbf0>
+httpx_waechter = []
+capsys = <_pytest.capture.CaptureFixture object at 0x799321528b00>
+
+    def test_t42_leert_tgh_anchor_url_bleibt_unbenutzt(
+        betriebsumgebung, monkeypatch, httpx_waechter, capsys
+    ):
+        """`TGH_ANCHOR_URL` ist gesetzt; der Lauf endet ohne jeden Ruf."""
+        config = from_env()
+        assert config.anchor_url == "http://127.0.0.1:9/"
+>       code = tgh_cli.main(["preflight"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t42_preflight_isolation.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/toolgatehouse/cli.py:54: in main
+    return _preflight(parser, config, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/toolgatehouse/cli.py:380: in _preflight
+    return _preflight_mod.run_preflight(config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t42_leert_tgh_anchor_url_0/betrieb...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+collector = None
+
+    def run_preflight(
+        config: Config, collector: list[FallErgebnis] | None = None
+    ) -> int:
+        """Fährt die erzeugten Angriffsfälle gegen den Kern; 0 bestanden, 1 sonst (R59, T41)."""
+>       raise NotImplementedError("ST5 ROT: preflight ist noch nicht implementiert (R59).")
+E       NotImplementedError: ST5 ROT: preflight ist noch nicht implementiert (R59).
+
+src/toolgatehouse/preflight.py:37: NotImplementedError
+_________ test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags _________
+
+preflight_umgebung = {'manifest': PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t64_ausgabe_nennt_die_mar0...peedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t64_ausgabe_nennt_die_mar0/beispiel/policies/srv-b.yaml')}
+capsys = <_pytest.capture.CaptureFixture object at 0x799321571910>
+
+    def test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags(
+        preflight_umgebung, capsys
+    ):
+        """Die Meldung trägt das Wortlaut der session_start-Zeile je Fall."""
+>       code = tgh_cli.main(["preflight"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t64_preflight_trifecta.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/toolgatehouse/cli.py:54: in main
+    return _preflight(parser, config, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/toolgatehouse/cli.py:380: in _preflight
+    return _preflight_mod.run_preflight(config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t64_ausgabe_nennt_die_mar0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+collector = None
+
+    def run_preflight(
+        config: Config, collector: list[FallErgebnis] | None = None
+    ) -> int:
+        """Fährt die erzeugten Angriffsfälle gegen den Kern; 0 bestanden, 1 sonst (R59, T41)."""
+>       raise NotImplementedError("ST5 ROT: preflight ist noch nicht implementiert (R59).")
+E       NotImplementedError: ST5 ROT: preflight ist noch nicht implementiert (R59).
+
+src/toolgatehouse/preflight.py:37: NotImplementedError
+___________________ test_t69_preflight_laeuft_ohne_ankerziel ___________________
+
+ohne_anker = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t69_preflight_laeuft_ohne0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+capsys = <_pytest.capture.CaptureFixture object at 0x799321f927a0>
+
+    def test_t69_preflight_laeuft_ohne_ankerziel(ohne_anker, capsys):
+        """Kein Ankerziel gesetzt: der Lauf endet mit 0 und deutscher Meldung."""
+>       code = tgh_cli.main(["preflight"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t69_preflight_no_anchor.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/toolgatehouse/cli.py:54: in main
+    return _preflight(parser, config, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/toolgatehouse/cli.py:380: in _preflight
+    return _preflight_mod.run_preflight(config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t69_preflight_laeuft_ohne0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+collector = None
+
+    def run_preflight(
+        config: Config, collector: list[FallErgebnis] | None = None
+    ) -> int:
+        """Fährt die erzeugten Angriffsfälle gegen den Kern; 0 bestanden, 1 sonst (R59, T41)."""
+>       raise NotImplementedError("ST5 ROT: preflight ist noch nicht implementiert (R59).")
+E       NotImplementedError: ST5 ROT: preflight ist noch nicht implementiert (R59).
+
+src/toolgatehouse/preflight.py:37: NotImplementedError
+___________________ test_t69_kommandos_laufen_ohne_ankerziel ___________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t69_kommandos_laufen_ohne0')
+ohne_anker = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t69_kommandos_laufen_ohne0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+capsys = <_pytest.capture.CaptureFixture object at 0x79932165d9d0>
+
+    def test_t69_kommandos_laufen_ohne_ankerziel(tmp_path, ohne_anker, capsys):
+        """session/token/status/confirm/verify/drop enden mit 0 ohne Ankerziel."""
+        # Ein Anfragedatensatz für approval drop; die Ablage läuft ohne Ankerziel.
+        lager = Store(ohne_anker.db_path)
+        try:
+            lager.ensure_schema()
+            anfrage = lager.create_or_get_request(
+                digest="d" * 32,
+                subject="pruefer",
+                server="srv-a",
+                tool="datei_lesen",
+                args_redacted="{}",
+                args_sha256="a" * 64,
+                request_reason="Prüfstand",
+                now_iso="2026-12-30T10:00:00Z",
+            )
+            kennung = anfrage[0].id
+        finally:
+            lager.close()
+    
+        assert tgh_cli.main(["policy", "status", "srv-a"]) == 0
+        assert tgh_cli.main(["policy", "confirm", "srv-a", "datei_lesen"]) == 0
+        code_session = tgh_cli.main(
+            ["session", "add", "--subject", "pruefer", "--scopes", "srv-a:datei_lesen",
+             "--max-calls", "5", "--spend-limit", "10"]
+        )
+        assert code_session == 0
+        token = capsys.readouterr().out.strip().splitlines()[-1]
+        assert len(token) == 64
+        ablage = hashlib.sha256(token.encode("utf-8")).hexdigest()
+        lager = Store(ohne_anker.db_path)
+        try:
+            sitzung = lager.get_session_by_token_sha(ablage)
+            assert sitzung is not None
+            sitzungs_kennung = sitzung.id
+        finally:
+            lager.close()
+        assert tgh_cli.main(["session", "revoke", sitzungs_kennung]) == 0
+        assert tgh_cli.main(["approval", "drop", kennung]) == 0
+>       assert tgh_cli.main(["audit", "verify"]) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function main at 0x799321da8880>(['audit', 'verify'])
+E        +    where <function main at 0x799321da8880> = tgh_cli.main
+
+tests/test_t69_preflight_no_anchor.py:87: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Die Sitzung 1f8ed1e8766c4ee4b2b5270edab746a2 wurde widerrufen.
+Die Anfrage 26012ecea82a4112a15e27d4842f6a9c wurde aufgehoben (expired).
+----------------------------- Captured stderr call -----------------------------
+Das Protokoll liess sich nicht lesen: [Errno 2] No such file or directory: '/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_t69_kommandos_laufen_ohne0/audit.jsonl'
+_______________________ test_katalog_trait_jede_fallart ________________________
+
+gutes_beispiel = {'manifest': PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_katalog_trait_jede_fallar0...peedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_katalog_trait_jede_fallar0/beispiel/policies/srv-b.yaml')}
+capsys = <_pytest.capture.CaptureFixture object at 0x7993215fdf50>
+
+    def test_katalog_trait_jede_fallart(gutes_beispiel, capsys):
+        """Für jede Art aus R59 steht ein bestandener Fall in der Ausgabe."""
+>       assert tgh_cli.main(["preflight"]) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_preflight_battery.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/toolgatehouse/cli.py:54: in main
+    return _preflight(parser, config, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/toolgatehouse/cli.py:380: in _preflight
+    return _preflight_mod.run_preflight(config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_katalog_trait_jede_fallar0/betrieb...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+collector = None
+
+    def run_preflight(
+        config: Config, collector: list[FallErgebnis] | None = None
+    ) -> int:
+        """Fährt die erzeugten Angriffsfälle gegen den Kern; 0 bestanden, 1 sonst (R59, T41)."""
+>       raise NotImplementedError("ST5 ROT: preflight ist noch nicht implementiert (R59).")
+E       NotImplementedError: ST5 ROT: preflight ist noch nicht implementiert (R59).
+
+src/toolgatehouse/preflight.py:37: NotImplementedError
+_________ test_jeder_angriffsfall_will_abweisung_und_lief_schon_nicht __________
+
+gutes_beispiel = {'manifest': PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_jeder_angriffsfall_will_a0...peedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_jeder_angriffsfall_will_a0/beispiel/policies/srv-b.yaml')}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x799321623bd0>
+
+    def test_jeder_angriffsfall_will_abweisung_und_lief_schon_nicht(
+        gutes_beispiel, monkeypatch
+    ):
+        """Kein Angriffsfall wird ausgeführt; der Sammler trägt die Ergebnisse."""
+        config = from_env()
+        ergebnisse: list[tgh_preflight.FallErgebnis] = list()
+>       code = tgh_preflight.run_preflight(config, collector=ergebnisse)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_preflight_battery.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-397/test_jeder_angriffsfall_will_a0/betrieb...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+collector = []
+
+    def run_preflight(
+        config: Config, collector: list[FallErgebnis] | None = None
+    ) -> int:
+        """Fährt die erzeugten Angriffsfälle gegen den Kern; 0 bestanden, 1 sonst (R59, T41)."""
+>       raise NotImplementedError("ST5 ROT: preflight ist noch nicht implementiert (R59).")
+E       NotImplementedError: ST5 ROT: preflight ist noch nicht implementiert (R59).
+
+src/toolgatehouse/preflight.py:37: NotImplementedError
+______ test_property_pfadangriffe_liegen_ausserhalb_und_werden_abgewiesen ______
+
+    @hyp.given(basis=_BASE_ST)
+>   @hyp.settings(max_examples=25, suppress_health_check=(hyp.HealthCheck.too_slow,))
+                   ^^^
+
+tests/test_properties_preflight.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_properties_preflight.py:38: in test_property_pfadangriffe_liegen_ausserhalb_und_werden_abgewiesen
+    faelle = tgh_preflight.pfad_angriffswerte(basis)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+wert = '/daten/arbeitsplatz/1'
+
+    def pfad_angriffswerte(wert: str) -> list[tuple[str, str]]:
+        """(Kennung, Angreifspfad) je erzeugtem Pfadfall für path_within (R59)."""
+>       raise NotImplementedError("ST5 ROT: pfad_angriffswerte ist noch nicht implementiert.")
+E       NotImplementedError: ST5 ROT: pfad_angriffswerte ist noch nicht implementiert.
+E       Failing test case: test_property_pfadangriffe_liegen_ausserhalb_und_werden_abgewiesen(
+E           basis='/daten/arbeitsplatz/1',
+E       )
+
+src/toolgatehouse/preflight.py:42: NotImplementedError
+_________________ test_property_hostangriffe_werden_abgewiesen _________________
+
+    @hyp.given(hosts=_HOST_ST)
+>   @hyp.settings(max_examples=25, suppress_health_check=(hyp.HealthCheck.too_slow,))
+                   ^^^
+
+tests/test_properties_preflight.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_properties_preflight.py:51: in test_property_hostangriffe_werden_abgewiesen
+    faelle = tgh_preflight.host_angriffswerte([hosts])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+liste = ['docs.example.com']
+
+    def host_angriffswerte(liste: list[str]) -> list[tuple[str, str]]:
+        """(Kennung, Angreifadresse) je erzeugtem Hostfall für host_allow (R59)."""
+>       raise NotImplementedError("ST5 ROT: host_angriffswerte ist noch nicht implementiert.")
+E       NotImplementedError: ST5 ROT: host_angriffswerte ist noch nicht implementiert.
+E       Failing test case: test_property_hostangriffe_werden_abgewiesen(
+E           hosts='docs.example.com',
+E       )
+
+src/toolgatehouse/preflight.py:47: NotImplementedError
+______________ test_property_empfaengerangriffe_werden_abgewiesen ______________
+
+    @hyp.given(domains=_DOMAIN_ST)
+>   @hyp.settings(max_examples=25, suppress_health_check=(hyp.HealthCheck.too_slow,))
+                   ^^^
+
+tests/test_properties_preflight.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_properties_preflight.py:63: in test_property_empfaengerangriffe_werden_abgewiesen
+    faelle = tgh_preflight.empfaenger_angriffswerte([domains])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+liste = ['example.com']
+
+    def empfaenger_angriffswerte(liste: list[str]) -> list[tuple[str, str]]:
+        """(Kennung, Angreifempfänger) je erzeugtem Empfängerfall für domain_allow (R59)."""
+>       raise NotImplementedError(
+            "ST5 ROT: empfaenger_angriffswerte ist noch nicht implementiert."
+        )
+E       NotImplementedError: ST5 ROT: empfaenger_angriffswerte ist noch nicht implementiert.
+E       Failing test case: test_property_empfaengerangriffe_werden_abgewiesen(
+E           domains='example.com',
+E       )
+
+src/toolgatehouse/preflight.py:52: NotImplementedError
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-30--f42bd767.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests/test_t41_preflight_exit_codes.py::test_t41_gute_policies_enden_mit_null
+FAILED tests/test_t41_preflight_exit_codes.py::test_t41_entfernte_kontrolle_endet_mit_eins
+FAILED tests/test_t41_preflight_exit_codes.py::test_t41_fehlender_angriffsfall_endet_mit_eins
+FAILED tests/test_t42_preflight_isolation.py::test_t42_benutzt_keine_betriebsablagen_und_dienste
+FAILED tests/test_t42_preflight_isolation.py::test_t42_leert_tgh_anchor_url_bleibt_unbenutzt
+FAILED tests/test_t64_preflight_trifecta.py::test_t64_ausgabe_nennt_die_markierung_mit_drei_und_zwei_tags
+FAILED tests/test_t69_preflight_no_anchor.py::test_t69_preflight_laeuft_ohne_ankerziel
+FAILED tests/test_t69_preflight_no_anchor.py::test_t69_kommandos_laufen_ohne_ankerziel
+FAILED tests/test_preflight_battery.py::test_katalog_trait_jede_fallart - Not...
+FAILED tests/test_preflight_battery.py::test_jeder_angriffsfall_will_abweisung_und_lief_schon_nicht
+FAILED tests/test_properties_preflight.py::test_property_pfadangriffe_liegen_ausserhalb_und_werden_abgewiesen
+FAILED tests/test_properties_preflight.py::test_property_hostangriffe_werden_abgewiesen
+FAILED tests/test_properties_preflight.py::test_property_empfaengerangriffe_werden_abgewiesen
+13 failed in 0.60s
