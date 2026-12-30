@@ -225,10 +225,13 @@ def _definition_entry(server_id: str, spec: ToolSpec) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 
-def _tools_over_mcp(entry: ServerEntry) -> list[Any]:
-    """Holt tools/list über stdio oder Streamable HTTP; eine Sitzung pro Server."""
+def _tools_over_mcp(entry: ServerEntry, timeout_s: float) -> list[Any]:
+    """Holt tools/list über stdio oder Streamable HTTP; eine Sitzung pro Server.
 
-    async def _run() -> list[Any]:
+    Das Zeitlimit aus K28 gilt für die Verbindung und für `tools/list`; es
+    bricht die Sitzung ab und beendet den stdio-Unterprozess (R1, K28)."""
+
+    async def _holen() -> list[Any]:
         from mcp import ClientSession
 
         if entry.transport == "stdio":
@@ -251,29 +254,43 @@ def _tools_over_mcp(entry: ServerEntry) -> list[Any]:
                 result = await session.list_tools()
                 return list(result.tools)
 
-    return asyncio.run(_run())
+    async def _mit_zeitlimit() -> list[Any]:
+        return await asyncio.wait_for(_holen(), timeout_s)
+
+    try:
+        return asyncio.run(_mit_zeitlimit())
+    except TimeoutError as exc:  # asyncio.wait_for hebt TimeoutError auf (Python 3.11+)
+        raise DiscoveryError(
+            f"Der Server {entry.id} hat nicht innerhalb des Zeitlimits"
+            f" {timeout_s} s geantwortet (K28): weder Verbindung noch tools/list."
+        ) from exc
 
 
 class _McpListing:
     """Kontext der echten Werkzeugliste: öffnet einmal, schliesst sofort."""
 
-    def __init__(self, entry: ServerEntry) -> None:
+    def __init__(self, entry: ServerEntry, timeout_s: float) -> None:
         self._entry = entry
+        self._timeout_s = timeout_s
 
     def __enter__(self) -> list[Any]:
-        return _tools_over_mcp(self._entry)
+        return _tools_over_mcp(self._entry, self._timeout_s)
 
     def __exit__(self, *exc_info: object) -> None:
         return None
 
 
-def mcp_listener() -> Callable[[ServerEntry], AbstractContextManager[Sequence[Any]]]:
-    """Erzeugt den echten MCP-Nachlass für die Erkennung."""
-    return _open_listing
+def mcp_listener(
+    timeout_s: float = 30.0,
+) -> Callable[[ServerEntry], AbstractContextManager[Sequence[Any]]]:
+    """Erzeugt den echten MCP-Nachlass für die Erkennung; `timeout_s` aus K28."""
+    return _open_listing(timeout_s)
 
 
-def _open_listing(entry: ServerEntry) -> AbstractContextManager[Sequence[Any]]:
-    return _McpListing(entry)
+def _open_listing(
+    timeout_s: float,
+) -> Callable[[ServerEntry], AbstractContextManager[Sequence[Any]]]:
+    return lambda entry: _McpListing(entry, float(timeout_s))
 
 
 # ---------------------------------------------------------------------------
@@ -378,10 +395,10 @@ def run_discovery(
 
     Alle Server werden erst vollständig gelesen; erst danach schreibt der Lauf
     Manifest und Entwürfe, so dass ein Fehler an irgendeinem Server nichts
-    hinterlässt (R1).
+    hinterlässt (R1). Jeder Server läuft unter dem Zeitlimit aus K28.
     """
     entries = load_server_entries(config.servers_file)
-    listener = listener or mcp_listener()
+    listener = listener or mcp_listener(float(config.discover_timeout_s))
     snapshots: list[_Snapshot] = []
     for entry in entries:
         try:

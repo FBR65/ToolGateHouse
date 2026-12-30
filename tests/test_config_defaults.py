@@ -32,6 +32,8 @@ def test_config_defaults_match_section_9():
     assert config.arg_limit_bytes == 65536
     assert config.tool_timeout_s == 60.0
     assert config.approval_timeout_s == 5.0
+    assert config.preflight_baseline == "./preflight_baseline.json"  # K27
+    assert config.discover_timeout_s == 30  # K28
 
 
 def test_from_env_reads_all_keys_and_parses(monkeypatch):
@@ -62,6 +64,8 @@ def test_from_env_reads_all_keys_and_parses(monkeypatch):
         "TGH_ARG_LIMIT_BYTES": "4096",
         "TGH_TOOL_TIMEOUT_S": "0.05",
         "TGH_APPROVAL_TIMEOUT_S": "0.1",
+        "TGH_PREFLIGHT_BASELINE": "/tmp/grundlinie.json",
+        "TGH_DISCOVER_TIMEOUT_S": "7",
     }
     for key, value in values.items():
         monkeypatch.setenv(key, value)
@@ -73,6 +77,18 @@ def test_from_env_reads_all_keys_and_parses(monkeypatch):
     assert config.redact_keys == ("card",)  # nur klein, ohne Leerzeichen, keine Doppelten
     assert config.anchor_timeout_s == 1.5
     assert config.tool_timeout_s == 0.05
+    assert config.preflight_baseline == "/tmp/grundlinie.json"  # K27
+    assert config.discover_timeout_s == 7  # K28
+
+
+def test_k28_discover_timeout_rejects_broken_values(monkeypatch):
+    """K28: 0, Negatives, Brüche und Nichtzahlen beenden mit config-Fehler (R58)."""
+    import pytest
+
+    for schlecht in ("0", "-3", "1.5", "keine-zahl"):
+        monkeypatch.setenv("TGH_DISCOVER_TIMEOUT_S", schlecht)
+        with pytest.raises(tgh.ToolGateError):
+            tgh_config.from_env()
 
 
 def test_from_env_rejects_broken_numbers(monkeypatch):

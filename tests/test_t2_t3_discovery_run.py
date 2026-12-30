@@ -162,7 +162,7 @@ def test_cli_discover_prints_summary_and_needs_no_anchor(tmp_path, monkeypatch, 
     import toolgatehouse.discover as _dis
 
     original = _dis.mcp_listener
-    _dis.mcp_listener = lambda: fake.listen
+    _dis.mcp_listener = lambda timeout_s=30.0: fake.listen
     try:
         code = tgh_cli.main(["discover"])
     finally:

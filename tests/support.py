@@ -436,6 +436,8 @@ def read_config(tmp_path: Path, **overrides: Any):
         "arg_limit_bytes": 65536,
         "tool_timeout_s": 60.0,
         "approval_timeout_s": 5.0,
+        "preflight_baseline": str(tmp_path / "preflight_baseline.json"),
+        "discover_timeout_s": 30,
     }
     fields.update(overrides)
     return config.Config(**fields)

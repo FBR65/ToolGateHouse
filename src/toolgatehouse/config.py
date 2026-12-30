@@ -1,4 +1,4 @@
-"""Konfiguration: alle Umgebungsvariablen mit Präfix TGH_ nach Abschnitt 9 (K1 bis K26)."""
+"""Konfiguration: alle Umgebungsvariablen mit Präfix TGH_ nach Abschnitt 9 (K1 bis K28)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ _ENV_PREFIX = "TGH_"
 
 @dataclass(frozen=True)
 class Config:
-    """Die 26 Schlüssel aus Abschnitt 9 mit ihren Vorgaben (K1 bis K26)."""
+    """Die 28 Schlüssel aus Abschnitt 9 mit ihren Vorgaben (K1 bis K28)."""
 
     db_path: str = "./toolgatehouse.db"  # K1
     policy_dir: str = "./policies"  # K2
@@ -41,6 +41,8 @@ class Config:
     arg_limit_bytes: int = 65536  # K23
     tool_timeout_s: float = 60.0  # K24
     approval_timeout_s: float = 5.0  # K25
+    preflight_baseline: str = "./preflight_baseline.json"  # K27
+    discover_timeout_s: int = 30  # K28
 
 
 def _read(env: Mapping[str, str], key: str, default: str) -> str:
@@ -72,6 +74,16 @@ def _read_int(env: Mapping[str, str], key: str, default: int) -> int:
             "config", f"Konfigurationsfehler: {key} ist keine ganze Zahl ({env.get(key)})."
         )
     return int(value)
+
+
+def _read_positive_int(env: Mapping[str, str], key: str, default: int) -> int:
+    """Ganze Zahl ab 1 (K28); 0, Negatives und Brüche enden mit config-Fehler."""
+    value = _read_int(env, key, default)
+    if value < 1:
+        raise ToolGateError(
+            "config", f"Konfigurationsfehler: {key} ist kleiner als 1 ({env.get(key)})."
+        )
+    return value
 
 
 def _read_redact_keys(env: Mapping[str, str]) -> tuple[str, ...]:
@@ -114,4 +126,6 @@ def from_env(env: Mapping[str, str] | None = None) -> Config:
         arg_limit_bytes=_read_int(env, "TGH_ARG_LIMIT_BYTES", 65536),
         tool_timeout_s=_read_float(env, "TGH_TOOL_TIMEOUT_S", 60.0),
         approval_timeout_s=_read_float(env, "TGH_APPROVAL_TIMEOUT_S", 5.0),
+        preflight_baseline=_read(env, "TGH_PREFLIGHT_BASELINE", "./preflight_baseline.json"),
+        discover_timeout_s=_read_positive_int(env, "TGH_DISCOVER_TIMEOUT_S", 30),
     )
