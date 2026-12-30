@@ -152,7 +152,13 @@ def load_terms_safe(terms_dir: str | Path) -> tuple[dict[str, Term], str]:
 
 
 def term_datei(terms_dir: str | Path, name: str) -> Path:
-    """Pfad einer Termdatei; Entwürfe liegen unter terms/entwuerfe und gelten nie (R25)."""
+    """Pfad einer Termdatei; Entwürfe liegen unter terms/entwuerfe und gelten nie (R25, R26).
+
+    Ein Name mit Pfadanteil wird abgewiesen, damit ``term confirm`` keine Datei unter
+    ``terms/entwuerfe`` erreicht.
+    """
+    if "/" in name or "\\" in name or name.startswith("."):
+        raise TermsError(f"Der Name {name!r} ist unzulässig; Entwürfe liegen unter entwuerfe/.")
     return Path(terms_dir) / f"{name}.yaml"
 
 

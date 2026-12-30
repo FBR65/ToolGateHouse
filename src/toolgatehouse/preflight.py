@@ -133,6 +133,7 @@ class _ErsatzFreigabedienst:
         args: Mapping[str, Any],
         digest: str,
         request_reason: str,
+        terms: Sequence[Mapping[str, Any]] = (),
     ) -> ApprovalResponse:
         self.anfragen += 1
         rueck = digest

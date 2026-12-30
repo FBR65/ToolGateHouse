@@ -402,6 +402,7 @@ class ApprovalService(Protocol):
         args: Mapping[str, Any],
         digest: str,
         request_reason: str,
+        terms: Sequence[Mapping[str, Any]] = (),
     ) -> ApprovalResponse: ...
 
     def consume(self, request_id: str) -> str: ...
@@ -774,10 +775,7 @@ class Gateway:
         def leser(begriff: str, schluessel: str) -> Any:
             if self._fakten is None:
                 return None
-            try:
-                return self._fakten.wert(begriff, schluessel)
-            except Exception:  # noqa: BLE001 — ein Fehler des Lesers ist kein Fakt (R10)
-                return None
+            return self._fakten.wert(begriff, schluessel)
 
         anfrage: dict[str, Any] = {
             "subject": session.subject,
@@ -888,6 +886,8 @@ class Gateway:
 
     def _argument_ground(self, server: str, tool: str, args: Mapping[str, Any]) -> str:
         """Meldung für bad_arguments aus Schema, Regeln und Grösse, sonst Leer (R13, R16, R65, R7)."""
+        if "terms" in args:
+            return "Die Anfrage führt ein eigenes Feld terms; die Termliste kommt aus der Policy (R22)."
         ok, ground = self._check_arguments(server, tool, args)
         if not ok:
             return ground
@@ -1177,15 +1177,22 @@ class Gateway:
         """Liefert bei Ferscheid CallResult, sonst die request_id."""
         digest = digest_for(session.subject, server, tool, dict(args))
         reason = f"Server {server}, Werkzeug {tool}, Scope der Sitzung"
+        aufruf: dict[str, Any] = {
+            "subject": session.subject,
+            "server": server,
+            "tool": tool,
+            "args": dict(args),
+            "digest": digest,
+            "request_reason": reason,
+        }
         try:
-            response = self._approvals.create_or_get(
-                subject=session.subject,
-                server=server,
-                tool=tool,
-                args=dict(args),
-                digest=digest,
-                request_reason=reason,
-            )
+            policy = self._policies.get(server)
+            entry = policy.tools.get(tool) if isinstance(policy, PolicyServer) else None
+            if entry is not None and entry.terms:
+                aufruf["terms"] = self._term_anfrage_liste(
+                    entry, getattr(self._config, "terms_dir", "./terms")
+                )
+            response = self._approvals.create_or_get(**aufruf)
         except ApprovalUnreachable as exc:
             return self._denied(
                 "approval_unreachable",

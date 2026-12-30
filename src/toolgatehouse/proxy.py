@@ -74,6 +74,26 @@ def lade_pruefer(spec: str) -> Any:
         )
     return funktion
 
+
+def baue_fakten(config: Any) -> Any:
+    """Baut den Faktenleser aus SINN_FACTS_URL, SINN_FACTS_TOKEN, SINN_FACTS_TIMEOUT_S (R16).
+
+    Der Baustein liegt in ``ontologygate.fakten``; fehlt das Paket, bleibt der Leser
+    leer und jeder Prüfer, der ihn braucht, endet mit ``sinn_unreachable``.
+    """
+    url = str(getattr(config, "sinn_facts_url", "") or "").strip()
+    if not url:
+        return None
+    try:
+        from ontologygate.fakten import FaktenClient  # type: ignore[import-not-found,unused-ignore]
+    except ImportError:  # pragma: no cover - Installation ohne Sinnschicht
+        return None
+    return FaktenClient(
+        base_url=url,
+        token=str(getattr(config, "sinn_facts_token", "") or ""),
+        timeout_s=float(getattr(config, "sinn_facts_timeout_s", 2.0)),
+    )
+
 PROXY_TRANSPORTS = ("stdio", "http")
 
 BEARER_SCHEME = "bearer "
@@ -438,6 +458,7 @@ class ProxyService:
             executor=executor,
             nachlader=nachlader,
             pruefer=lade_pruefer(getattr(config, "sinn_pruefer", "")),
+            fakten=baue_fakten(config),
         )
 
     @property

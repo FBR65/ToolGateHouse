@@ -17,6 +17,7 @@ import threading
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Annotated, Any
 from urllib.parse import quote
 
@@ -213,6 +214,7 @@ class CreateBody(BaseModel):
     tool: str
     args: dict[str, object]
     request_reason: str
+    terms: list[dict[str, object]] = []
 
 
 class ApproveBody(BaseModel):
@@ -383,13 +385,25 @@ def create_request(body: CreateBody, runtime: Runtime, identity: GatewayIdentity
     del identity
     args = dict(body.args)
     digest = digest_for(body.subject, body.server, body.tool, args)
+    anzeige = args_display(args, runtime.config.redact_keys)
+    if body.terms:
+        anzeige["terms"] = [
+            {
+                "id": str(term.get("id", "")),
+                "begriff": str(term.get("begriff", "")),
+                "definition": str(term.get("definition", "")),
+                "quelle": str(term.get("quelle", "")),
+                "hash8": str(term.get("term_sha256", ""))[:8],
+            }
+            for term in body.terms
+        ]
     record, _created = runtime.store.create_or_get_request(
         digest=digest,
         subject=body.subject,
         server=body.server,
         tool=body.tool,
         args_redacted=json.dumps(
-            args_display(args, runtime.config.redact_keys),
+            anzeige,
             ensure_ascii=False,
             sort_keys=True,
         ),
@@ -585,7 +599,89 @@ def _render_args(display: Any) -> str:
     return "<br>".join(lines)
 
 
-def _render_list(rows: list[dict[str, Any]]) -> str:
+def _render_termine(display: Any) -> str:
+    """R23: Terme der Anfrage mit Begriff, Definition, Quelle und acht Hexzeichen des Hashes."""
+    if not isinstance(display, Mapping):
+        return ""
+    terme = display.get("terms")
+    if not isinstance(terme, list) or not terme:
+        return ""
+    zeilen: list[str] = []
+    for term in terme:
+        if not isinstance(term, Mapping):
+            continue
+        zeilen.append(
+            "<tr>"
+            + f"<td>{html.escape(str(term.get('id', '')))}</td>"
+            + f"<td>{html.escape(str(term.get('begriff', '')))}</td>"
+            + f"<td>{html.escape(str(term.get('definition', '')))}</td>"
+            + f"<td>{html.escape(str(term.get('quelle', '')))}</td>"
+            + f"<td>{html.escape(str(term.get('hash8', '')))}</td>"
+            + "</tr>"
+        )
+    if not zeilen:
+        return ""
+    return (
+        "<table><thead><tr><th>Term</th><th>Begriff</th><th>Definition</th>"
+        "<th>Quelle</th><th>Hash</th></tr></thead><tbody>"
+        + "".join(zeilen)
+        + "</tbody></table>"
+    )
+
+
+def _render_belege(subject: str, runtime: Any) -> str:
+    """R23: Belege der jüngsten Sitzung des Subjekts; bei `[zu gross]` der Hash.
+
+    Liest die Belegzeilen aus dem Protokoll; ein Fehler ergibt einen kurzen Hinweis
+    und keine Ausnahme, damit die Seite stehen bleibt.
+    """
+    pfad = Path(getattr(runtime.config, "audit_path", "") or ".")
+    try:
+        zeilen = [json.loads(roh) for roh in pfad.read_text(encoding="utf-8").splitlines() if roh.strip()]
+    except (OSError, ValueError):
+        return ""
+    sitzungen = [
+        str(zeile.get("session", ""))
+        for zeile in zeilen
+        if str(zeile.get("subject", "")) == subject and zeile.get("decision") == "evidence"
+    ]
+    if not sitzungen:
+        return ""
+    letzte = sitzungen[-1]
+    zeilen_html: list[str] = []
+    for zeile in zeilen:
+        if str(zeile.get("session", "")) != letzte or zeile.get("decision") != "evidence":
+            continue
+        detail = str(zeile.get("detail", ""))
+        if detail == "[zu gross]":
+            zeilen_html.append(
+                "<tr><td colspan=\"3\">zu gross</td>"
+                f"<td>{html.escape(str(zeile.get('beleg_sha256', ''))[:8])}</td></tr>"
+            )
+            continue
+        try:
+            belege = json.loads(detail) if detail else []
+        except ValueError:
+            continue
+        for beleg in belege if isinstance(belege, list) else []:
+            if not isinstance(beleg, Mapping):
+                continue
+            zeilen_html.append(
+                "<tr>"
+                + f"<td>{html.escape(str(beleg.get('term_id', '')))}</td>"
+                + f"<td>{html.escape(str(beleg.get('wert', '')))}</td>"
+                + f"<td>{html.escape(str(beleg.get('quelle', '')))}</td>"
+                + "</tr>"
+            )
+    if not zeilen_html:
+        return ""
+    return (
+        "<h2>Belege</h2><table><thead><tr><th>Term</th><th>Wert</th><th>Quelle</th>"
+        "</tr></thead><tbody>" + "".join(zeilen_html) + "</tbody></table>"
+    )
+
+
+def _render_list(rows: list[dict[str, Any]], runtime: Any = None) -> str:
     """Tabelle der offenen Anfragen (R41): Subjekt, Server, Werkzeug, Argumente,
     Anlagegrund, Entscheidungsgrund, Zeiten; Aktionen als Formulare mit POST."""
     if not rows:
@@ -601,7 +697,10 @@ def _render_list(rows: list[dict[str, Any]]) -> str:
                 + f'<td>{html.escape(str(row.get("subject") or ""))}</td>'
                 + f'<td>{html.escape(str(row.get("server") or ""))}</td>'
                 + f'<td>{html.escape(str(row.get("tool") or ""))}</td>'
-                + f"<td><pre>{_render_args(row.get('args_redacted'))}</pre></td>"
+                + f"<td><pre>{_render_args(row.get('args_redacted'))}</pre>"
+                + _render_termine(row.get("args_redacted"))
+                + ((_render_belege(str(row.get("subject") or ""), runtime)) if runtime else "")
+                + "</td>"
                 + f'<td>{html.escape(str(row.get("request_reason") or ""))}</td>'
                 + f'<td>{html.escape(str(row.get("decision_reason") or ""))}</td>'
                 + "<td>"
@@ -635,7 +734,7 @@ def page_endpoint(request: Request, runtime: Runtime) -> Response:
         return page_response(_LOGIN_HTML)
     now = iso_now()
     rows = [_view(record, now) for record in runtime.store.list_requests("pending")]
-    return page_response(_render_list(rows))
+    return page_response(_render_list(rows, runtime))
 
 
 async def _form_value(request: Request, field: str) -> str:

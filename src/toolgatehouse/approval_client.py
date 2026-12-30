@@ -8,7 +8,7 @@ ApprovalUnreachable; das Zeitlimit kommt aus TGH_APPROVAL_TIMEOUT_S (R38).
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from typing import Any
 from urllib.parse import quote
 
@@ -44,18 +44,19 @@ class ApprovalHttpClient:
         args: Mapping[str, Any],
         digest: str,
         request_reason: str,
+        terms: Sequence[Mapping[str, Any]] = (),
     ) -> ApprovalResponse:
         """API1 (R29): Anfrage anlegen oder die neueste lebende abholen."""
-        response = self._post(
-            "/v1/requests",
-            {
-                "subject": subject,
-                "server": server,
-                "tool": tool,
-                "args": dict(args),
-                "request_reason": request_reason,
-            },
-        )
+        koerper: dict[str, Any] = {
+            "subject": subject,
+            "server": server,
+            "tool": tool,
+            "args": dict(args),
+            "request_reason": request_reason,
+        }
+        if terms:
+            koerper["terms"] = [dict(item) for item in terms]
+        response = self._post("/v1/requests", koerper)
         if response.status_code not in (200, 409):
             raise ApprovalUnreachable(
                 f"Der Freigabedienst antwortet {response.status_code} (R38)."

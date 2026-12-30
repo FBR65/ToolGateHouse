@@ -48,6 +48,9 @@ class Config:
     sinn_check_timeout_s: float = 2.0  # K3 der Sinnschicht
     sinn_evidence_max_bytes: int = 8192  # K6 der Sinnschicht
     sinn_answer_min: int = 100  # K7 der Sinnschicht
+    sinn_facts_url: str = ""  # K4 der Sinnschicht
+    sinn_facts_token: str = ""  # K11 der Sinnschicht
+    sinn_facts_timeout_s: float = 2.0  # K5 der Sinnschicht
 
 
 def _read(env: Mapping[str, str], key: str, default: str) -> str:
@@ -138,4 +141,7 @@ def from_env(env: Mapping[str, str] | None = None) -> Config:
         sinn_check_timeout_s=_read_float(env, "SINN_CHECK_TIMEOUT_S", 2.0),
         sinn_evidence_max_bytes=_read_positive_int(env, "SINN_EVIDENCE_MAX_BYTES", 8192),
         sinn_answer_min=_read_int(env, "SINN_ANSWER_MIN", 100),
+        sinn_facts_url=env.get("SINN_FACTS_URL", "").strip(),
+        sinn_facts_token=env.get("SINN_FACTS_TOKEN", ""),
+        sinn_facts_timeout_s=_read_float(env, "SINN_FACTS_TIMEOUT_S", 2.0),
     )
