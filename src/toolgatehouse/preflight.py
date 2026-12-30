@@ -1261,11 +1261,9 @@ def _laufe_staende(
             )
             continue
         mit_policy = isinstance(ladung, PolicyServer)
-        if not mit_policy or ladung is None:
-            raise ToolGateError(
-                "preflight", f"Für {server_id} liegt eine unerwartete Fassung vor."
-            )
-        eintraege: Mapping[str, PolicyTool] = ladung.tools
+        eintraege: Mapping[str, PolicyTool] = (
+            ladung.tools if isinstance(ladung, PolicyServer) else {}
+        )
         for name in sorted(definitionen):
             eintrag = eintraege.get(name) if mit_policy else None
             if eintrag is None:

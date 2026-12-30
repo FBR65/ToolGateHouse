@@ -105,6 +105,16 @@ _TOOLS_B_CONFIRMED = [
         "confirmed": False,
     },
     {
+        # Freigabepflichtig: die Batterie läuft, die Konformprobe bleibt aus (R13).
+        "name": "sperre",
+        "description": "Freigabepflichtig gesperrtes Werkzeug.",
+        "schema": support.simple_schema(name2="string"),
+        "rules": {},
+        "tags": ("private",),
+        "approval": True,
+        "cost": 2,
+    },
+    {
         # In der Policy, aber nicht im Manifest (R6).
         "name": "ghost_werkzeug",
         "description": "Steht in der Policy, fehlt im Manifest.",
