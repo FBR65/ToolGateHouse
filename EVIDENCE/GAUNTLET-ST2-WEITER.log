@@ -9,115 +9,81 @@ configfile: pyproject.toml
 testpaths: tests
 plugins: platformdirs-4.16.0, anyio-4.16.0, hypothesis-6.179.0, asyncio-1.5.0, cov-7.1.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collected 223 items
+collected 236 items
 
-tests/test_approval_units.py ........                                    [  3%]
-tests/test_branch_coverage.py .......                                    [  6%]
-tests/test_chain_anchor.py .......                                       [  9%]
-tests/test_cli_inproc.py ........                                        [ 13%]
-tests/test_cli_support.py ......                                         [ 16%]
-tests/test_config_defaults.py ....                                       [ 17%]
-tests/test_core_branches.py .........                                    [ 21%]
-tests/test_policy_validation.py ...........                              [ 26%]
-tests/test_properties_approval.py ....                                   [ 28%]
-tests/test_properties_digest_redact_chain.py .......                     [ 31%]
-tests/test_store_support.py ......                                       [ 34%]
-tests/test_t09_gate.py ...                                               [ 35%]
-tests/test_t10_confirmation_scope.py .....                               [ 38%]
-tests/test_t11_arguments.py .....................                        [ 47%]
-tests/test_t12_budget.py ....                                            [ 49%]
-tests/test_t15_ttl_revoke.py ...                                         [ 50%]
-tests/test_t16_lines.py .....                                            [ 52%]
-tests/test_t18_chain_faults.py ..                                        [ 53%]
-tests/test_t19_shadow.py ......                                          [ 56%]
-tests/test_t20_trifecta.py ...                                           [ 57%]
-tests/test_t23_t52_redaction_limits.py .....                             [ 60%]
-tests/test_t24_startup_blockers.py ........                              [ 63%]
-tests/test_t25_anchor_timeout.py ...                                     [ 65%]
-tests/test_t26_request_creation_digest.py ....                           [ 66%]
-tests/test_t27_approve_consume_once.py ...                               [ 68%]
-tests/test_t28_args_binding.py .                                         [ 68%]
-tests/test_t29_expiry.py ...                                             [ 69%]
-tests/test_t30_deny.py ...                                               [ 71%]
-tests/test_t31_t55_unreachable.py ....                                   [ 73%]
-tests/test_t32_roles.py ......                                           [ 75%]
-tests/test_t33_t57_concurrency.py ....                                   [ 77%]
-tests/test_t34_t43_request_cycle.py ...                                  [ 78%]
-tests/test_t35_t45_t60_page.py ...........                               [ 83%]
-tests/test_t36_token_cli.py ....                                         [ 85%]
-tests/test_t46_consume_failed_line.py ...                                [ 86%]
+tests/test_approval_client_units.py .......                              [  2%]
+tests/test_approval_page_paths.py .....                                  [  5%]
+tests/test_approval_units.py .........                                   [  8%]
+tests/test_branch_coverage.py .......                                    [ 11%]
+tests/test_chain_anchor.py .......                                       [ 14%]
+tests/test_cli_inproc.py ........                                        [ 18%]
+tests/test_cli_support.py ......                                         [ 20%]
+tests/test_config_defaults.py ....                                       [ 22%]
+tests/test_core_branches.py .........                                    [ 26%]
+tests/test_policy_validation.py ...........                              [ 30%]
+tests/test_properties_approval.py ....                                   [ 32%]
+tests/test_properties_digest_redact_chain.py .......                     [ 35%]
+tests/test_store_support.py ......                                       [ 38%]
+tests/test_t09_gate.py ...                                               [ 39%]
+tests/test_t10_confirmation_scope.py .....                               [ 41%]
+tests/test_t11_arguments.py .....................                        [ 50%]
+tests/test_t12_budget.py ....                                            [ 52%]
+tests/test_t15_ttl_revoke.py ...                                         [ 53%]
+tests/test_t16_lines.py .....                                            [ 55%]
+tests/test_t18_chain_faults.py ..                                        [ 56%]
+tests/test_t19_shadow.py ......                                          [ 58%]
+tests/test_t20_trifecta.py ...                                           [ 60%]
+tests/test_t23_t52_redaction_limits.py .....                             [ 62%]
+tests/test_t24_startup_blockers.py ........                              [ 65%]
+tests/test_t25_anchor_timeout.py ...                                     [ 66%]
+tests/test_t26_request_creation_digest.py ....                           [ 68%]
+tests/test_t27_approve_consume_once.py ...                               [ 69%]
+tests/test_t28_args_binding.py .                                         [ 70%]
+tests/test_t29_expiry.py ...                                             [ 71%]
+tests/test_t30_deny.py ...                                               [ 72%]
+tests/test_t31_t55_unreachable.py ....                                   [ 74%]
+tests/test_t32_roles.py ......                                           [ 77%]
+tests/test_t33_t57_concurrency.py ....                                   [ 78%]
+tests/test_t34_t43_request_cycle.py ...                                  [ 80%]
+tests/test_t35_t45_t60_page.py ...........                               [ 84%]
+tests/test_t36_token_cli.py ....                                         [ 86%]
+tests/test_t46_consume_failed_line.py ...                                [ 87%]
 tests/test_t47_store_busy.py ...                                         [ 88%]
-tests/test_t51_restart.py .                                              [ 88%]
-tests/test_t54_t56_timeout_result.py ..                                  [ 89%]
-tests/test_t59_redact_stale.py ..                                        [ 90%]
+tests/test_t51_restart.py .                                              [ 89%]
+tests/test_t54_t56_timeout_result.py ..                                  [ 90%]
+tests/test_t59_redact_stale.py ..                                        [ 91%]
 tests/test_t63_foreign_digest.py ..                                      [ 91%]
 tests/test_t72_t78_store_chain.py ....                                   [ 93%]
 tests/test_verify_messages.py ..............                             [ 99%]
 tests/test_waechter_scripts.py .                                         [100%]
 
-============================= 223 passed in 25.66s =============================
+=============================== warnings summary ===============================
+tests/test_approval_page_paths.py::test_api10_and_11_reject_without_or_with_wrong_cookie
+tests/test_approval_page_paths.py::test_api10_and_11_reject_without_or_with_wrong_cookie
+tests/test_approval_page_paths.py::test_api10_and_11_reject_without_or_with_wrong_cookie
+tests/test_approval_page_paths.py::test_api10_and_11_reject_without_or_with_wrong_cookie
+  /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/starlette/testclient.py:518: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+    return super().request(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 236 passed, 4 warnings in 25.33s =======================
+--- mypy ---
 Success: no issues found in 9 source files
-I001 [*] Import block is un-sorted or un-formatted
-  --> scripts/verify_st2_realrun.py:11:1
-   |
- 9 |   """
-10 |
-11 | / from __future__ import annotations
-12 | |
-13 | | import hashlib
-14 | | import httpx
-15 | | import json
-16 | | import os
-17 | | import socket
-18 | | import subprocess
-19 | | import sys
-20 | | import time
-21 | | from pathlib import Path
-22 | | from tempfile import mkdtemp
-23 | | from urllib.parse import urlencode
-   | |__________________________________^
-24 |
-25 |   REPO = Path(__file__).resolve().parent.parent
-   |
-help: Organize imports
-   |
-13 | import hashlib
-   - import httpx
-14 | import json
---------------------------------------------------------------------------------
-23 |
-24 + import httpx
-25 +
-26 | REPO = Path(__file__).resolve().parent.parent
-   |
-
-F841 Local variable `db` is assigned to but never used
-  --> scripts/verify_st2_realrun.py:74:5
-   |
-72 |     base = f"http://127.0.0.1:{port}"
-73 |     token_file = directory / "approval-tokens.yaml"
-74 |     db = directory / "toolgatehouse.db"
-   |     ^^
-75 |     all_ok = True
-76 |     process: subprocess.Popen[str] | None = None
-   |
-help: Remove assignment to unused variable `db`
-   |
-73 |     token_file = directory / "approval-tokens.yaml"
-   -     db = directory / "toolgatehouse.db"
-74 +     directory / "toolgatehouse.db"
-75 |     all_ok = True
-   |
-note: This is an unsafe fix and may change runtime behavior
-
-Found 2 errors.
-[*] 1 fixable with `--fix` (1 unsafe fix available with `--fix --unsafe-fixes`).
+--- ruff ---
+All checks passed!
+--- eigenschaften ---
 /home/speedy/projects/ToolGateHouse/.venv/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
 The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 
   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
-....                                                                     [100%]
-4 passed in 3.30s
+...........                                                              [100%]
+11 passed in 4.02s
+--- HEAD ---
+10753b2 ST2: Anmeldeformular-Cookie im 409-Fall der Aktionsseite ergänzt
+86b254e ST2: Client-Grundlagen und Fehlwege der Aktionspfade als Tests abgesichert
 841602b ST2: Guard-Test bindet die Pending-Bedingung der Entscheidung auf der Ablageebene
 955b732 ST2 GREEN: Freigabedienst approval.py, Freigabe-Transaktionen, Client, CLI
 f31ba34 ST2 RED: Modulstubs approval und approval_client, Freigaben in store und CLI
+--- versionen ---
+python 3.14.7
+pytest 9.2.0 | mypy ? | httpx 0.29.0 | fastapi 0.170.3 | uvicorn 0.58.0 | starlette 1.11.2 | pydantic 2.14.4 | hypothesis 6.179.0
