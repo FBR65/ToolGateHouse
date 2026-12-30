@@ -127,3 +127,62 @@ def test_t79_invalid_policy_blocks_next_call_until_restored(tmp_path):
     assert abgewiesen["reason"] == "policy_invalid"
     ok, message = tgh_audit.verify_chain(str(tmp_path / "audit.jsonl"))
     assert ok is True, message
+
+
+def test_t79_policy_file_deleted_during_operation(tmp_path):
+    """R11: eine gelöschte Policy-Datei ist eine Änderung; der Aufruf endet
+    danach mit policy_missing bis eine Datei wieder existiert."""
+    gateway, _executor, policy_pfad, session = _betriebs_gateway(tmp_path)
+    erster = gateway.call(session, DEFAULT_SERVER, DEFAULT_TOOL, {})
+    assert erster.ok is True
+    policy_pfad.unlink()
+    zweiter = gateway.call(session, DEFAULT_SERVER, DEFAULT_TOOL, {})
+    assert zweiter.ok is False
+    assert zweiter.code == "policy_missing", zweiter.text
+    zeilen = support.read_audit(tmp_path / "audit.jsonl")
+    assert zeilen[-1]["decision"] == "denied"
+    assert zeilen[-1]["reason"] == "policy_missing"
+
+
+def test_t79_broken_nachlader_fails_closed(tmp_path, monkeypatch):
+    """R11 fail-closed: ein Nachlader, der nicht liefert, beendet den Aufruf
+    mit policy_invalid und einer Zeile denied."""
+    gateway, executor, _policy_pfad, session = _betriebs_gateway(tmp_path)
+
+    def kaputt():
+        raise OSError("Platte weg")
+
+    monkeypatch.setattr(gateway, "_nachlader", kaputt)
+    zweiter = gateway.call(session, DEFAULT_SERVER, DEFAULT_TOOL, {})
+    assert zweiter.ok is False
+    assert zweiter.code == "policy_invalid", zweiter.text
+    assert "nachladen" in zweiter.text, zweiter.text
+    assert executor.calls == [], "ein gescheiterter Nachladen-Aufruf läuft nicht"
+    zeilen = support.read_audit(tmp_path / "audit.jsonl")
+    assert zeilen[-1]["decision"] == "denied"
+    assert zeilen[-1]["reason"] == "policy_invalid"
+
+
+def test_t79_waechter_survives_read_errors_and_recovers(tmp_path, monkeypatch):
+    """policy_waechter: ein Lesefehler verändert die Merker nicht; der nächste
+    Abruf versucht es erneut, bis die Datei wieder lesbar ist (R11)."""
+    policy_dir = tmp_path / "policies"
+    policy_dir.mkdir(parents=True, exist_ok=True)
+    policy_pfad = tgh_policy.policy_path(str(policy_dir), DEFAULT_SERVER)
+    policy_pfad.write_text("mode: enforce\ntools: []\n", encoding="utf-8")
+    lader = tgh_policy.policy_waechter(str(policy_dir), [DEFAULT_SERVER])
+    assert lader() is not None  # erster Abruf: der leere Merker lädt frisch
+    assert lader() is None  # unverändert
+    original = tgh_policy.load_policy
+
+    def kaputt(*args, **kwargs):
+        raise OSError("Platte weg")
+
+    monkeypatch.setattr(tgh_policy, "load_policy", kaputt)
+    policy_pfad.write_text("mode: shadow\ntools: []\n", encoding="utf-8")
+    assert lader() is None  # Lesefehler: Merker zurückgesetzt, kein Abbild
+    monkeypatch.setattr(tgh_policy, "load_policy", original)
+    # Nach dem Heilen liest der Waechter dieselbe Datei noch einmal, weil der
+    # Merker auf dem Stand vor dem Fehler liegt.
+    assert lader() is not None
+    assert lader() is None

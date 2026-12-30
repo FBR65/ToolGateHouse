@@ -176,8 +176,8 @@ class AuditChain:
         """`ts` je Zeile: jetzt, aber mindestens eine Mikrosekunde später als
         die vorige Zeile, damit ts streigend bleibt (R43, R48)."""
         stamp = _parse_ts(now_ts())
-        if stamp is None:  # unmöglich: now_ts() liefert stets das Format von R43
-            return now_ts()
+        # now_ts() liefert stets das Format von R43; ein Bruch ist ein Fehler.
+        assert stamp is not None, "now_ts() lieferte kein Zeitformat nach R43."
         last_ts = _parse_ts(str(last["ts"])) if last is not None else None
         if last_ts is not None and last_ts >= stamp:
             stamp = last_ts + timedelta(microseconds=1)

@@ -198,4 +198,31 @@ def test_t80_kaputte_grundlinie_endet_mit_zwei(gute_daten, capsys):
     code = tgh_cli.main(["preflight"])
     fehler = capsys.readouterr().err
     assert code == 2
-    assert "Grundlinie" in fehler, fehler
+    assert "gültiges JSON" in fehler, fehler
+
+
+def test_t80_grundlinie_ohne_werkzeugzuordnung_endet_mit_zwei(gute_daten, capsys):
+    """Eine Grundlinie ohne Werkzeugzuordnung verhindert den Lauf (R58, K27)."""
+    _daten, grundlinie = gute_daten
+    assert tgh_cli.main(["preflight"]) == 0
+    capsys.readouterr()
+    grundlinie.write_text('{"falsch": true}\n', encoding="utf-8")
+    code = tgh_cli.main(["preflight"])
+    fehler = capsys.readouterr().err
+    assert code == 2
+    assert "Werkzeugzuordnung" in fehler, fehler
+
+
+def test_t80_grundlinie_mit_beschaeftigtem_eintrag_endet_mit_zwei(gute_daten, capsys):
+    """Ein Grundlinieintrag ohne Regelnamen und Definition verhindert den Lauf (R58)."""
+    _daten, grundlinie = gute_daten
+    assert tgh_cli.main(["preflight"]) == 0
+    capsys.readouterr()
+    grundlinie.write_text(
+        json.dumps({"version": 1, "werkzeuge": {"srv-a/datei_lesen": {"regeln": "alle"}}}),
+        encoding="utf-8",
+    )
+    code = tgh_cli.main(["preflight"])
+    fehler = capsys.readouterr().err
+    assert code == 2
+    assert "keine Kontrolle" in fehler, fehler
