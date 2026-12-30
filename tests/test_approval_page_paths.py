@@ -52,11 +52,12 @@ def test_api10_and_11_reject_without_or_with_wrong_cookie(tmp_path):
 
     invalid_cookie = "0" * 64
     for path in (f"/ui/requests/{request_id}/approve", f"/ui/requests/{request_id}/deny"):
-        for cookies, expected in [({}, 401), ({"tgh_approve": invalid_cookie}, 401)]:
-            probe = page.post(path, cookies=cookies)
-            assert probe.status_code == expected, (path, cookies)
+        for jar, expected in [(None, 401), ({"tgh_approve": invalid_cookie}, 401)]:
+            probe = TestClient(app, cookies=jar, follow_redirects=False)
+            answer = probe.post(path)
+            assert answer.status_code == expected, (path, jar)
             # Die Fehlseite trägt die Köpfe von R41.
-            assert probe.headers["X-Frame-Options"] == "DENY"
+            assert answer.headers["X-Frame-Options"] == "DENY"
     # Cookie der Rolle read: 403 (R40, API10/11).
     wrong_role = TestClient(app, follow_redirects=False)
     cookie_login(wrong_role, token_sha(READ_TOKEN))
