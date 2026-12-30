@@ -22,6 +22,7 @@ from . import policy as _policy
 from .config import Config, from_env
 from .core import ToolGateError
 from .policy import PolicyFileError
+from .proxy import PROXY_TRANSPORTS
 from .store import Store
 
 
@@ -47,6 +48,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _token_add(parser, config, args)
         if handler == _approval:
             return _approval(parser, config, args)
+        if handler == _proxy:
+            return _proxy(parser, config, args)
         parser.error("Es ist kein gültiges Kommando gegeben.")
         return 2
     except ToolGateError as exc:
@@ -136,6 +139,18 @@ def _build_parser() -> argparse.ArgumentParser:
         "kennung", nargs="?", default="", help="Kennung der Anfrage bei 'drop'"
     )
     approval_cmd.set_defaults(handler=_approval)
+
+    proxy_cmd = commands.add_parser(
+        "proxy",
+        help="MCP-Proxy starten (stdio oder Streamable HTTP unter /mcp)",
+    )
+    proxy_cmd.add_argument(
+        "--transport",
+        choices=PROXY_TRANSPORTS,
+        default="http",
+        help="Transportform des Proxys (Vorgabe http)",
+    )
+    proxy_cmd.set_defaults(handler=_proxy)
     return parser
 
 
@@ -339,6 +354,14 @@ def _approval_serve(config: Config) -> int:
     from . import approval
 
     uvicorn.run(approval.app, host=config.approval_host, port=config.approval_port)
+    return 0
+
+
+def _proxy(parser: argparse.ArgumentParser, config: Config, args: argparse.Namespace) -> int:
+    """R56, R50: startet den MCP-Proxy über stdio oder Streamable HTTP."""
+    from . import proxy as _proxy_mod
+
+    _proxy_mod.run_proxy(config, transport=args.transport)
     return 0
 
 

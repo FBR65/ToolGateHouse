@@ -1,0 +1,2287 @@
+........................................................................ [ 19%]
+..................................FFFFFFFFFFFFFFFFFFFFF................. [ 38%]
+........................................................................ [ 57%]
+.............................................FFFFFFFFFFFFFFFFFFFF......F [ 76%]
+FF...FFFFFFFF.............FFFFFFFF....FFFFF............................. [ 96%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+_______________ test_property_name_table_maps_every_pair_exactly _______________
+
+    @given(_UNIQUE_PAIRS)
+>   def test_property_name_table_maps_every_pair_exactly(pairs):
+                   ^^^
+
+tests/test_properties_proxy.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+pairs = [('srv-a', 't1')]
+
+    @given(_UNIQUE_PAIRS)
+    def test_property_name_table_maps_every_pair_exactly(pairs):
+        """Die Tabelle trägt je Paar den Namen `server__tool` und löst ihn zurück."""
+>       table = support_proxy.build_name_table(pairs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'support_proxy' has no attribute 'build_name_table'
+E       Failing test case: test_property_name_table_maps_every_pair_exactly(
+E           pairs=[('srv-a', 't1')],
+E       )
+
+tests/test_properties_proxy.py:28: AttributeError
+_______________ test_property_name_table_binds_names_injectively _______________
+
+    @given(_UNIQUE_PAIRS)
+>   def test_property_name_table_binds_names_injectively(pairs):
+                   ^^^
+
+tests/test_properties_proxy.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+pairs = [('srv-a', 't1')]
+
+    @given(_UNIQUE_PAIRS)
+    def test_property_name_table_binds_names_injectively(pairs):
+        """Verschiedene Paare ergeben verschiedene Namen; keine Vergessung (R53)."""
+>       table = support_proxy.build_name_table(pairs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'support_proxy' has no attribute 'build_name_table'
+E       Failing test case: test_property_name_table_binds_names_injectively(
+E           pairs=[('srv-a', 't1')],
+E       )
+
+tests/test_properties_proxy.py:38: AttributeError
+_________________ test_property_name_table_refuses_duplicates __________________
+
+    def test_property_name_table_refuses_duplicates():
+        """Doppelt vergebene Namen enden in einer deutschen Verweigerung."""
+        try:
+>           support_proxy.build_name_table([("s-x", "t1"), ("s-x", "t1")])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'support_proxy' has no attribute 'build_name_table'
+
+tests/test_properties_proxy.py:45: AttributeError
+______________ test_property_wire_rejection_keeps_code_and_ground ______________
+
+    @given(
+>       code=st.sampled_from(
+                   ^^^
+            [
+                "not_allowlisted",
+                "policy_missing",
+                "missing_scope",
+                "unconfirmed",
+                "approval_required",
+                "store_busy",
+            ]
+        ),
+        ground=st.text(min_size=1, max_size=60),
+    )
+
+tests/test_properties_proxy.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'not_allowlisted', ground = '0'
+
+    @given(
+        code=st.sampled_from(
+            [
+                "not_allowlisted",
+                "policy_missing",
+                "missing_scope",
+                "unconfirmed",
+                "approval_required",
+                "store_busy",
+            ]
+        ),
+        ground=st.text(min_size=1, max_size=60),
+    )
+    def test_property_wire_rejection_keeps_code_and_ground(code, ground):
+        """Je Abweisungscode trägt die Drahtform `Code: Grund` als isError (R52)."""
+        result = CallResult(ok=False, code=code, text=ground)
+>       wire = support_proxy.wire_result(result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'support_proxy' has no attribute 'wire_result'
+E       Failing test case: test_property_wire_rejection_keeps_code_and_ground(
+E           code='not_allowlisted',
+E           ground='0',
+E       )
+
+tests/test_properties_proxy.py:68: AttributeError
+________________ test_wire_allowed_child_result_passes_through _________________
+
+    def test_wire_allowed_child_result_passes_through():
+        """Ein erlaubter Aufruf mit einem Kindergebnis reicht seinen Inhalt durch (T38)."""
+        child = CallToolResult(
+            content=[TextContent(type="text", text="Inhalt vom Server")], is_error=False
+        )
+>       wire = support_proxy.wire_result(CallResult(ok=True, code="allowed", text="", value=child))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'support_proxy' has no attribute 'wire_result'
+
+tests/test_proxy_adapters.py:55: AttributeError
+_________________ test_wire_allowed_string_value_becomes_text __________________
+
+    def test_wire_allowed_string_value_becomes_text():
+        """Eine Zeichenkette ist der Text des Ergebnisses."""
+>       wire = support_proxy.wire_result(CallResult(ok=True, code="allowed", text="", value="Hallo"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'support_proxy' has no attribute 'wire_result'
+
+tests/test_proxy_adapters.py:61: AttributeError
+_____________ test_wire_allowed_other_value_becomes_canonical_text _____________
+
+    def test_wire_allowed_other_value_becomes_canonical_text():
+        """Andere Werte laufen als kanonisches JSON in einen Textblock."""
+>       wire = support_proxy.wire_result(CallResult(ok=True, code="allowed", text="", value={"b": 1, "a": 2}))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'support_proxy' has no attribute 'wire_result'
+
+tests/test_proxy_adapters.py:68: AttributeError
+____________________ test_wire_rejection_prefixes_the_code _____________________
+
+    def test_wire_rejection_prefixes_the_code():
+        """Die Abweisung trägt den Code vor dem Grund (R52)."""
+>       wire = support_proxy.wire_result(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+            CallResult(ok=False, code="missing_scope", text="Der Scope fehlt.")
+        )
+E       AttributeError: module 'support_proxy' has no attribute 'wire_result'
+
+tests/test_proxy_adapters.py:74: AttributeError
+____________________ test_wire_tool_error_keeps_its_prefix _____________________
+
+    def test_wire_tool_error_keeps_its_prefix():
+        """tool_error bleibt bei vorhandenem Vorwort unverändert (T77)."""
+>       wire = support_proxy.wire_result(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+            CallResult(ok=False, code="tool_error", text="tool_error: Zeitüberschreitung.")
+        )
+E       AttributeError: module 'support_proxy' has no attribute 'wire_result'
+
+tests/test_proxy_adapters.py:83: AttributeError
+______________ test_wire_tool_error_adds_the_prefix_when_missing _______________
+
+    def test_wire_tool_error_adds_the_prefix_when_missing():
+        """Ohne Vorwort wird tool_error als Vorwort ergänzt."""
+>       wire = support_proxy.wire_result(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+            CallResult(ok=False, code="tool_error", text="Der Aufruf ist gescheitert.")
+        )
+E       AttributeError: module 'support_proxy' has no attribute 'wire_result'
+
+tests/test_proxy_adapters.py:92: AttributeError
+______________ test_to_mcp_tool_carries_external_name_and_schema _______________
+
+    def test_to_mcp_tool_carries_external_name_and_schema():
+        """Die Werkzeugform trägt den externen Namen, Beschreibung und Schema."""
+>       entry = support_proxy.ProxyToolEntry(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            external_name="srv-a__t1", description="Lese eins", input_schema=SCHEMA, annotations={}
+        )
+E       AttributeError: module 'support_proxy' has no attribute 'ProxyToolEntry'
+
+tests/test_proxy_adapters.py:105: AttributeError
+____________ test_to_mcp_tool_carries_annotations_from_the_manifest ____________
+
+    def test_to_mcp_tool_carries_annotations_from_the_manifest():
+        """Anmerkungen aus dem Manifest erscheinen als ToolAnnotations."""
+>       entry = support_proxy.ProxyToolEntry(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            external_name="srv-a__t1",
+            description="Lese eins",
+            input_schema=SCHEMA,
+            annotations={"title": "Probe", "read_only_hint": True},
+        )
+E       AttributeError: module 'support_proxy' has no attribute 'ProxyToolEntry'
+
+tests/test_proxy_adapters.py:117: AttributeError
+____________ test_session_of_stdio_transport_uses_the_fixed_session ____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_session_of_stdio_transpor0')
+
+    def test_session_of_stdio_transport_uses_the_fixed_session(tmp_path):
+        """Im stdio-Betrieb liefert die Sitzungslesung die Festsitzung, ohne Kontext."""
+>       service, record = _service(tmp_path, transport="stdio")
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_proxy_adapters.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_proxy_adapters.py:32: in _service
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_session_of_stdio_transpor0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064dbfb460>, auditor = None
+approvals = None, executor = None, opener = None
+stdio_session = SessionRecord(id='d2b8cedf399d4d1c859900187c805ad7', subject='bot', scopes=('srv-a:t1',), max_calls=20, spend_limit=0....730648, expires_at=1798652273.8730648, token_sha256='fe81e323ae2e00fe64ce52c3d65a9271d3a2f263561a09014125adcdce6ba870')
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+_____________ test_session_of_http_transport_reads_the_guard_scope _____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_session_of_http_transport0')
+
+    def test_session_of_http_transport_reads_the_guard_scope(tmp_path):
+        """Im HTTP-Betrieb liest die Sitzungslesung den Scope, den der Wächter gesetzt hat."""
+>       service, record = _service(tmp_path)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests/test_proxy_adapters.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_proxy_adapters.py:32: in _service
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_session_of_http_transport0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064dbfb150>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+__________ test_session_of_http_transport_without_guard_scope_is_none __________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_session_of_http_transport1')
+
+    def test_session_of_http_transport_without_guard_scope_is_none(tmp_path):
+        """Ohne den Wächter-Scope liefert die Lesung None, und der Händler weist den Start
+        ordentlich ab."""
+>       service, _record = _service(tmp_path)
+                           ^^^^^^^^^^^^^^^^^^
+
+tests/test_proxy_adapters.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_proxy_adapters.py:32: in _service
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_session_of_http_transport1/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064dab4440>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+___________________ test_mcp_handler_lists_the_scoped_tools ____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_mcp_handler_lists_the_sco0')
+
+    def test_mcp_handler_lists_the_scoped_tools(tmp_path):
+        """Der tools/list-Händler liefert die geprüften Werkzeuge als ListToolsResult (T37)."""
+        manifest_dict = support_proxy.write_tree(
+            tmp_path,
+            servers_entries=HTTP_ENTRIES,
+            tools={
+                SERVER_A: {
+                    "t1": ("Lese eins", SCHEMA),
+                    "t2": ("Ohne Scope", SCHEMA),
+                }
+            },
+            policies_builder=lambda md: {
+                SERVER_A: [
+                    support_proxy.confirmed_tool(SERVER_A, "t1", manifest_dict=md),
+                    support_proxy.confirmed_tool(
+                        SERVER_A, "t2", manifest_dict=md, scope="srv-a:fremd-scope"
+                    ),
+                ]
+            },
+        )
+>       service, _store, record, _token = support_proxy.make_service(
+            tmp_path,
+            manifest_dict=manifest_dict,
+            servers_entries=HTTP_ENTRIES,
+            policy_servers=(SERVER_A,),
+            session_scopes=("srv-a:t1",),
+        )
+
+tests/test_proxy_adapters.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_mcp_handler_lists_the_sco0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='a52e143ccee701bbdd7b80f9ae97ad9e7e58f3efb9765ca528145450ef90d4ed')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...43b30904b8c44a3257160225eab05b908e11adc60aabde4c762f688', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064dbfb2a0>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+______________ test_mcp_call_handler_wires_rejection_and_success _______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_mcp_call_handler_wires_re0')
+
+    def test_mcp_call_handler_wires_rejection_and_success(tmp_path):
+        """Der tools/call-Händler liefert Ablehnung als isError und Erfolg durch (T38)."""
+        executor = support.SpyExecutor(result="probe-antwort")
+>       service, record = _service(tmp_path, executor=executor)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_proxy_adapters.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_proxy_adapters.py:32: in _service
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_mcp_call_handler_wires_re0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064dab5630>, auditor = None
+approvals = None, executor = <support.SpyExecutor object at 0x7c064da9f8d0>
+opener = None, stdio_session = None, table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+_______________ test_mcp_call_handler_without_arguments_rejects ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_mcp_call_handler_without_0')
+
+    def test_mcp_call_handler_without_arguments_rejects(tmp_path):
+        """Fehlende Pflichtargumente enden als bad_arguments in der Drahtform (R16)."""
+>       service, record = _service(tmp_path)
+                          ^^^^^^^^^^^^^^^^^^
+
+tests/test_proxy_adapters.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_proxy_adapters.py:32: in _service
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_mcp_call_handler_without_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064dab43d0>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+___________ test_call_upstream_turns_child_is_error_into_tool_error ____________
+
+    def test_call_upstream_turns_child_is_error_into_tool_error():
+        """Ein isError des Kindaufrufs wird ein Werkzeugfehler mit deutschem Text (R52)."""
+        entry = SimpleNamespace(id="srv-a", transport="http", url="http://127.0.0.1:9101/mcp")
+        child = CallToolResult(
+            content=[TextContent(type="text", text="Der Server meldet einen Fehler.")],
+            is_error=True,
+        )
+    
+        def opener(_entry, _tool, _args):
+            return child
+    
+        with pytest.raises(Exception) as excinfo:
+            support_proxy.call_upstream(entry, "t1", {}, opener=opener)
+>       assert excinfo.value.code == "tool_error"
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'AttributeError' object has no attribute 'code'
+
+tests/test_proxy_adapters.py:239: AttributeError
+________________ test_call_upstream_passthrough_on_plain_result ________________
+
+    def test_call_upstream_passthrough_on_plain_result():
+        """Der normale Kindergebnis läuft unverändert in den Kern."""
+        entry = SimpleNamespace(id="srv-a", transport="http", url="http://127.0.0.1:9101/mcp")
+        child = SimpleNamespace(content="irgendwas", is_error=False)
+    
+        def opener(_entry, _tool, _args):
+            return child
+    
+>       value = support_proxy.call_upstream(entry, "t1", {"path": "x"}, opener=opener)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'support_proxy' has no attribute 'call_upstream'
+
+tests/test_proxy_adapters.py:251: AttributeError
+____________ test_call_upstream_without_entry_refuses_as_tool_error ____________
+
+    def test_call_upstream_without_entry_refuses_as_tool_error():
+        """Ein unbekannter Server (kein Eintrag) endet als Werkzeugfehler; der Server
+        selbst wird nie aufgerufen."""
+        called: list[tuple] = []
+    
+        def opener(_entry, _tool, _args):
+            called.append(("x",))
+            return None
+    
+        with pytest.raises(ToolGateError) as excinfo:
+>           support_proxy.call_upstream(None, "t1", {}, opener=opener)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'support_proxy' has no attribute 'call_upstream'
+
+tests/test_proxy_adapters.py:265: AttributeError
+__________ test_t37_listing_carries_only_confirmed_current_and_scoped __________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t37_listing_carries_only_0')
+
+    def test_t37_listing_carries_only_confirmed_current_and_scoped(tmp_path):
+        """Der Umfang der Auflistung: beide t1 erscheinen; unbestätigt, veraltet und
+        ohne Scope fehlen."""
+>       service, record = _make(tmp_path, scopes=("srv-a:t1", "srv-b:t1"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t37_tools_list.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t37_tools_list.py:61: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t37_listing_carries_only_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='3e9e64853168c9da9537859ef32cd4c5680a238d6f1adbefa4e647cdb27a82c7')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=('...0779d8b7353c12c9d30be1f226a38551c0c2466fb127a05f37349a0', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp'), ServerEntry(id='srv-b', transport='http', command='', args=(), url='http://127.0.0.1:9102/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064ccb6740>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+______________ test_t37_listing_entry_carries_manifest_definition ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t37_listing_entry_carries0')
+
+    def test_t37_listing_entry_carries_manifest_definition(tmp_path):
+        """Beschreibung und Schema der Auflistung kommen aus dem Manifest."""
+>       service, record = _make(tmp_path, scopes=("srv-a:t1", "srv-b:t1"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t37_tools_list.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t37_tools_list.py:61: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t37_listing_entry_carries0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='3e9e64853168c9da9537859ef32cd4c5680a238d6f1adbefa4e647cdb27a82c7')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=('...0779d8b7353c12c9d30be1f226a38551c0c2466fb127a05f37349a0', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp'), ServerEntry(id='srv-b', transport='http', command='', args=(), url='http://127.0.0.1:9102/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064cc02ba0>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+______________ test_t37_unconfirmed_tool_is_missing_from_listing _______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t37_unconfirmed_tool_is_m0')
+
+    def test_t37_unconfirmed_tool_is_missing_from_listing(tmp_path):
+        """Ein Werkzeug mit leeren Bestätigungsfeldern fehlt in der Auflistung (R51)."""
+>       service, record = _make(tmp_path, scopes=("srv-a:t1", "srv-b:t1"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t37_tools_list.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t37_tools_list.py:61: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t37_unconfirmed_tool_is_m0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='3e9e64853168c9da9537859ef32cd4c5680a238d6f1adbefa4e647cdb27a82c7')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=('...0779d8b7353c12c9d30be1f226a38551c0c2466fb127a05f37349a0', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp'), ServerEntry(id='srv-b', transport='http', command='', args=(), url='http://127.0.0.1:9102/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064ccb4a60>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+_________________ test_t37_stale_tool_is_missing_from_listing __________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t37_stale_tool_is_missing0')
+
+    def test_t37_stale_tool_is_missing_from_listing(tmp_path):
+        """Ein Werkzeug mit abweichendem Bestätigungshash fehlt in der Auflistung (R51, R8)."""
+>       service, record = _make(tmp_path, scopes=("srv-a:t1", "srv-b:t1"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t37_tools_list.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t37_tools_list.py:61: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t37_stale_tool_is_missing0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='3e9e64853168c9da9537859ef32cd4c5680a238d6f1adbefa4e647cdb27a82c7')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=('...0779d8b7353c12c9d30be1f226a38551c0c2466fb127a05f37349a0', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp'), ServerEntry(id='srv-b', transport='http', command='', args=(), url='http://127.0.0.1:9102/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064ccb7070>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+_______________ test_t37_scope_not_held_is_missing_from_listing ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t37_scope_not_held_is_mis0')
+
+    def test_t37_scope_not_held_is_missing_from_listing(tmp_path):
+        """Ohne den Scope der Policy fehlt das bestätigte Werkzeug in der Auflistung (R51, R12)."""
+>       service, record = _make(tmp_path, scopes=("srv-a:t1", "srv-b:t1"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t37_tools_list.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t37_tools_list.py:61: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t37_scope_not_held_is_mis0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='3e9e64853168c9da9537859ef32cd4c5680a238d6f1adbefa4e647cdb27a82c7')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=('...0779d8b7353c12c9d30be1f226a38551c0c2466fb127a05f37349a0', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp'), ServerEntry(id='srv-b', transport='http', command='', args=(), url='http://127.0.0.1:9102/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064ccb7bd0>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+______________________ test_t37_empty_scope_lists_nothing ______________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t37_empty_scope_lists_not0')
+
+    def test_t37_empty_scope_lists_nothing(tmp_path):
+        """Eine Sitzung ohne jeden Scope bekommt eine leere Auflistung."""
+>       service, record = _make(tmp_path, scopes=())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t37_tools_list.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t37_tools_list.py:61: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t37_empty_scope_lists_not0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='3e9e64853168c9da9537859ef32cd4c5680a238d6f1adbefa4e647cdb27a82c7')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=('...0779d8b7353c12c9d30be1f226a38551c0c2466fb127a05f37349a0', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp'), ServerEntry(id='srv-b', transport='http', command='', args=(), url='http://127.0.0.1:9102/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c354050>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+__________ test_t38_rejected_call_is_wire_error_with_code_and_ground ___________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t38_rejected_call_is_wire0')
+
+    def test_t38_rejected_call_is_wire_error_with_code_and_ground(tmp_path):
+        """Ein vom Kern abgewiesener Aufruf wird als isError mit `Code: Grund` geliefert."""
+>       service, record = _make(tmp_path)
+                          ^^^^^^^^^^^^^^^
+
+tests/test_t38_rejection_wire.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t38_rejection_wire.py:42: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t38_rejected_call_is_wire0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='19380c04fe400d747a755862865e0146530e77be94e0ededeb61f8a9a63c9a5c')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...cope='srv-a:t9', tags=(), approval=False, cost=0.0, rules={}, confirmed_sha256='', confirmed_by='', confirmed_at='')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064ccb7930>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+_________________ test_t38_rejection_does_not_reach_the_server _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t38_rejection_does_not_re0')
+
+    def test_t38_rejection_does_not_reach_the_server(tmp_path):
+        """Bei einer Abweisung wird der Werkzeugserver nicht aufgerufen (R52)."""
+        executor = support.SpyExecutor()
+>       service, record = _make(tmp_path, executor=executor)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t38_rejection_wire.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t38_rejection_wire.py:42: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t38_rejection_does_not_re0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='19380c04fe400d747a755862865e0146530e77be94e0ededeb61f8a9a63c9a5c')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...cope='srv-a:t9', tags=(), approval=False, cost=0.0, rules={}, confirmed_sha256='', confirmed_by='', confirmed_at='')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064ccb5080>, auditor = None
+approvals = None, executor = <support.SpyExecutor object at 0x7c064d53f9d0>
+opener = None, stdio_session = None, table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+________________ test_t38_allowed_call_returns_executor_result _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t38_allowed_call_returns_0')
+
+    def test_t38_allowed_call_returns_executor_result(tmp_path):
+        """Ein erlaubter Aufruf erreicht den Ausführer und liefert sein Ergebnis."""
+        executor = support.SpyExecutor(result={"probe": "antwort"})
+>       service, record = _make(tmp_path, executor=executor)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t38_rejection_wire.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t38_rejection_wire.py:42: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t38_allowed_call_returns_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='19380c04fe400d747a755862865e0146530e77be94e0ededeb61f8a9a63c9a5c')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...cope='srv-a:t9', tags=(), approval=False, cost=0.0, rules={}, confirmed_sha256='', confirmed_by='', confirmed_at='')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064ccb46e0>, auditor = None
+approvals = None, executor = <support.SpyExecutor object at 0x7c064c366a50>
+opener = None, stdio_session = None, table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+_________________ test_t38_wire_missing_scope_carries_the_code _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t38_wire_missing_scope_ca0')
+
+    def test_t38_wire_missing_scope_carries_the_code(tmp_path):
+        """Der Scope-Abweisung trägt den Code mit dem Grund in der Drahtform (R52, R15)."""
+        executor = support.SpyExecutor()
+        manifest_dict = support_proxy.write_tree(
+            tmp_path,
+            servers_entries=HTTP_ENTRIES,
+            tools={SERVER_A: {"t1": ("Lese eins", SCHEMA)}},
+            policies_builder=lambda md: {
+                SERVER_A: [support_proxy.confirmed_tool(SERVER_A, "t1", manifest_dict=md)]
+            },
+        )
+>       service, _store, record, _token = support_proxy.make_service(
+            tmp_path,
+            manifest_dict=manifest_dict,
+            servers_entries=HTTP_ENTRIES,
+            policy_servers=(SERVER_A,),
+            session_scopes=("srv-a:fremd",),
+            executor=executor,
+        )
+
+tests/test_t38_rejection_wire.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t38_wire_missing_scope_ca0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064cc00de0>, auditor = None
+approvals = None, executor = <support.SpyExecutor object at 0x7c064c3665d0>
+opener = None, stdio_session = None, table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+__________________ test_t38_tool_error_keeps_the_ground_text ___________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t38_tool_error_keeps_the_0')
+
+    def test_t38_tool_error_keeps_the_ground_text(tmp_path):
+        """Ein Ausführungsfehler kommt mit tool_error und Grund als isError (R52, R66)."""
+        executor = support.SpyExecutor(error=RuntimeError("Der Server ist kaputt."))
+        manifest_dict = support_proxy.write_tree(
+            tmp_path,
+            servers_entries=HTTP_ENTRIES,
+            tools={SERVER_A: {"t1": ("Lese eins", SCHEMA)}},
+            policies_builder=lambda md: {
+                SERVER_A: [support_proxy.confirmed_tool(SERVER_A, "t1", manifest_dict=md)]
+            },
+        )
+>       service, _store, record, _token = support_proxy.make_service(
+            tmp_path,
+            manifest_dict=manifest_dict,
+            servers_entries=HTTP_ENTRIES,
+            policy_servers=(SERVER_A,),
+            session_scopes=("srv-a:t1",),
+            executor=executor,
+        )
+
+tests/test_t38_rejection_wire.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t38_tool_error_keeps_the_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064cc02ac0>, auditor = None
+approvals = None, executor = <support.SpyExecutor object at 0x7c064ccf4cd0>
+opener = None, stdio_session = None, table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+____________ test_t39_same_tool_name_on_two_servers_stays_separated ____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t39_same_tool_name_on_two0')
+
+    def test_t39_same_tool_name_on_two_servers_stays_separated(tmp_path):
+        """Beide Server tragen das Werkzeug getrennt als `server__tool`; kein Kollidieren."""
+>       service, record = _make(tmp_path)
+                          ^^^^^^^^^^^^^^^
+
+tests/test_t39_name_table.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t39_name_table.py:38: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t39_same_tool_name_on_two0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Von A', input_schema={'type':...d': ['path']}, annotations={}, definition_sha256='e85310a45b44890f1b58358a5c97b46d3e1b47442cf881a625f5eb13119810c2')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...37d1a60bf6ecca75f856dc3d21ae829ba6bcfb8e292eb0434c28983', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp'), ServerEntry(id='srv-b', transport='http', command='', args=(), url='http://127.0.0.1:9102/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c3551d0>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+__________ test_t39_routing_by_external_name_reaches_the_right_server __________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t39_routing_by_external_n0')
+
+    def test_t39_routing_by_external_name_reaches_the_right_server(tmp_path):
+        """Jeder externe Name führt zum richtigen Server-Werkzeug-Paar; Antworten laufen
+        über die Kennung der Anforderung, nicht über den Namen."""
+        executor = support.SpyExecutor()
+>       service, record = _make(tmp_path, executor=executor)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t39_name_table.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t39_name_table.py:38: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t39_routing_by_external_n0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Von A', input_schema={'type':...d': ['path']}, annotations={}, definition_sha256='e85310a45b44890f1b58358a5c97b46d3e1b47442cf881a625f5eb13119810c2')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...37d1a60bf6ecca75f856dc3d21ae829ba6bcfb8e292eb0434c28983', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp'), ServerEntry(id='srv-b', transport='http', command='', args=(), url='http://127.0.0.1:9102/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c355470>, auditor = None
+approvals = None, executor = <support.SpyExecutor object at 0x7c064cc6b4d0>
+opener = None, stdio_session = None, table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+______________ test_t39_duplicate_external_name_refuses_the_start ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t39_duplicate_external_na0')
+
+    def test_t39_duplicate_external_name_refuses_the_start(tmp_path):
+        """Ein doppelt vergebener Name bricht mit einer deutlichen deutschen Meldung ab."""
+        try:
+>           support_proxy.build_name_table([("s-x", "t1"), ("s-x", "t1")])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'support_proxy' has no attribute 'build_name_table'
+
+tests/test_t39_name_table.py:71: AttributeError
+___________________ test_t40_guard_returns_401_without_token ___________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t40_guard_returns_401_wit0')
+
+    def test_t40_guard_returns_401_without_token(tmp_path):
+        """Ohne Bearer-Kopf antwortet der Wächter 401, ohne die Anfrage weiterzureichen."""
+>       service, _store, _record, _token = _make(tmp_path)
+                                           ^^^^^^^^^^^^^^^
+
+tests/test_t40_tokens.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t40_tokens.py:28: in _make
+    return support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t40_guard_returns_401_wit0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c354c90>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+_________________ test_t40_guard_returns_401_on_unknown_token __________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t40_guard_returns_401_on_0')
+
+    def test_t40_guard_returns_401_on_unknown_token(tmp_path):
+        """Ein unbekanntes Token ergibt 401, ohne den Aufruf weiterzureichen."""
+>       service, _store, _record, _token = _make(tmp_path)
+                                           ^^^^^^^^^^^^^^^
+
+tests/test_t40_tokens.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t40_tokens.py:28: in _make
+    return support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t40_guard_returns_401_on_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c357460>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+______________ test_t40_guard_passes_the_resolved_session_through ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t40_guard_passes_the_reso0')
+
+    def test_t40_guard_passes_the_resolved_session_through(tmp_path):
+        """Mit gültigem Token reicht der Wächter die aufgelöste Sitzung im Scope weiter."""
+>       service, _store, record, token = _make(tmp_path)
+                                         ^^^^^^^^^^^^^^^
+
+tests/test_t40_tokens.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t40_tokens.py:28: in _make
+    return support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t40_guard_passes_the_reso0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c357230>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+_____________________ test_t40_stdio_unknown_token_exits_2 _____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t40_stdio_unknown_token_e0')
+
+    def test_t40_stdio_unknown_token_exits_2(tmp_path):
+        """Im stdio-Betrieb endet der Proxy mit einem unbekannten Token mit Exitcode 2."""
+        manifest_dict = support_proxy.write_tree(
+            tmp_path,
+            servers_entries=[],
+            tools={},
+            policies_builder=lambda md: ({}),
+        )
+        assert manifest_dict == {"servers": []}
+        proc = support_proxy.run_proxy_cli(
+            tmp_path,
+            "--transport",
+            "stdio",
+            env=support_proxy.proxy_env(tmp_path, TGH_SESSION_TOKEN="weder-gekannnt-noch-gesetzt"),
+        )
+>       assert proc.returncode == 2, proc.stdout + proc.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<frozen runpy>", line 203, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 369, in <module>
+E             raise SystemExit(main())
+E                              ~~~~^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 52, in main
+E             return _proxy(parser, config, args)
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 364, in _proxy
+E             _proxy_mod.run_proxy(config, transport=args.transport)
+E             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/proxy.py", line 134, in run_proxy
+E             raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E         NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+E         
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/home/speedy/projects/ToolGateHouse/.venv/bin/python', '-m', 'toolgatehouse.cli', 'proxy', '--...ementedError("R50: der Start folgt im GREEN-Schritt.")\nNotImplementedError: R50: der Start folgt im GREEN-Schritt.\n').returncode
+
+tests/test_t40_tokens.py:104: AssertionError
+_____________________ test_t40_stdio_missing_token_exits_2 _____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t40_stdio_missing_token_e0')
+
+    def test_t40_stdio_missing_token_exits_2(tmp_path):
+        """Ohne TGH_SESSION_TOKEN endet der stdio-Proxy mit Exitcode 2 (R50)."""
+        manifest_dict = support_proxy.write_tree(
+            tmp_path,
+            servers_entries=[],
+            tools={},
+            policies_builder=lambda md: ({}),
+        )
+        assert manifest_dict == {"servers": []}
+        env = support_proxy.proxy_env(tmp_path)
+        env.pop("TGH_SESSION_TOKEN", None)
+        proc = support_proxy.run_proxy_cli(tmp_path, "--transport", "stdio", env=env)
+>       assert proc.returncode == 2, proc.stdout + proc.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<frozen runpy>", line 203, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 369, in <module>
+E             raise SystemExit(main())
+E                              ~~~~^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 52, in main
+E             return _proxy(parser, config, args)
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 364, in _proxy
+E             _proxy_mod.run_proxy(config, transport=args.transport)
+E             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/proxy.py", line 134, in run_proxy
+E             raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E         NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+E         
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/home/speedy/projects/ToolGateHouse/.venv/bin/python', '-m', 'toolgatehouse.cli', 'proxy', '--...ementedError("R50: der Start folgt im GREEN-Schritt.")\nNotImplementedError: R50: der Start folgt im GREEN-Schritt.\n').returncode
+
+tests/test_t40_tokens.py:120: AssertionError
+__________ test_t40_resolve_session_rejects_unknown_and_empty_tokens ___________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t40_resolve_session_rejec0')
+
+    def test_t40_resolve_session_rejects_unknown_and_empty_tokens(tmp_path):
+        """Ein fremdes und ein leeres Token lösen keine Sitzung auf (R22)."""
+>       service, _store, record, token = _make(tmp_path)
+                                         ^^^^^^^^^^^^^^^
+
+tests/test_t40_tokens.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t40_tokens.py:28: in _make
+    return support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t40_resolve_session_rejec0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c3407c0>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+___________ test_t48_changed_definition_refuses_with_server_and_tool ___________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t48_changed_definition_re0')
+
+    def test_t48_changed_definition_refuses_with_server_and_tool(tmp_path):
+        """Die geänderte Definition bricht mit Server- und Werkzeugangabe ab (R64, T48)."""
+        from toolgatehouse.core import Manifest
+        from toolgatehouse import discover as _discover
+        from toolgatehouse import proxy as _proxy
+        from toolgatehouse.proxy import ProxyConfigError
+    
+        manifest_dict, servers_entries, registry = _test_env(tmp_path, changed=True)
+        manifest = Manifest.from_dict(manifest_dict)
+        entries = _discover.load_server_entries(support_discover.servers_file(
+            tmp_path / "servers.yaml", servers_entries
+        ))
+        listener = support_discover.RecordingListener(registry)
+        try:
+>           _proxy.check_upstream_manifest(entries, manifest, listener)
+
+tests/test_t48_manifest_check.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp'), ServerEntry(id='srv-b', transport='http', command='', args=(), url='http://127.0.0.1:9102/mcp')]
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='9c9f143997ae5233cf3bc6c9a7475fe5606e0ff2f463438e5e3610e06f8f4dc9')}})
+listener = <support_discover.RecordingListener object at 0x7c064e374950>
+
+    def check_upstream_manifest(entries: Sequence[Any], manifest: Any, listener: Any = None) -> None:
+        """Vergleicht beim Start je Server tools/list mit dem Manifest (R64, T48)."""
+>       raise NotImplementedError("R64: der Startvergleich folgt im GREEN-Schritt.")
+E       NotImplementedError: R64: der Startvergleich folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:69: NotImplementedError
+_________________ test_t48_tool_missing_from_manifest_refuses __________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t48_tool_missing_from_man0')
+
+    def test_t48_tool_missing_from_manifest_refuses(tmp_path):
+        """Ein Werkzeug, das im Manifest fehlt, verhindert den Start (R64)."""
+        from toolgatehouse.core import Manifest
+        from toolgatehouse import discover as _discover
+        from toolgatehouse import proxy as _proxy
+        from toolgatehouse.proxy import ProxyConfigError
+    
+        manifest_dict, servers_entries, registry = _test_env(tmp_path, extra_tool=True)
+        manifest = Manifest.from_dict(manifest_dict)
+        entries = _discover.load_server_entries(support_discover.servers_file(
+            tmp_path / "servers.yaml", servers_entries
+        ))
+        listener = support_discover.RecordingListener(registry)
+        try:
+>           _proxy.check_upstream_manifest(entries, manifest, listener)
+
+tests/test_t48_manifest_check.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp'), ServerEntry(id='srv-b', transport='http', command='', args=(), url='http://127.0.0.1:9102/mcp')]
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='9c9f143997ae5233cf3bc6c9a7475fe5606e0ff2f463438e5e3610e06f8f4dc9')}})
+listener = <support_discover.RecordingListener object at 0x7c064cc7d4f0>
+
+    def check_upstream_manifest(entries: Sequence[Any], manifest: Any, listener: Any = None) -> None:
+        """Vergleicht beim Start je Server tools/list mit dem Manifest (R64, T48)."""
+>       raise NotImplementedError("R64: der Startvergleich folgt im GREEN-Schritt.")
+E       NotImplementedError: R64: der Startvergleich folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:69: NotImplementedError
+__________________ test_t48_equal_definitions_pass_the_check ___________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t48_equal_definitions_pas0')
+
+    def test_t48_equal_definitions_pass_the_check(tmp_path):
+        """Uneingeschränkt gleiche Definitionen lassen den Vergleich durch."""
+        from toolgatehouse.core import Manifest
+        from toolgatehouse import discover as _discover
+        from toolgatehouse import proxy as _proxy
+    
+        manifest_dict, servers_entries, registry = _test_env(tmp_path)
+        manifest = Manifest.from_dict(manifest_dict)
+        entries = _discover.load_server_entries(support_discover.servers_file(
+            tmp_path / "servers.yaml", servers_entries
+        ))
+        listener = support_discover.RecordingListener(registry)
+>       _proxy.check_upstream_manifest(entries, manifest, listener)
+
+tests/test_t48_manifest_check.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp'), ServerEntry(id='srv-b', transport='http', command='', args=(), url='http://127.0.0.1:9102/mcp')]
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='9c9f143997ae5233cf3bc6c9a7475fe5606e0ff2f463438e5e3610e06f8f4dc9')}})
+listener = <support_discover.RecordingListener object at 0x7c064cc7edb0>
+
+    def check_upstream_manifest(entries: Sequence[Any], manifest: Any, listener: Any = None) -> None:
+        """Vergleicht beim Start je Server tools/list mit dem Manifest (R64, T48)."""
+>       raise NotImplementedError("R64: der Startvergleich folgt im GREEN-Schritt.")
+E       NotImplementedError: R64: der Startvergleich folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:69: NotImplementedError
+______________ test_t50_proxy_refuses_start_without_anchor_target ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t50_proxy_refuses_start_w0')
+
+    def test_t50_proxy_refuses_start_without_anchor_target(tmp_path):
+        """Ohne jedes Ankerziel verweigert der Proxy den Start (R47, T50)."""
+        config = _base_config(tmp_path, anchor_path="", anchor_url="")
+        with pytest.raises(ToolGateError) as excinfo:
+>           tgh_proxy.run_proxy(config, transport="http")
+
+tests/test_t50_t70_t71_start.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t50_proxy_refuses_start_w0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+transport = 'http'
+
+    def run_proxy(config: Any, transport: str = "http") -> None:
+        """Startet den Proxy als Prozessform; Startfehler enden mit Exitcode 2 in der CLI (R50, R58)."""
+>       raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E       NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:134: NotImplementedError
+____________ test_t75_proxy_refuses_start_with_both_anchor_targets _____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t75_proxy_refuses_start_w0')
+
+    def test_t75_proxy_refuses_start_with_both_anchor_targets(tmp_path):
+        """Sind beide Ankerziele gesetzt, startet der Proxy nicht (T75)."""
+        config = _base_config(
+            tmp_path, anchor_url="https://127.0.0.1:9000/anchor"
+        )
+        assert config.anchor_path != ""
+        with pytest.raises(ToolGateError) as excinfo:
+>           tgh_proxy.run_proxy(config, transport="http")
+
+tests/test_t50_t70_t71_start.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t75_proxy_refuses_start_w0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+transport = 'http'
+
+    def run_proxy(config: Any, transport: str = "http") -> None:
+        """Startet den Proxy als Prozessform; Startfehler enden mit Exitcode 2 in der CLI (R50, R58)."""
+>       raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E       NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:134: NotImplementedError
+____________ test_t70_proxy_refuses_start_with_empty_approval_token ____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t70_proxy_refuses_start_w0')
+
+    def test_t70_proxy_refuses_start_with_empty_approval_token(tmp_path):
+        """Ein leeres TGH_APPROVAL_TOKEN verweigert den Start (R37, T70)."""
+        config = _base_config(tmp_path, approval_token="")
+        with pytest.raises(ToolGateError) as excinfo:
+>           tgh_proxy.run_proxy(config, transport="http")
+
+tests/test_t50_t70_t71_start.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t70_proxy_refuses_start_w0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+transport = 'http'
+
+    def run_proxy(config: Any, transport: str = "http") -> None:
+        """Startet den Proxy als Prozessform; Startfehler enden mit Exitcode 2 in der CLI (R50, R58)."""
+>       raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E       NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:134: NotImplementedError
+_____ test_t71_proxy_refuses_start_with_http_approval_url_outside_loopback _____
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t71_proxy_refuses_start_w0')
+
+    def test_t71_proxy_refuses_start_with_http_approval_url_outside_loopback(tmp_path):
+        """TGH_APPROVAL_URL mit http ausserhalb von Loopback verweigert den Start (T71)."""
+        config = _base_config(tmp_path, approval_url="http://192.0.2.10:8600")
+        with pytest.raises(ToolGateError) as excinfo:
+>           tgh_proxy.run_proxy(config, transport="http")
+
+tests/test_t50_t70_t71_start.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t71_proxy_refuses_start_w0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+transport = 'http'
+
+    def run_proxy(config: Any, transport: str = "http") -> None:
+        """Startet den Proxy als Prozessform; Startfehler enden mit Exitcode 2 in der CLI (R50, R58)."""
+>       raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E       NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:134: NotImplementedError
+______ test_t71_proxy_refuses_start_with_http_anchor_url_outside_loopback ______
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t71_proxy_refuses_start_w1')
+
+    def test_t71_proxy_refuses_start_with_http_anchor_url_outside_loopback(tmp_path):
+        """TGH_ANCHOR_URL mit http ausserhalb von Loopback verweigert den Start (T71)."""
+        config = _base_config(tmp_path, anchor_url="http://example.com/anchor")
+        with pytest.raises(ToolGateError) as excinfo:
+>           tgh_proxy.run_proxy(config, transport="http")
+
+tests/test_t50_t70_t71_start.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t71_proxy_refuses_start_w1/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+transport = 'http'
+
+    def run_proxy(config: Any, transport: str = "http") -> None:
+        """Startet den Proxy als Prozessform; Startfehler enden mit Exitcode 2 in der CLI (R50, R58)."""
+>       raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E       NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:134: NotImplementedError
+__________________ test_t50_subprocess_exit_2_without_anchor ___________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t50_subprocess_exit_2_wit0')
+
+    def test_t50_subprocess_exit_2_without_anchor(tmp_path):
+        """Der echte Prozess endet für den fehlenden Anker mit Exitcode 2 (T50)."""
+        support_proxy.write_tree(
+            tmp_path,
+            servers_entries=[],
+            tools={},
+            policies_builder=lambda md: ({}),
+        )
+        env = support_proxy.proxy_env(
+            tmp_path, TGH_ANCHOR_PATH="", TGH_ANCHOR_URL=""
+        )
+        proc = support_proxy.run_proxy_cli(tmp_path, env=env)
+>       assert proc.returncode == 2, proc.stdout + proc.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<frozen runpy>", line 203, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 369, in <module>
+E             raise SystemExit(main())
+E                              ~~~~^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 52, in main
+E             return _proxy(parser, config, args)
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 364, in _proxy
+E             _proxy_mod.run_proxy(config, transport=args.transport)
+E             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/proxy.py", line 134, in run_proxy
+E             raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E         NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+E         
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/home/speedy/projects/ToolGateHouse/.venv/bin/python', '-m', 'toolgatehouse.cli', 'proxy'], re...ementedError("R50: der Start folgt im GREEN-Schritt.")\nNotImplementedError: R50: der Start folgt im GREEN-Schritt.\n').returncode
+
+tests/test_t50_t70_t71_start.py:90: AssertionError
+_________________ test_t70_subprocess_exit_2_with_empty_token __________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t70_subprocess_exit_2_wit0')
+
+    def test_t70_subprocess_exit_2_with_empty_token(tmp_path):
+        """Der echte Prozess endet für das leere Token mit Exitcode 2 (T70)."""
+        support_proxy.write_tree(
+            tmp_path,
+            servers_entries=[],
+            tools={},
+            policies_builder=lambda md: ({}),
+        )
+        proc = support_proxy.run_proxy_cli(
+            tmp_path, env=support_proxy.proxy_env(tmp_path, TGH_APPROVAL_TOKEN="")
+        )
+>       assert proc.returncode == 2, proc.stdout + proc.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<frozen runpy>", line 203, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 369, in <module>
+E             raise SystemExit(main())
+E                              ~~~~^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 52, in main
+E             return _proxy(parser, config, args)
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 364, in _proxy
+E             _proxy_mod.run_proxy(config, transport=args.transport)
+E             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/proxy.py", line 134, in run_proxy
+E             raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E         NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+E         
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/home/speedy/projects/ToolGateHouse/.venv/bin/python', '-m', 'toolgatehouse.cli', 'proxy'], re...ementedError("R50: der Start folgt im GREEN-Schritt.")\nNotImplementedError: R50: der Start folgt im GREEN-Schritt.\n').returncode
+
+tests/test_t50_t70_t71_start.py:105: AssertionError
+_______________ test_t71_subprocess_exit_2_with_non_loopback_url _______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t71_subprocess_exit_2_wit0')
+
+    def test_t71_subprocess_exit_2_with_non_loopback_url(tmp_path):
+        """Der echte Prozess endet für die Fremdadresse mit Exitcode 2 (T71)."""
+        support_proxy.write_tree(
+            tmp_path,
+            servers_entries=[],
+            tools={},
+            policies_builder=lambda md: ({}),
+        )
+        proc = support_proxy.run_proxy_cli(
+            tmp_path, env=support_proxy.proxy_env(tmp_path, TGH_APPROVAL_URL="http://192.0.2.10:8600")
+        )
+>       assert proc.returncode == 2, proc.stdout + proc.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<frozen runpy>", line 203, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 369, in <module>
+E             raise SystemExit(main())
+E                              ~~~~^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 52, in main
+E             return _proxy(parser, config, args)
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 364, in _proxy
+E             _proxy_mod.run_proxy(config, transport=args.transport)
+E             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/proxy.py", line 134, in run_proxy
+E             raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E         NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+E         
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/home/speedy/projects/ToolGateHouse/.venv/bin/python', '-m', 'toolgatehouse.cli', 'proxy'], re...ementedError("R50: der Start folgt im GREEN-Schritt.")\nNotImplementedError: R50: der Start folgt im GREEN-Schritt.\n').returncode
+
+tests/test_t50_t70_t71_start.py:120: AssertionError
+___________________ test_t68_unknown_server_is_not_forwarded ___________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t68_unknown_server_is_not0')
+
+    def test_t68_unknown_server_is_not_forwarded(tmp_path):
+        """Ein Name ausserhalb der Werkzeugtabelle ergibt not_allowlisted und läuft
+        nicht in den Ausführer."""
+        executor = support.SpyExecutor()
+>       service, record = _make(tmp_path, executor=executor)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t68_routing.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t68_routing.py:31: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t68_unknown_server_is_not0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c3d0210>, auditor = None
+approvals = None, executor = <support.SpyExecutor object at 0x7c064c3c7950>
+opener = None, stdio_session = None, table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+___________________ test_t68_bare_server_id_is_not_forwarded ___________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t68_bare_server_id_is_not0')
+
+    def test_t68_bare_server_id_is_not_forwarded(tmp_path):
+        """Auch die bloße Serverkennung statt eines externen Namens wird nicht weitergereicht."""
+        executor = support.SpyExecutor()
+>       service, record = _make(tmp_path, executor=executor)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t68_routing.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t68_routing.py:31: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t68_bare_server_id_is_not0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c343150>, auditor = None
+approvals = None, executor = <support.SpyExecutor object at 0x7c064c3d6dd0>
+opener = None, stdio_session = None, table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+____________________ test_t68_wire_form_of_the_fixed_error _____________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t68_wire_form_of_the_fixe0')
+
+    def test_t68_wire_form_of_the_fixed_error(tmp_path):
+        """Der Fehlertext in der Drahtform trägt Code und Grund (R52)."""
+>       service, record = _make(tmp_path)
+                          ^^^^^^^^^^^^^^^
+
+tests/test_t68_routing.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t68_routing.py:31: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t68_wire_form_of_the_fixe0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c3d2270>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+_____________ test_t6_broken_yaml_prevents_start_with_line_number ______________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t6_broken_yaml_prevents_s0')
+
+    def test_t6_broken_yaml_prevents_start_with_line_number(tmp_path):
+        """Fehlerhaftes YAML verhindert den Start; die Meldung nennt die Zeile (T6)."""
+        proc = _start_expecting_exit_2(
+            tmp_path, "mode: [unclosed\n  tools: broken here\n"
+        )
+>       assert proc.returncode == 2, proc.stdout + proc.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<frozen runpy>", line 203, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 369, in <module>
+E             raise SystemExit(main())
+E                              ~~~~^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 52, in main
+E             return _proxy(parser, config, args)
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 364, in _proxy
+E             _proxy_mod.run_proxy(config, transport=args.transport)
+E             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/proxy.py", line 134, in run_proxy
+E             raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E         NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+E         
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/home/speedy/projects/ToolGateHouse/.venv/bin/python', '-m', 'toolgatehouse.cli', 'proxy'], re...ementedError("R50: der Start folgt im GREEN-Schritt.")\nNotImplementedError: R50: der Start folgt im GREEN-Schritt.\n').returncode
+
+tests/test_t6_t66_broken_policy_start.py:52: AssertionError
+____________ test_t66_unknown_mode_prevents_start_with_line_number _____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t66_unknown_mode_prevents0')
+
+    def test_t66_unknown_mode_prevents_start_with_line_number(tmp_path):
+        """Ein unbekannter Modus verweigert den Start mit Zeilenangabe (T66)."""
+        text = _valid_policy_lines().replace("mode: enforce", "mode: streh")
+        proc = _start_expecting_exit_2(tmp_path, text)
+>       assert proc.returncode == 2, proc.stdout + proc.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<frozen runpy>", line 203, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 369, in <module>
+E             raise SystemExit(main())
+E                              ~~~~^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 52, in main
+E             return _proxy(parser, config, args)
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 364, in _proxy
+E             _proxy_mod.run_proxy(config, transport=args.transport)
+E             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/proxy.py", line 134, in run_proxy
+E             raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E         NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+E         
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/home/speedy/projects/ToolGateHouse/.venv/bin/python', '-m', 'toolgatehouse.cli', 'proxy'], re...ementedError("R50: der Start folgt im GREEN-Schritt.")\nNotImplementedError: R50: der Start folgt im GREEN-Schritt.\n').returncode
+
+tests/test_t6_t66_broken_policy_start.py:61: AssertionError
+_____________ test_t66_unknown_tag_prevents_start_with_line_number _____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t66_unknown_tag_prevents_0')
+
+    def test_t66_unknown_tag_prevents_start_with_line_number(tmp_path):
+        """Ein Tag ausserhalb der Aufzählung verweigert den Start mit Zeilenangabe (T66)."""
+        text = _valid_policy_lines().replace("    tags: []", "    tags: [geheim]")
+        proc = _start_expecting_exit_2(tmp_path, text)
+>       assert proc.returncode == 2, proc.stdout + proc.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<frozen runpy>", line 203, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 369, in <module>
+E             raise SystemExit(main())
+E                              ~~~~^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 52, in main
+E             return _proxy(parser, config, args)
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 364, in _proxy
+E             _proxy_mod.run_proxy(config, transport=args.transport)
+E             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/proxy.py", line 134, in run_proxy
+E             raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E         NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+E         
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/home/speedy/projects/ToolGateHouse/.venv/bin/python', '-m', 'toolgatehouse.cli', 'proxy'], re...ementedError("R50: der Start folgt im GREEN-Schritt.")\nNotImplementedError: R50: der Start folgt im GREEN-Schritt.\n').returncode
+
+tests/test_t6_t66_broken_policy_start.py:70: AssertionError
+____________ test_t66_text_approval_prevents_start_with_line_number ____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t66_text_approval_prevent0')
+
+    def test_t66_text_approval_prevents_start_with_line_number(tmp_path):
+        """approval als Text verweigert den Start mit Zeilenangabe (T66)."""
+        text = _valid_policy_lines().replace("    approval: false", '    approval: "ja"')
+        proc = _start_expecting_exit_2(tmp_path, text)
+>       assert proc.returncode == 2, proc.stdout + proc.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<frozen runpy>", line 203, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 369, in <module>
+E             raise SystemExit(main())
+E                              ~~~~^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 52, in main
+E             return _proxy(parser, config, args)
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 364, in _proxy
+E             _proxy_mod.run_proxy(config, transport=args.transport)
+E             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/proxy.py", line 134, in run_proxy
+E             raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E         NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+E         
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/home/speedy/projects/ToolGateHouse/.venv/bin/python', '-m', 'toolgatehouse.cli', 'proxy'], re...ementedError("R50: der Start folgt im GREEN-Schritt.")\nNotImplementedError: R50: der Start folgt im GREEN-Schritt.\n').returncode
+
+tests/test_t6_t66_broken_policy_start.py:79: AssertionError
+____________ test_t66_negative_cost_prevents_start_with_line_number ____________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t66_negative_cost_prevent0')
+
+    def test_t66_negative_cost_prevents_start_with_line_number(tmp_path):
+        """Ein negativer cost verweigert den Start mit Zeilenangabe (T66)."""
+        text = _valid_policy_lines().replace("    cost: 0", "    cost: -1")
+        proc = _start_expecting_exit_2(tmp_path, text)
+>       assert proc.returncode == 2, proc.stdout + proc.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<frozen runpy>", line 203, in _run_module_as_main
+E           File "<frozen runpy>", line 88, in _run_code
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 369, in <module>
+E             raise SystemExit(main())
+E                              ~~~~^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 52, in main
+E             return _proxy(parser, config, args)
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/cli.py", line 364, in _proxy
+E             _proxy_mod.run_proxy(config, transport=args.transport)
+E             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/home/speedy/projects/ToolGateHouse/src/toolgatehouse/proxy.py", line 134, in run_proxy
+E             raise NotImplementedError("R50: der Start folgt im GREEN-Schritt.")
+E         NotImplementedError: R50: der Start folgt im GREEN-Schritt.
+E         
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/home/speedy/projects/ToolGateHouse/.venv/bin/python', '-m', 'toolgatehouse.cli', 'proxy'], re...ementedError("R50: der Start folgt im GREEN-Schritt.")\nNotImplementedError: R50: der Start folgt im GREEN-Schritt.\n').returncode
+
+tests/test_t6_t66_broken_policy_start.py:88: AssertionError
+__________ test_t76_rejected_call_leaves_exactly_the_core_denied_line __________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t76_rejected_call_leaves_0')
+
+    def test_t76_rejected_call_leaves_exactly_the_core_denied_line(tmp_path):
+        """Die Abweisung schreibt der Kern: Sitzungsstart und Verweiszeile, nichts Extra (T76)."""
+>       service, record = _make(tmp_path)
+                          ^^^^^^^^^^^^^^^
+
+tests/test_t76_proxy_no_writes.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t76_proxy_no_writes.py:35: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t76_rejected_call_leaves_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='cf8c9dc56d4493df012bf1033256e824e56ac64f158e9939c83a92da43e6aa94')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...cope='srv-a:t9', tags=(), approval=False, cost=0.0, rules={}, confirmed_sha256='', confirmed_by='', confirmed_at='')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c3f0520>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+_________________ test_t76_allowed_call_leaves_the_core_triple _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t76_allowed_call_leaves_t0')
+
+    def test_t76_allowed_call_leaves_the_core_triple(tmp_path):
+        """Der erlaubte Aufruf schreibt erlaubt, Werkzeugergebnis und Sitzungsstart —
+        alles durch den Kern, nichts durch den Proxy (T76)."""
+        executor = support.SpyExecutor()
+>       service, record = _make(tmp_path, executor=executor)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t76_proxy_no_writes.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t76_proxy_no_writes.py:35: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t76_allowed_call_leaves_t0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='cf8c9dc56d4493df012bf1033256e824e56ac64f158e9939c83a92da43e6aa94')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...cope='srv-a:t9', tags=(), approval=False, cost=0.0, rules={}, confirmed_sha256='', confirmed_by='', confirmed_at='')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c3d3f50>, auditor = None
+approvals = None, executor = <support.SpyExecutor object at 0x7c064ccf1fd0>
+opener = None, stdio_session = None, table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+_________________ test_t76_unknown_name_writes_no_line_at_all __________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t76_unknown_name_writes_n0')
+
+    def test_t76_unknown_name_writes_no_line_at_all(tmp_path):
+        """Der Verweisverweig-Aufruf auf einen fremden Namen hinterlässt keine Zeile (T68, T76)."""
+>       service, record = _make(tmp_path)
+                          ^^^^^^^^^^^^^^^
+
+tests/test_t76_proxy_no_writes.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t76_proxy_no_writes.py:35: in _make
+    service, _store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t76_unknown_name_writes_n0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=60.0, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='cf8c9dc56d4493df012bf1033256e824e56ac64f158e9939c83a92da43e6aa94')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...cope='srv-a:t9', tags=(), approval=False, cost=0.0, rules={}, confirmed_sha256='', confirmed_by='', confirmed_at='')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c3d06e0>, auditor = None
+approvals = None, executor = None, opener = None, stdio_session = None
+table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+_________________ test_t77_timeout_yields_tool_error_wire_text _________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t77_timeout_yields_tool_e0')
+
+    def test_t77_timeout_yields_tool_error_wire_text(tmp_path):
+        """Ein hängender Werkzeugaufruf endet am Zeitlimit mit tool_error-Text (T77, T54)."""
+        executor = support.SpyExecutor(sleep_s=0.6)
+>       service, _store, record = _make(tmp_path, executor=executor)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t77_timeout_wire.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t77_timeout_wire.py:31: in _make
+    service, store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t77_timeout_yields_tool_e0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=0.05, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c3d0130>, auditor = None
+approvals = None, executor = <support.SpyExecutor object at 0x7c064c3b6150>
+opener = None, stdio_session = None, table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+_______________ test_t77_counters_stay_booked_after_the_timeout ________________
+
+tmp_path = PosixPath('/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t77_counters_stay_booked_0')
+
+    def test_t77_counters_stay_booked_after_the_timeout(tmp_path):
+        """Die Zähler bleiben gebucht, auch wenn die Zeit endet (T54, R19)."""
+        executor = support.SpyExecutor(sleep_s=0.6)
+>       service, store, record = _make(tmp_path, executor=executor)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t77_timeout_wire.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_t77_timeout_wire.py:31: in _make
+    service, store, record, _token = support_proxy.make_service(
+tests/support_proxy.py:178: in make_service
+    service = _proxy.build_service(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = Config(db_path='/home/speedy/.hermes/cache/scratch/pytest-of-speedy/pytest-315/test_t77_counters_stay_booked_0/session...vel='info', session_token='', anchor_timeout_s=2.0, arg_limit_bytes=65536, tool_timeout_s=0.05, approval_timeout_s=5.0)
+manifest = Manifest(servers={'srv-a': {'t1': ToolDefinition(server='srv-a', name='t1', description='Lese eins', input_schema={'ty...d': ['path']}, annotations={}, definition_sha256='01fde975871a56905e6f4e51a4d30736753b3b420bcc98143c500fcfeedd25e5')}})
+policies = {'srv-a': PolicyServer(server_id='srv-a', mode='enforce', tools={'t1': PolicyTool(name='t1', scope='srv-a:t1', tags=()...ea7152fbf443ea6efbd601dea56d50abddc0df61087fd671e7c1810', confirmed_by='frank', confirmed_at='2026-12-29T10:00:00Z')})}
+entries = [ServerEntry(id='srv-a', transport='http', command='', args=(), url='http://127.0.0.1:9101/mcp')]
+sessions = <toolgatehouse.store.Store object at 0x7c064c3f12b0>, auditor = None
+approvals = None, executor = <support.SpyExecutor object at 0x7c064c3c6d50>
+opener = None, stdio_session = None, table = None
+
+    def build_service(
+        config: Any,
+        manifest: Any,
+        policies: Mapping[str, Any],
+        entries: Sequence[Any],
+        *,
+        sessions: Any,
+        auditor: Any = None,
+        approvals: Any = None,
+        executor: Any = None,
+        opener: Any = None,
+        stdio_session: Any = None,
+        table: Mapping[str, tuple[str, str]] | None = None,
+    ) -> ProxyService:
+        """Baut den Proxy-Dienst ohne Startprüfungen; die Prüfungen liegen bei `prepare` (R58, R64)."""
+>       raise NotImplementedError("R53: der Dienstbau folgt im GREEN-Schritt.")
+E       NotImplementedError: R53: der Dienstbau folgt im GREEN-Schritt.
+
+src/toolgatehouse/proxy.py:124: NotImplementedError
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-30--7f31cef0.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests/test_properties_proxy.py::test_property_name_table_maps_every_pair_exactly
+FAILED tests/test_properties_proxy.py::test_property_name_table_binds_names_injectively
+FAILED tests/test_properties_proxy.py::test_property_name_table_refuses_duplicates
+FAILED tests/test_properties_proxy.py::test_property_wire_rejection_keeps_code_and_ground
+FAILED tests/test_proxy_adapters.py::test_wire_allowed_child_result_passes_through
+FAILED tests/test_proxy_adapters.py::test_wire_allowed_string_value_becomes_text
+FAILED tests/test_proxy_adapters.py::test_wire_allowed_other_value_becomes_canonical_text
+FAILED tests/test_proxy_adapters.py::test_wire_rejection_prefixes_the_code - ...
+FAILED tests/test_proxy_adapters.py::test_wire_tool_error_keeps_its_prefix - ...
+FAILED tests/test_proxy_adapters.py::test_wire_tool_error_adds_the_prefix_when_missing
+FAILED tests/test_proxy_adapters.py::test_to_mcp_tool_carries_external_name_and_schema
+FAILED tests/test_proxy_adapters.py::test_to_mcp_tool_carries_annotations_from_the_manifest
+FAILED tests/test_proxy_adapters.py::test_session_of_stdio_transport_uses_the_fixed_session
+FAILED tests/test_proxy_adapters.py::test_session_of_http_transport_reads_the_guard_scope
+FAILED tests/test_proxy_adapters.py::test_session_of_http_transport_without_guard_scope_is_none
+FAILED tests/test_proxy_adapters.py::test_mcp_handler_lists_the_scoped_tools
+FAILED tests/test_proxy_adapters.py::test_mcp_call_handler_wires_rejection_and_success
+FAILED tests/test_proxy_adapters.py::test_mcp_call_handler_without_arguments_rejects
+FAILED tests/test_proxy_adapters.py::test_call_upstream_turns_child_is_error_into_tool_error
+FAILED tests/test_proxy_adapters.py::test_call_upstream_passthrough_on_plain_result
+FAILED tests/test_proxy_adapters.py::test_call_upstream_without_entry_refuses_as_tool_error
+FAILED tests/test_t37_tools_list.py::test_t37_listing_carries_only_confirmed_current_and_scoped
+FAILED tests/test_t37_tools_list.py::test_t37_listing_entry_carries_manifest_definition
+FAILED tests/test_t37_tools_list.py::test_t37_unconfirmed_tool_is_missing_from_listing
+FAILED tests/test_t37_tools_list.py::test_t37_stale_tool_is_missing_from_listing
+FAILED tests/test_t37_tools_list.py::test_t37_scope_not_held_is_missing_from_listing
+FAILED tests/test_t37_tools_list.py::test_t37_empty_scope_lists_nothing - Not...
+FAILED tests/test_t38_rejection_wire.py::test_t38_rejected_call_is_wire_error_with_code_and_ground
+FAILED tests/test_t38_rejection_wire.py::test_t38_rejection_does_not_reach_the_server
+FAILED tests/test_t38_rejection_wire.py::test_t38_allowed_call_returns_executor_result
+FAILED tests/test_t38_rejection_wire.py::test_t38_wire_missing_scope_carries_the_code
+FAILED tests/test_t38_rejection_wire.py::test_t38_tool_error_keeps_the_ground_text
+FAILED tests/test_t39_name_table.py::test_t39_same_tool_name_on_two_servers_stays_separated
+FAILED tests/test_t39_name_table.py::test_t39_routing_by_external_name_reaches_the_right_server
+FAILED tests/test_t39_name_table.py::test_t39_duplicate_external_name_refuses_the_start
+FAILED tests/test_t40_tokens.py::test_t40_guard_returns_401_without_token - N...
+FAILED tests/test_t40_tokens.py::test_t40_guard_returns_401_on_unknown_token
+FAILED tests/test_t40_tokens.py::test_t40_guard_passes_the_resolved_session_through
+FAILED tests/test_t40_tokens.py::test_t40_stdio_unknown_token_exits_2 - Asser...
+FAILED tests/test_t40_tokens.py::test_t40_stdio_missing_token_exits_2 - Asser...
+FAILED tests/test_t40_tokens.py::test_t40_resolve_session_rejects_unknown_and_empty_tokens
+FAILED tests/test_t48_manifest_check.py::test_t48_changed_definition_refuses_with_server_and_tool
+FAILED tests/test_t48_manifest_check.py::test_t48_tool_missing_from_manifest_refuses
+FAILED tests/test_t48_manifest_check.py::test_t48_equal_definitions_pass_the_check
+FAILED tests/test_t50_t70_t71_start.py::test_t50_proxy_refuses_start_without_anchor_target
+FAILED tests/test_t50_t70_t71_start.py::test_t75_proxy_refuses_start_with_both_anchor_targets
+FAILED tests/test_t50_t70_t71_start.py::test_t70_proxy_refuses_start_with_empty_approval_token
+FAILED tests/test_t50_t70_t71_start.py::test_t71_proxy_refuses_start_with_http_approval_url_outside_loopback
+FAILED tests/test_t50_t70_t71_start.py::test_t71_proxy_refuses_start_with_http_anchor_url_outside_loopback
+FAILED tests/test_t50_t70_t71_start.py::test_t50_subprocess_exit_2_without_anchor
+FAILED tests/test_t50_t70_t71_start.py::test_t70_subprocess_exit_2_with_empty_token
+FAILED tests/test_t50_t70_t71_start.py::test_t71_subprocess_exit_2_with_non_loopback_url
+FAILED tests/test_t68_routing.py::test_t68_unknown_server_is_not_forwarded - ...
+FAILED tests/test_t68_routing.py::test_t68_bare_server_id_is_not_forwarded - ...
+FAILED tests/test_t68_routing.py::test_t68_wire_form_of_the_fixed_error - Not...
+FAILED tests/test_t6_t66_broken_policy_start.py::test_t6_broken_yaml_prevents_start_with_line_number
+FAILED tests/test_t6_t66_broken_policy_start.py::test_t66_unknown_mode_prevents_start_with_line_number
+FAILED tests/test_t6_t66_broken_policy_start.py::test_t66_unknown_tag_prevents_start_with_line_number
+FAILED tests/test_t6_t66_broken_policy_start.py::test_t66_text_approval_prevents_start_with_line_number
+FAILED tests/test_t6_t66_broken_policy_start.py::test_t66_negative_cost_prevents_start_with_line_number
+FAILED tests/test_t76_proxy_no_writes.py::test_t76_rejected_call_leaves_exactly_the_core_denied_line
+FAILED tests/test_t76_proxy_no_writes.py::test_t76_allowed_call_leaves_the_core_triple
+FAILED tests/test_t76_proxy_no_writes.py::test_t76_unknown_name_writes_no_line_at_all
+FAILED tests/test_t77_timeout_wire.py::test_t77_timeout_yields_tool_error_wire_text
+FAILED tests/test_t77_timeout_wire.py::test_t77_counters_stay_booked_after_the_timeout
+65 failed, 310 passed in 21.62s
