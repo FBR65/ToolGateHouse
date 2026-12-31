@@ -4,8 +4,10 @@ Least-Privilege-Gateway für Werkzeuge von KI-Agenten. Jeder Werkzeugaufruf läu
 `Gateway.call`. Der Kern prüft Policy, Sitzung, Scope, Argumente, Budgets und Freigabe.
 Das Protokoll ist eine Hash-Kette mit Anker.
 
-Der Vertrag steht in `SPEC.md` (Revision 22). Der Code folgt den Stufen ST1 bis ST5.
-Die Nachweise je Stufe stehen in `EVIDENCE/`.
+Der Vertrag steht in `SPEC.md` (Revision 24). Der Code folgt den Stufen ST1 bis ST5.
+Revision 24 ergänzt die Änderungen für OntologyGate (Terme, Sinnprüfer, Belegzeile,
+Freigabeseite). Die Nachweise je Stufe stehen in `EVIDENCE/`, der Abschlussbericht in
+`EVIDENCE/ABSCHLUSS.md`.
 
 ## Voraussetzungen
 
@@ -43,7 +45,7 @@ Aufrufzähler und Ausgabengrenze.
 Warnung: Im Schattenmodus laufen Werkzeuge, die die Policy verbietet. Setze ihn nur ein, um
 Entwürfe zu prüfen. Für den Echtbetrieb gilt `mode: enforce`.
 
-## Konfiguration aus Revision 22
+## Konfiguration
 
 | Schlüssel | Vorgabe | Bedeutung |
 |---|---|---|

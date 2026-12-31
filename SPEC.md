@@ -1,7 +1,7 @@
 # SPEC: ToolGateHouse — Least-Privilege-Gateway für Werkzeuge von KI-Agenten
 
-Status: **Eingefroren am 2026-12-29 auf Anweisung des Betreibers. Nicht freigegeben. Kein Projektcode geschrieben.**
-Revision: 23 · Datum: 2026-12-30 · Projekt: `~/projects/ToolGateHouse` · Lizenz: MIT
+Status: **Umgesetzt: Stufen ST1 bis ST5. Revision 24 enthält die Änderungen für OntologyGate (Terme, Sinnprüfer, Belegzeile, Freigabeseite). Nicht freigegeben. Prüflauf offen: Revision 23 hat keinen Prüflauf, ST1 bis ST5 sind mit EVIDENCE belegt.**
+Revision: 24 · Datum: 2026-12-31 · Projekt: `~/projects/ToolGateHouse` · Lizenz: MIT
 
 Hinweis zur Einfrierung: Die Schleife der Frisch-Augen-Prüfung endete mit Runde 20 auf Fassung 20. Der Bericht
 `~/.hermes/reviews/ToolGateHouse/SPEC-2026-12-29-fassung20.md` nennt 2 Major und 6 Nit. Revision 21 behebt die
@@ -619,8 +619,14 @@ die Freigabeseite ist mit E6 beschlossen.
 | 21 | 2026-12-29 | Die zwei Major-Befunde der Runde 20 behoben: Schattenmodus bucht für jeden ausgeführten Aufruf Aufrufzähler und Ausgaben (R18, R19, T19); gestaffeltes Anfügen an die Kette und ein Pfad-Ziel je Prozess (R68, A5, RIS22, T78). Die fünf Nit-Befunde der Runde 20 bleiben offen (Abschnitt 24). |
 | 22 | 2026-12-30 | §24 Nit 3, 5, 6, 7 und zwei Grenzen behoben: `ts` mit sechs Stellen Nachkommastellen und streng steigend (R43, T53); Ankerfehler nach `denied`, `consume_failed`, `session_start` geregelt (R49, T25); Wortlaut in R49 berichtigt; `policy_invalid` mit Test T79 und in der Preflight-Liste (R59); Preflight-Grundlinie `TGH_PREFLIGHT_BASELINE` (K27) erkennt entfernte Kontrollen (Regel fehlt, Werkzeug nicht mehr bestätigt, Definition abweichend) (R59, T41, T80); Zeitlimit `TGH_DISCOVER_TIMEOUT_S` (K28) für die Erkennung (R1, T81). |
 | 23 | 2026-12-30 | Befunde der Runde 21 auf Fassung 22 eingearbeitet (3 Major, 1 Nit): R59 fasst die drei Fälle der Grundlinie einzeln, T41 und T80 nachgezogen; R59 nennt das gesetzte Ersatz-Freigabetoken, T42 prüft leeres `TGH_APPROVAL_TOKEN`; `session add`-Klausel aus R49 und T25 gestrichen (R47, T69); Kopfzeile berichtigt. Kein neuer Prüflauf (Anweisung des Betreibers). |
+| 24 | 2026-12-31 | Umsetzung ST1 bis ST5 und Änderungen für OntologyGate (dort §8.3): Termmodul `terms.py`, Feld `terms` in Policy und Bestätigung, Termbindung und Sinnprüfer im Kern, Zustand `blockiert`, Fehlercodes `term_stale`, `sinn_denied`, `sinn_unreachable`, `sinn_config`, Protokollzeile `decision: evidence` mit `beleg_sha256`, `detail` auf `denied`, Ausführer liefert `{text, belege}`, Freigabeanfrage mit Termliste und Freigabeseite mit Termen und Belegen, Auditprüfung der Paarung `tool_result` zu `evidence`, Schlüssel `SINN_TERMS_DIR`, `SINN_PRUEFER`, `SINN_CHECK_TIMEOUT_S`, `SINN_FACTS_URL`, `SINN_FACTS_TOKEN`, `SINN_FACTS_TIMEOUT_S`, `SINN_EVIDENCE_MAX_BYTES`, `SINN_ANSWER_MIN`. Kopfzeile von „Kein Projektcode geschrieben“ auf „Umgesetzt ST1 bis ST5“ berichtigt. |
 
 ## 24. Einfrierung und offene Befunde
+
+Hinweis (Revision 24): Die Einfrierung vom 2026-12-29 beendete die Prüfschleife. Danach wurde
+der Code in den Stufen ST1 bis ST5 umgesetzt (Nachweise in `EVIDENCE/ST1.md` bis `ST5.md` und
+`EVIDENCE/ABSCHLUSS.md`), und Revision 24 ergänzt die Änderungen für OntologyGate. Die SPEC
+gilt weiter als nicht freigegeben.
 
 Der Betreiber hat die Schleife am 2026-12-29 beendet: Revision 20 gilt als eingefroren, auch mit offenen
 Befunden. Der Bericht der Runde 20 nennt folgende Befunde:
