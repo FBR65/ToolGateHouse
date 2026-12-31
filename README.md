@@ -1,112 +1,121 @@
 # ToolGateHouse
 
-Least-Privilege-Gateway für Werkzeuge von KI-Agenten. Jeder Werkzeugaufruf läuft durch
-`Gateway.call`. Der Kern prüft Policy, Sitzung, Scope, Argumente, Budgets und Freigabe.
-Das Protokoll ist eine Hash-Kette mit Anker.
+Least-privilege gateway for tools of AI agents. Every tool call runs through
+`Gateway.call`. The core checks policy, session, scope, arguments, budgets and approval.
+The audit log is a hash chain with an anchor.
 
-Der Vertrag steht in `SPEC.md` (Revision 24). Der Code folgt den Stufen ST1 bis ST5.
-Revision 24 ergänzt die Änderungen für OntologyGate (Terme, Sinnprüfer, Belegzeile,
-Freigabeseite). Die Nachweise je Stufe stehen in `EVIDENCE/`, der Abschlussbericht in
-`EVIDENCE/ABSCHLUSS.md`.
+The contract is `SPEC.md` (revision 24). The code follows stages ST1 to ST5. Revision 24
+adds the changes for OntologyGate (terms, sense checker, evidence row, approval page).
+Evidence per stage is in `EVIDENCE/`, the final report in `EVIDENCE/ABSCHLUSS.md`.
 
-## Voraussetzungen
+## Table of contents
 
-- Python 3.12 oder neuer
+1. [Requirements](#requirements)
+2. [Operation](#operation)
+3. [Shadow mode](#shadow-mode)
+4. [Configuration](#configuration)
+5. [Audit log and reloading](#audit-log-and-reloading)
+6. [Limits and operating notes](#limits-and-operating-notes)
+7. [Library use](#library-use)
+8. [Development](#development)
+9. [License](#license)
+
+## Requirements
+
+- Python 3.12 or newer
 - `uv`
 
-## Betrieb
+## Operation
 
-| Schritt | Befehl |
+| Step | Command |
 |---|---|
-| Erkennen | `uv run toolgatehouse discover` |
-| Definition lesen | `manifest.json` öffnen; Name, Beschreibung und Schema je Werkzeug lesen |
-| Entwurf übernehmen | `policies/<server>.draft.yaml` prüfen, bearbeiten, als `policies/<server>.yaml` ablegen |
-| Bestätigen | `uv run toolgatehouse policy confirm <server> <tool>` |
-| Sitzung anlegen | `uv run toolgatehouse session add --subject bot --scopes srv:tool --max-calls 20 --spend-limit 10` |
-| Sitzung widerrufen | `uv run toolgatehouse session revoke <id>` |
-| Freigabe-Token anlegen | `uv run toolgatehouse token add --subject frank --role approve` |
-| Freigabedienst starten | `uv run toolgatehouse approval` |
-| Proxy starten | `uv run toolgatehouse proxy` |
-| Freigeben | `http://127.0.0.1:8600/` im Browser öffnen, Token eingeben |
-| Angriffsfälle prüfen | `uv run toolgatehouse preflight` |
-| Grundlinie erneuern | `uv run toolgatehouse preflight --grundlinie-erneuern` |
-| Kette prüfen | `uv run toolgatehouse audit verify --anchor` |
+| Discover tools | `uv run toolgatehouse discover` |
+| Read definitions | Open `manifest.json`; read name, description and schema per tool |
+| Adopt a draft | Review and edit `policies/<server>.draft.yaml`, then save it as `policies/<server>.yaml` |
+| Confirm a tool | `uv run toolgatehouse policy confirm <server> <tool>` |
+| Create a session | `uv run toolgatehouse session add --subject bot --scopes srv:tool --max-calls 20 --spend-limit 10` |
+| Revoke a session | `uv run toolgatehouse session revoke <id>` |
+| Create an approval token | `uv run toolgatehouse token add --subject frank --role approve` |
+| Start the approval server | `uv run toolgatehouse approval` |
+| Start the proxy | `uv run toolgatehouse proxy` |
+| Approve | Open `http://127.0.0.1:8600/` in a browser and enter the token |
+| Run attack cases | `uv run toolgatehouse preflight` |
+| Renew the baseline | `uv run toolgatehouse preflight --grundlinie-erneuern` |
+| Verify the chain | `uv run toolgatehouse audit verify --anchor` |
 
-Der Freigabedienst ist eine eigene FastAPI-App (`toolgatehouse.approval:app`) und lässt sich mit
-`include_router` in eine bestehende Anwendung einhängen. Die Freigabeseite ist deutsch und kommt
-ohne JavaScript aus.
+The approval server is its own FastAPI app (`toolgatehouse.approval:app`) and can be mounted
+into an existing application with `include_router`. The approval page is German and needs
+no JavaScript.
 
-## Schattenmodus
+## Shadow mode
 
-`mode: shadow` protokolliert Abweisungen der Klassen Policy, Bestätigung, Scope und
-Freigabepflicht als `shadow_denied` und führt den Aufruf trotzdem aus. Er bucht vorher
-Aufrufzähler und Ausgabengrenze.
+`mode: shadow` logs refusals of the policy, confirmation, scope and approval classes as
+`shadow_denied` and runs the call anyway. It books the call counter and the spend limit
+beforehand.
 
-Warnung: Im Schattenmodus laufen Werkzeuge, die die Policy verbietet. Setze ihn nur ein, um
-Entwürfe zu prüfen. Für den Echtbetrieb gilt `mode: enforce`.
+Warning: in shadow mode, tools that the policy forbids will run. Use it only to test drafts.
+Production uses `mode: enforce`.
 
-## Konfiguration
+## Configuration
 
-| Schlüssel | Vorgabe | Bedeutung |
+| Key | Default | Meaning |
 |---|---|---|
-| `TGH_PREFLIGHT_BASELINE` | `./preflight_baseline.json` | Grundlinie der Preflight-Kontrollen (K27). Der erste `preflight`-Lauf schreibt sie und meldet das: je bestätigtem Werkzeug die Namen der Regeln und `definition_sha256`. Fehlt später eine Regel, ein Werkzeug, das jetzt bestätigt ist, oder weicht `definition_sha256` ab, endet der Lauf mit `entfernte Kontrolle: <server>/<werkzeug>: <Regel oder Definition>` und Exitcode 1. Ein neues Werkzeug oder eine zusätzliche Regel ist kein Fehlschlag. Nur `preflight --grundlinie-erneuern` schreibt die Grundlinie bewusst neu; sie ist die einzige Datei, die der Preflight außerhalb seines Wegwerfverzeichnisses schreibt. Lege sie in ein Betriebsverzeichnis, damit sie nicht im Projekt landet. |
-| `TGH_DISCOVER_TIMEOUT_S` | `30` | Zeitlimit der Erkennung (K28): je Server für Verbindung und `tools/list`, ganze Zahl ab 1. Läuft es ab oder scheitert die Verbindung, endet `discover` mit Exitcode 2, deutscher Meldung mit Server-ID und ohne neues Manifest und ohne neuen Entwurf. |
+| `TGH_PREFLIGHT_BASELINE` | `./preflight_baseline.json` | Baseline of the preflight controls (K27). The first `preflight` run writes it and reports that: per confirmed tool, the names of the rules and `definition_sha256`. If a rule is missing later, a tool is now confirmed, or `definition_sha256` differs, the run ends with `entfernte Kontrolle: <server>/<tool>: <rule or definition>` and exit code 1. A new tool or an added rule is not a failure. Only `preflight --grundlinie-erneuern` writes the baseline again on purpose; it is the only file the preflight writes outside its throwaway directory. Put it in an operations directory so it does not land in the project. |
+| `TGH_DISCOVER_TIMEOUT_S` | `30` | Time limit for discovery (K28): per server for connection and `tools/list`, integer of at least 1. If it expires or the connection fails, `discover` ends with exit code 2, a German message with the server id, and without a new manifest and without a new draft. |
 
-## Protokoll und Nachladen
+## Audit log and reloading
 
-- `ts` in `audit.jsonl` trägt UTC mit sechs Nachkommastellen
-  (`YYYY-MM-DDTHH:MM:SS.ffffffZ`) und steigt von Zeile zu Zeile streigend,
-  mindestens um eine Mikrosekunde; eine Rotation in derselben Sekunde bleibt
-  bei `audit verify --anchor` geordnet (R43, R48).
-- Die Policy wird beim Start und bei Änderung der Datei gelesen. Der Proxy als
-  Prozessform lädt die Policy-Dateien nach; wird eine Datei während des Betriebs
-  ungültig, beantwortet der Kern jeden Aufruf dieses Servers mit `policy_invalid`
-  und einer Zeile `denied`, bis die Datei wieder gültig ist; die alte Policy
-  gilt nicht weiter (R11).
+- `ts` in `audit.jsonl` is UTC with six decimal places (`YYYY-MM-DDTHH:MM:SS.ffffffZ`) and
+  rises strictly from row to row, by at least one microsecond; a rotation within the same
+  second stays ordered in `audit verify --anchor` (R43, R48).
+- The policy is read at start and when the file changes. As a process, the proxy reloads
+  policy files; if a file becomes invalid during operation, the core answers every call of
+  that server with `policy_invalid` and a `denied` row until the file is valid again; the old
+  policy does not stay in force (R11).
 
-## Grenzen und Betriebshinweise
+## Limits and operating notes
 
-- Ohne bestätigte Policy verweigert der Kern den Aufruf mit `policy_missing`. Eine geänderte
-  Werkzeugdefinition ergibt `policy_stale`. Metadaten der Erkennung bestätigen nie eine Policy.
-- Das Anfügen an die Kette ist je Prozess gestaffelt (`flock`). Betreibe je Kombination aus
-  `TGH_AUDIT_PATH` und `TGH_ANCHOR_PATH` genau einen Prozess. Jede weitere Instanz braucht
-  eigene Pfade (R68).
-- Scheitert der Anker nach der Zeile `allowed` oder `shadow_denied` vor der Ausführung, schreibt
-  der Kern die Schliesszeile `audit_failed`. Dieses Paar hat keinen Ankereintrag. Solange es am
-  Kettenende steht, ist es nicht verifizierbar; eine Rotation beendet das (R48, RIS17).
-- `TGH_REDACT_KEYS` trifft nur bei exakter kleingeschriebener Gleichheit des Schlüsselnamens.
-  Redigierte Werte zeigt die Freigabeansicht mit Länge und Fingerabdruck (R34, R45).
-- `result` im Protokoll wird auf 200 Zeichen gekürzt, aber nicht redigiert. Ein Werkzeug kann
-  Argumentinhalte im Fehlertext zurückgeben (R43, RIS21).
-- Tokens stehen im Klartext in einer Datei, im Cookie oder im Prozessumfeld
-  (`TGH_APPROVAL_TOKEN`, `TGH_SESSION_TOKEN`). `session add` und `token add` geben ein Token
-  einmal aus. Ein Sitzungstoken widerrufst du mit `session revoke`.
-- `TGH_ANCHOR_URL` und `TGH_APPROVAL_URL` sind ausserhalb von Loopback nur mit `https` erlaubt.
-  Sonst bricht der Start ab.
-- Die Kette hat je Prozess einen Schreiber. Gleichzeitige Aufrufe in einem Prozess sind durch die
-  Sperre geordnet.
+- Without a confirmed policy the core refuses the call with `policy_missing`. A changed tool
+  definition results in `policy_stale`. Discovery metadata never confirms a policy.
+- Appending to the chain is serialised per process (`flock`). Run exactly one process per
+  combination of `TGH_AUDIT_PATH` and `TGH_ANCHOR_PATH`. Every further instance needs its own
+  paths (R68).
+- If the anchor fails after the `allowed` or `shadow_denied` row and before execution, the
+  core writes the closing row `audit_failed`. This pair has no anchor entry. While it sits at
+  the end of the chain it cannot be verified; a rotation ends that (R48, RIS17).
+- `TGH_REDACT_KEYS` matches only on exact lower-case equality of the key name. Redacted values
+  are shown on the approval page with length and fingerprint (R34, R45).
+- `result` in the log is cut to 200 characters but not redacted. A tool can return argument
+  content in an error text (R43, RIS21).
+- Tokens are stored in plain text in a file, in a cookie or in the process environment
+  (`TGH_APPROVAL_TOKEN`, `TGH_SESSION_TOKEN`). `session add` and `token add` print a token
+  once. Revoke a session token with `session revoke`.
+- `TGH_ANCHOR_URL` and `TGH_APPROVAL_URL` are allowed outside loopback only with `https`.
+  Otherwise startup aborts.
+- The chain has one writer per process. Concurrent calls within one process are ordered by
+  the lock.
 
-## Bibliotheksbetrieb
+## Library use
 
-`toolgatehouse.core` nutzt nur die Standardbibliothek. Der Kern bekommt Schreibstelle,
-Freigabe-Client, Ausführer und geprüfte Policy-Objekte übergeben. Der Wirtsprozess liefert die
-Ausführer-Funktion `(server, tool, args) -> Ergebnis`. Der Kern schreibt alle Zeilen selbst.
-Bei Startfehlern wirft die Bibliothek einen Fehler mit Code `audit_failed` und beendet den
-Wirtsprozess nicht.
+`toolgatehouse.core` uses only the standard library. The core receives the writer, the
+approval client, the executor and the confirmed policy objects. The host process supplies
+the executor function `(server, tool, args) -> result`. The core writes all rows itself. On
+startup errors the library raises an error with code `audit_failed` and does not terminate
+the host process.
 
-## Entwicklung
+## Development
 
-| Schicht | Befehl |
+| Layer | Command |
 |---|---|
 | Tests | `uv run pytest` |
-| Stil | `uv run ruff check .` |
-| Typen | `uv run mypy src` |
-| Mutanten | `uv run python scripts/mutants_st1.py` (ebenso `_st2` bis `_st5`) |
-| Echte Läufe | `uv run python scripts/verify_st1_realrun.py` (ebenso `_st2` bis `_st5`) |
+| Style | `uv run ruff check .` |
+| Types | `uv run mypy src` |
+| Mutants | `uv run python scripts/mutants_st1.py` (likewise `_st2` to `_st5`) |
+| Real runs | `uv run python scripts/verify_st1_realrun.py` (likewise `_st2` to `_st5`) |
 
-Die Prüfwerkzeuge stehen in `scripts/`. Die drei Wächter `lint_spec_structure.py`,
-`check_decisions.py` und `check_terms.py` sind Kopien aus dem Skill `fresh-eyes-spec-review`.
+The check tools live in `scripts/`. The three guards `lint_spec_structure.py`,
+`check_decisions.py` and `check_terms.py` are copies from the skill `fresh-eyes-spec-review`.
 
-## Lizenz
+## License
 
-MIT, siehe `LICENSE`.
+MIT, see `LICENSE`.
